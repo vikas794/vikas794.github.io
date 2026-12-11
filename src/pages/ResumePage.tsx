@@ -33,7 +33,7 @@ export default function ResumePage() {
           ])
         )}
       </script>
-      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-24">
+      <div className="site-wrap page-wrap">
         <HeadlineReveal
           id="resume-h1"
           text={`${profile.name}, ${profile.titleLong}`}

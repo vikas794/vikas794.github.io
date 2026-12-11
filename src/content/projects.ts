@@ -44,11 +44,14 @@ export interface CaseStudy {
   whatIdDoDifferently: string;
   updated: string;
   featured: boolean;
+  // Where and as what: taken from content/experience.ts.
+  context: string;
 }
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: "market-ticks-fanout",
+    context: "WEQ Technologies · Software Developer",
     number: "01",
     title: "Fanning out live market ticks from one socket",
     stack: "Kite Connect · WebSocket · Spring Scheduler · Razorpay · iText7 · AWS S3",
@@ -88,6 +91,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "healthcare-backend-trust",
+    context: "Medify Nexus · Database Engineer & Backend Developer",
     number: "02",
     title: "Making a healthcare backend fast enough to trust",
     stack: "JWT · Spring Security · ETL · @Async · MS SQL Server",
@@ -117,6 +121,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "sql-injection-surface",
+    context: "WEQ Technologies · Software Developer",
     number: "03",
     title: "Closing the SQL injection surface across a live codebase",
     stack: "Spring Security · RBAC · Parameterized Queries · @PreAuthorize",

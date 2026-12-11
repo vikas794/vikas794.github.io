@@ -1,31 +1,11 @@
 import Seo from "../seo/Seo";
 import { profile } from "../content/profile";
 import { certifications } from "../content/certifications";
+import { HOW_I_WORK } from "../content/approach";
 import { breadcrumbJsonLd } from "../seo/jsonld";
 import Reveal, { RevealItem } from "../components/Reveal";
 import HeadlineReveal from "../components/HeadlineReveal";
 import SectionHeading from "../components/SectionHeading";
-
-// First person, active, specific. "How I work" carries opinions: four years
-// of experience demonstrating judgment rather than tenure.
-const HOW_I_WORK = [
-  {
-    lead: "API design: the contract is the product.",
-    body: "I design the request and response shapes before writing logic, because every field I add is a promise to every future integrator. Versioning is a last resort, not a plan. I'd rather get the contract right once than maintain three generations of it.",
-  },
-  {
-    lead: "Security: deny by default, verify at the method.",
-    body: "URL rules alone never survived contact with a real multi-tenant codebase. So I put @PreAuthorize on the methods across 30+ modules and replaced every concatenated HQL query with parameters. Permissions should read like a sentence on the code they protect.",
-  },
-  {
-    lead: "Performance: measure the hot path, then touch it.",
-    body: "I don't optimize by instinct. The Medify numbers (+30% throughput, −150ms, halved report times) came from instrumenting first, then indexing and multithreading exactly where the profiles pointed. An optimization without a before/after measurement is just a change.",
-  },
-  {
-    lead: "Working with a team: small reviews, honest trade-offs.",
-    body: "I keep pull requests small enough to review properly and write down what I didn't choose. The options table in each case study here is how I argue decisions at work. Peer review caught more of my bugs than any tool, so I return the favour carefully.",
-  },
-];
 
 // Staggered two-column layout: every second principle steps down.
 export default function AboutPage() {
@@ -44,7 +24,7 @@ export default function AboutPage() {
           ])
         )}
       </script>
-      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-24">
+      <div className="site-wrap page-wrap">
         <HeadlineReveal
           id="about-h1"
           text="I turn business requirements into boring, reliable backends."
@@ -52,7 +32,7 @@ export default function AboutPage() {
           className="t-display max-w-[18ch]"
         />
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
-          <p className="font-serif text-xl leading-snug tracking-tight lg:col-span-8 lg:max-w-none lg:text-[1.75rem]">
+          <p className="font-display text-xl leading-snug tracking-tight lg:col-span-8 lg:max-w-none lg:text-[1.75rem]">
             I&apos;m {profile.name}, a {profile.role} with {profile.experienceYears}+ years across{" "}
             {profile.domains.join(", ").toLowerCase()}. My work lives where nobody looks until it breaks:{" "}
             <em>transaction boundaries, auth checks, query plans, retry behaviour.</em> I like it there.
@@ -60,7 +40,7 @@ export default function AboutPage() {
         </div>
 
         <section aria-labelledby="how-i-work" className="mt-24">
-          <SectionHeading id="how-i-work" num="01">
+          <SectionHeading id="how-i-work">
             How I work
           </SectionHeading>
           <Reveal className="mt-10 grid gap-x-16 gap-y-12 md:grid-cols-2">
@@ -70,7 +50,7 @@ export default function AboutPage() {
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <p className="mt-4 text-small leading-relaxed text-ink-2">
-                  <strong className="font-serif text-xl font-medium leading-snug text-ink md:text-2xl">{h.lead}</strong>
+                  <strong className="font-display text-xl font-medium leading-snug text-ink md:text-2xl">{h.lead}</strong>
                   <span className="mt-3 block">{h.body}</span>
                 </p>
               </RevealItem>
@@ -79,7 +59,7 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="credentials" className="mt-28">
-          <SectionHeading id="credentials" num="02">
+          <SectionHeading id="credentials">
             Credentials
           </SectionHeading>
           <Reveal className="ledger mt-8 max-w-evidence">

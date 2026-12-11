@@ -29,10 +29,10 @@ describe("SiteHeader", () => {
     renderHeader();
     expect(screen.queryByRole("navigation", { name: "Mobile" })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Toggle menu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     const mobileNav = screen.getByRole("navigation", { name: "Mobile" });
     expect(mobileNav).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Toggle menu" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
 
     const [mobileHomeLink] = screen.getAllByRole("link", { name: "Home" }).slice(-1);
     fireEvent.click(mobileHomeLink);
@@ -51,8 +51,8 @@ describe("SiteHeader", () => {
 
   it("marks the active nav link", () => {
     renderHeader();
-    expect(screen.getAllByRole("link", { name: "About" })[0]).toHaveClass("text-accent");
-    expect(screen.getAllByRole("link", { name: "Home" })[0]).not.toHaveClass("text-accent");
+    expect(screen.getAllByRole("link", { name: "About" })[0]).toHaveClass("text-ink");
+    expect(screen.getAllByRole("link", { name: "Home" })[0]).not.toHaveClass("text-ink");
   });
 
   it("reflects the theme prop via data-theme on both toggle buttons", () => {

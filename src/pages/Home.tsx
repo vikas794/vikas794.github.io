@@ -6,12 +6,18 @@ import {
   projectListJsonLd,
   employerOrganizationJsonLd,
 } from "../seo/jsonld";
+import { caseStudies } from "../content/projects";
 import Hero from "../components/doc/Hero";
+import Approach from "../components/doc/Approach";
+import ScrollScene from "../components/signal/ScrollScene";
+import WorkShowcase from "../components/doc/WorkShowcase";
 import ProofStrip from "../components/doc/ProofStrip";
-import CaseRows from "../components/doc/CaseRows";
+import Expertise from "../components/doc/Expertise";
 import WorkHistory from "../components/doc/WorkHistory";
-import SkillsLedger from "../components/doc/SkillsLedger";
 import ClosingCta from "../components/doc/ClosingCta";
+import SectionHeading from "../components/SectionHeading";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router";
 
 const TITLE = "Vikas Jaiswal | Java Spring Boot Backend Developer";
 const DESC =
@@ -27,10 +33,27 @@ export default function Home() {
       <script type="application/ld+json">{JSON.stringify(projectListJsonLd())}</script>
       <script type="application/ld+json">{JSON.stringify(employerOrganizationJsonLd())}</script>
       <Hero />
+      <Approach />
+      <ScrollScene />
+      <section id="work" aria-labelledby="selected-work" className="section section-ruled">
+        <div className="site-wrap">
+          <SectionHeading
+            id="selected-work"
+            action={
+              <Link to="/projects/" className="text-link group">
+                All projects
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            }
+          >
+            Selected work
+          </SectionHeading>
+          <WorkShowcase studies={caseStudies.filter((c) => c.featured)} />
+        </div>
+      </section>
       <ProofStrip />
-      <CaseRows />
+      <Expertise />
       <WorkHistory />
-      <SkillsLedger />
       <ClosingCta />
     </>
   );

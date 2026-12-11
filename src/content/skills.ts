@@ -57,7 +57,7 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-// Condensed ledger groups for the home page "What I work with" block.
+// Condensed ledger groups for llms.txt (src/seo/generate.ts).
 // "Certified" surfaces credentials on the home page itself — the full
 // list with verification links lives on /about/ and /resume/.
 export const skillLedger: { label: string; value: string }[] = [

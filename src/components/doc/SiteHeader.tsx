@@ -6,6 +6,8 @@ import { runViewTransition } from "../../lib/viewTransition";
 import { useHydrated } from "../../hooks/useHydrated";
 import { useScroll } from "../../hooks/useScroll";
 import { useMotionOk } from "../../motion/media";
+import SoundToggle from "../signal/SoundToggle";
+import { sfx } from "../../lib/sound";
 import { useScrollDirection } from "../../motion/scrollState";
 
 const NAV_LINKS = [
@@ -50,11 +52,9 @@ export default function SiteHeader({
         setSliderReady(false);
         return;
       }
-      const h = parseFloat(getComputedStyle(link).fontSize) * 0.5;
       nav.style.setProperty("--sx", `${link.offsetLeft}px`);
-      nav.style.setProperty("--sy", `${link.offsetTop + link.offsetHeight - h - 1}px`);
+      nav.style.setProperty("--sy", `${link.offsetTop + link.offsetHeight + 4}px`);
       nav.style.setProperty("--sw", `${link.offsetWidth}px`);
-      nav.style.setProperty("--sh", `${h}px`);
       setSliderReady(true);
     };
     place();
@@ -81,28 +81,43 @@ export default function SiteHeader({
     doc.style.setProperty("--theme-x", `${x}px`);
     doc.style.setProperty("--theme-y", `${y}px`);
     doc.style.setProperty("--theme-r", `${radius}px`);
+    sfx.whoosh();
     runViewTransition("theme", toggleTheme);
   }
 
+  const themeButton = (
+    <button onClick={handleThemeToggle} className="theme-toggle" aria-label="Toggle theme" data-theme={theme}>
+      <span className="theme-icon theme-icon-sun" aria-hidden={theme !== "dark"}>
+        <Sun size={18} />
+      </span>
+      <span className="theme-icon theme-icon-moon" aria-hidden={theme !== "light"}>
+        <Moon size={18} />
+      </span>
+    </button>
+  );
+
   return (
     <header
-      className="vt-persist-header site-header border-b border-rule"
+      className="vt-persist-header site-header"
       data-hidden={hidden ? "true" : "false"}
+      data-top={pastTop ? "false" : "true"}
+      data-menu={menuOpen ? "open" : "closed"}
       onFocus={() => setFocusWithin(true)}
       onBlur={() => setFocusWithin(false)}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && menuOpen) setMenuOpen(false);
+      }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-        <Link
-          to="/"
-          className="wordmark font-serif text-xl font-medium tracking-tight no-underline"
-          aria-label="Vikas Jaiswal — home"
-        >
-          Vikas Jaiswal
-          <span className="wordmark-dot" aria-hidden="true" />
+      <div className="site-wrap header-bar">
+        <Link to="/" className="wordmark no-underline" aria-label="Vikas Jaiswal — home">
+          <span className="wordmark-name">Vikas Jaiswal</span>
+          <span className="wordmark-role" aria-hidden="true">
+            Backend engineer
+          </span>
         </Link>
         <nav
           ref={navRef}
-          className="nav-primary relative hidden items-center gap-6 md:flex"
+          className="nav-primary relative hidden items-center gap-7 md:flex"
           aria-label="Primary"
           data-slider={sliderReady ? "on" : "off"}
         >
@@ -112,76 +127,55 @@ export default function SiteHeader({
               key={l.to}
               to={l.to}
               end={l.to === "/"}
-              className={({ isActive }) =>
-                `nav-link text-small no-underline hover:text-accent ${
-                  isActive ? "text-accent" : "text-ink-2"
-                }`
-              }
+              className={({ isActive }) => `nav-link no-underline ${isActive ? "text-ink" : "text-ink-2"}`}
             >
               {l.label}
             </NavLink>
           ))}
-          <button
-            onClick={handleThemeToggle}
-            className="theme-toggle"
-            aria-label="Toggle theme"
-            data-theme={theme}
-          >
-            <span className="theme-icon theme-icon-sun" aria-hidden={theme !== "dark"}>
-              <Sun size={18} />
-            </span>
-            <span className="theme-icon theme-icon-moon" aria-hidden={theme !== "light"}>
-              <Moon size={18} />
-            </span>
-          </button>
+          <SoundToggle />
+          {themeButton}
         </nav>
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-1 md:hidden">
+          <SoundToggle />
+          {themeButton}
           <button
-            onClick={handleThemeToggle}
-            className="theme-toggle"
-            aria-label="Toggle theme"
-            data-theme={theme}
-          >
-            <span className="theme-icon theme-icon-sun" aria-hidden={theme !== "dark"}>
-              <Sun size={18} />
-            </span>
-            <span className="theme-icon theme-icon-moon" aria-hidden={theme !== "light"}>
-              <Moon size={18} />
-            </span>
-          </button>
-          <button
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-rule-strong"
+            className="menu-toggle"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
-            aria-label="Toggle menu"
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
             {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            <span aria-hidden="true">{menuOpen ? "Close" : "Menu"}</span>
           </button>
         </div>
       </div>
       {menuOpen && (
-        // One entrance for the panel; the links are simply there (no per-item stagger on a menu).
         <motion.nav
-          className="border-t border-rule px-5 py-3 md:hidden"
+          id="mobile-menu"
+          className="mobile-menu md:hidden"
           aria-label="Mobile"
-          initial={{ opacity: 0, y: reduce ? 0 : -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, clipPath: reduce ? "inset(0 0 0 0)" : "inset(0 0 100% 0)" }}
+          animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         >
-          <ul className="flex flex-col">
-            {NAV_LINKS.map((l) => (
-              <li key={l.to} className="border-b border-rule last:border-0">
+          <ul className="site-wrap">
+            {NAV_LINKS.map((l, i) => (
+              <motion.li
+                key={l.to}
+                initial={{ opacity: 0, y: reduce ? 0 : 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: reduce ? 0 : 0.08 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              >
                 <NavLink
                   to={l.to}
                   end={l.to === "/"}
-                  className={({ isActive }) =>
-                    `block py-3 no-underline ${isActive ? "text-accent" : ""}`
-                  }
+                  className={({ isActive }) => `mobile-link no-underline ${isActive ? "is-active" : ""}`}
                   onClick={() => setMenuOpen(false)}
                 >
                   {l.label}
                 </NavLink>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </motion.nav>

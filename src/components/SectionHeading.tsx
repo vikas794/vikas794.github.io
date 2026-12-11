@@ -1,26 +1,19 @@
 import type { ReactNode } from "react";
-import { useTitleScrub } from "../motion/useTitleScrub";
 
-// Margin number + real serif h2 (+ optional action on the right). Replaces
-// the tracked-out uppercase label above every section.
+// Oversized grotesk h2, with an optional action on the right that sits on
+// the heading's baseline. No section numbers: the order carries nothing.
 export default function SectionHeading({
   id,
-  num,
   children,
   action,
 }: {
   id: string;
-  num: string;
   children: ReactNode;
   action?: ReactNode;
 }) {
-  const ref = useTitleScrub<HTMLHeadingElement>();
   return (
     <div className="section-head">
-      <h2 id={id} ref={ref} className="t-section title-scrub">
-        <span className="section-num" aria-hidden="true">
-          {num}
-        </span>
+      <h2 id={id} className="t-section">
         {children}
       </h2>
       {action}

@@ -20,7 +20,7 @@
 
     <!-- Theme & Mobile -->
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#161310" />
+    <meta name="theme-color" content="#0b0c0e" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <script>
@@ -32,7 +32,21 @@
           if (localStorage.getItem("theme") === "light") {
             document.documentElement.classList.remove("dark");
             var m = document.querySelector('meta[name="theme-color"]');
-            if (m) m.setAttribute("content", "#fbfaf8");
+            if (m) m.setAttribute("content", "#efede8");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <script>
+      // First visit to the home page: the hero waits (CSS) until the preloader finishes.
+      // A timer releases it even if scripts fail.
+      (function () {
+        try {
+          var d = document.documentElement;
+          if (location.pathname === "/" && sessionStorage.getItem("intro") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            d.setAttribute("data-intro", "play");
+            setTimeout(function () { d.setAttribute("data-intro", "done"); }, 6000);
           }
         } catch (e) {}
       })();

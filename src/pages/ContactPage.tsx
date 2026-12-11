@@ -120,11 +120,11 @@ export default function ContactPage() {
           ])
         )}
       </script>
-      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-24">
+      <div className="site-wrap page-wrap">
         <HeadlineReveal
           id="contact-h1"
           text="Java backend roles, remote or hybrid."
-          highlight="remote or hybrid"
+          highlight="remote or hybrid."
           className="t-display max-w-[16ch]"
         />
         <p className="prose mt-8">
@@ -290,7 +290,7 @@ export default function ContactPage() {
         </Reveal>
 
         <section aria-labelledby="what-to-send" className="mt-24">
-          <SectionHeading id="what-to-send" num="01">
+          <SectionHeading id="what-to-send">
             What to include in your message
           </SectionHeading>
           <p className="prose mt-6">
@@ -307,7 +307,7 @@ export default function ContactPage() {
                 <p className="margin-num text-2xl" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <p className="mt-3 font-serif text-xl font-medium leading-snug">{lead}</p>
+                <p className="mt-3 font-display text-xl font-medium leading-snug">{lead}</p>
                 <p className="mt-1 text-small leading-relaxed text-ink-2">{body}</p>
               </RevealItem>
             ))}
@@ -315,7 +315,7 @@ export default function ContactPage() {
         </section>
 
         <section aria-labelledby="what-i-do" className="mt-24">
-          <SectionHeading id="what-i-do" num="02">
+          <SectionHeading id="what-i-do">
             What I can help with
           </SectionHeading>
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">

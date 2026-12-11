@@ -4,10 +4,9 @@ import { caseStudies, alsoShipped } from "../content/projects";
 import Reveal, { RevealItem } from "../components/Reveal";
 import HeadlineReveal from "../components/HeadlineReveal";
 import SectionHeading from "../components/SectionHeading";
-import CaseRow from "../components/doc/CaseRow";
+import WorkShowcase from "../components/doc/WorkShowcase";
 
-// Three deep entries plus an Also-shipped ledger. Six equal-weight cards
-// signalled nothing was hard. Same row as the Home page.
+// Three deep entries plus an Also-shipped ledger. Same showcase as Home.
 export default function ProjectsPage() {
   return (
     <>
@@ -25,11 +24,11 @@ export default function ProjectsPage() {
           ])
         )}
       </script>
-      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-24">
+      <div className="site-wrap page-wrap">
         <HeadlineReveal
           id="projects-h1"
           text="Three projects, written up properly."
-          highlight="written up properly"
+          highlight="written up properly."
           className="t-display max-w-[16ch]"
         />
         <p className="prose mt-8">
@@ -37,16 +36,12 @@ export default function ProjectsPage() {
           result. Each one also says what I&apos;d do differently.
         </p>
 
-        <Reveal className="mt-16 divide-y divide-rule border-t border-rule">
-          {caseStudies.map((c) => (
-            <RevealItem key={c.slug}>
-              <CaseRow study={c} as="h2" />
-            </RevealItem>
-          ))}
-        </Reveal>
+        <div className="mt-16 md:mt-24">
+          <WorkShowcase studies={caseStudies} as="h2" />
+        </div>
 
         <section aria-labelledby="also-shipped" className="mt-28">
-          <SectionHeading id="also-shipped" num="01">
+          <SectionHeading id="also-shipped">
             Also shipped
           </SectionHeading>
           <Reveal className="ledger mt-8">

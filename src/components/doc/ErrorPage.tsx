@@ -17,13 +17,13 @@ interface ErrorPageProps {
 // code is the loud thing: giant, accent, a little crooked.
 export default function ErrorPage({ code, eyebrow, title, message, detail }: ErrorPageProps) {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-28">
+    <div className="site-wrap page-wrap">
       <Reveal>
         <RevealItem>
           <p className="label">{eyebrow}</p>
           <p
             aria-hidden="true"
-            className="mt-4 font-serif text-[clamp(5rem,3rem+9vw,9rem)] font-medium leading-[0.85] tracking-tight text-accent"
+            className="mt-4 font-display text-[clamp(5rem,3rem+9vw,9rem)] font-medium leading-[0.85] tracking-tight text-accent"
           >
             {code}
           </p>

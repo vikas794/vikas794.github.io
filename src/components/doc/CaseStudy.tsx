@@ -5,6 +5,7 @@ import type { CaseStudy } from "../../content/projects";
 import FanoutDiagram from "../../diagrams/FanoutDiagram";
 import OauthStrip from "../../diagrams/OauthStrip";
 import CodeBlock from "./CodeBlock";
+import ProjectVisual from "../signal/ProjectVisual";
 import Reveal, { RevealItem } from "../Reveal";
 import HeadlineReveal from "../HeadlineReveal";
 
@@ -27,6 +28,9 @@ export function CaseStudyHeader({ study }: { study: CaseStudy }) {
         <p className="margin-num text-4xl md:text-5xl" aria-hidden="true">{study.number}</p>
         <HeadlineReveal id="case-h1" text={study.title} className="t-display mt-4 max-w-[20ch]" />
         <p className="prose mt-6">{study.summary}</p>
+        <div className="case-visual">
+          <ProjectVisual slug={study.slug} />
+        </div>
         <dl className="ledger mt-8 max-w-evidence">
           <div>
             <dt>Stack</dt>
@@ -231,7 +235,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
   );
 
   return (
-    <article className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-24">
+    <article className="site-wrap page-wrap">
       <a href="#results" className="skip-link">
         Skip to results
       </a>

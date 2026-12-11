@@ -24,7 +24,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'I build the backends that move money, data, and messages'
     );
-    expect(screen.getByText('Results, measured')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Results, measured' })).toBeInTheDocument();
     expect(screen.getByText('Selected work')).toBeInTheDocument();
   });
 });

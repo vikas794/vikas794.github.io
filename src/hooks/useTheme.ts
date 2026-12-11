@@ -8,7 +8,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 // The browser chrome / status bar follows the page's top colour (the paper
 // tone), not the brand accent, and tracks the in-app toggle (class-based, so
 // a prefers-color-scheme media pair of meta tags would not).
-const THEME_COLOR = { light: "#fbfaf8", dark: "#161310" } as const;
+const THEME_COLOR = { light: "#efede8", dark: "#0b0c0e" } as const;
 
 function applyThemeColor(theme: "light" | "dark") {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[theme]);

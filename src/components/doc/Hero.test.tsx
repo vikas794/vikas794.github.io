@@ -34,11 +34,8 @@ describe("Hero", () => {
     expect(screen.getByRole("link", { name: "Résumé" })).toHaveAttribute("href", "/resume/");
   });
 
-  it("renders the accessible hero diagram linking to the case study", () => {
+  it("renders the hero's signal field with its linked caption", () => {
     renderHero();
-    expect(screen.getByRole("img", { name: /^Market-tick fan-out, simplified/ })).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /How this works/ })
-    ).toHaveAttribute("href", `/projects/${heroStat.slug}/`);
+    expect(screen.getByRole("link", { name: /How this works/ })).toHaveAttribute("href", `/projects/${heroStat.slug}/`);
   });
 });

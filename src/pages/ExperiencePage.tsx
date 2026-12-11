@@ -23,11 +23,11 @@ export default function ExperiencePage() {
           ])
         )}
       </script>
-      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-24">
+      <div className="site-wrap page-wrap">
         <HeadlineReveal
           id="experience-h1"
           text="Four years of backends in production."
-          highlight="in production"
+          highlight="in production."
           className="t-display max-w-[16ch]"
         />
 
@@ -36,7 +36,7 @@ export default function ExperiencePage() {
             <RevealItem key={e.company}>
               <article className="rail pt-2">
                 <div className="rail-meta">
-                  <p className="font-serif text-2xl leading-tight text-accent lg:text-3xl">{e.period}</p>
+                  <p className="font-display text-2xl leading-tight text-accent lg:text-3xl">{e.period}</p>
                   <p className="mt-3">{e.company}</p>
                   <p className="mt-2">{e.tech.slice(0, 4).join(" · ")}</p>
                 </div>
