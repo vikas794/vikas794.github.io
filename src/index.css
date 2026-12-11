@@ -2872,6 +2872,17 @@ html[data-intro="play"]::before {
   letter-spacing: -0.045em;
 }
 
+.preloader-count {
+  display: flex;
+  align-items: baseline;
+}
+
+/* Fixed-width number box so the plus never moves while the digits climb (no layout shift). */
+.preloader-count > .tabular {
+  display: inline-block;
+  min-width: 2.35em;
+}
+
 .preloader-plus {
   color: var(--accent);
 }
