@@ -5,10 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 1
-    ignore:
-      # Must match the version react-pdf depends on, or the worker and API disagree.
-      - dependency-name: pdfjs-dist
     groups:
+      # Must move together: the worker (pdfjs-dist) and react-pdf's API need the same version.
+      pdf:
+        patterns: ["react-pdf", "pdfjs-dist"]
       minor-and-patch:
         update-types: [minor, patch]
   - package-ecosystem: github-actions
