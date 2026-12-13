@@ -21,6 +21,7 @@ export default function AppShell() {
   const mainRef = useRef<HTMLElement>(null);
   const liveRef = useRef<HTMLDivElement>(null);
   const hydrated = useHydrated();
+  const firstRoute = useRef(true);
 
   useEffect(() => {
     if (hydrated) prefetchResumeAssets();
@@ -32,7 +33,9 @@ export default function AppShell() {
     if (typeof window !== "undefined" && !location.hash) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
-    mainRef.current?.focus({ preventScroll: true });
+    // Skip the first load so Tab still starts at the skip link.
+    if (!firstRoute.current) mainRef.current?.focus({ preventScroll: true });
+    firstRoute.current = false;
     const path = location.pathname;
     if (liveRef.current) {
       liveRef.current.textContent = `Navigated to ${path}`;

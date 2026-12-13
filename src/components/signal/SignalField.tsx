@@ -61,12 +61,12 @@ export default function SignalField({ children }: { children?: ReactNode }) {
       const r = host.getBoundingClientRect();
       w = r.width;
       h = r.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = r.width < 700 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       const cs = getComputedStyle(host);
       src = { x: w * (parseFloat(cs.getPropertyValue("--sx")) || 0.5), y: h * (parseFloat(cs.getPropertyValue("--sy")) || 0.7) };
-      const n = w < 700 ? 30 : 60;
+      const n = w < 700 ? 20 : 60;
       const top = h * (parseFloat(cs.getPropertyValue("--fan-top")) || 0.04);
       const bottom = h * 1.04;
       targets = Array.from({ length: n }, (_, i) => {

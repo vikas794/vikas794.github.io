@@ -18,7 +18,7 @@ describe('App', () => {
     // New document chrome
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
-    expect(screen.getByLabelText('Vikas Jaiswal — home')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Vikas Jaiswal' })).toBeInTheDocument();
 
     // Home route: single display h1 + proof strip
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(

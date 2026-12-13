@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, type Variants } from "motion/react";
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useHydrated } from "../hooks/useHydrated";
 
 // The ONE shared entrance primitive, used consistently across every page —
@@ -41,11 +41,25 @@ export default function Reveal({
 }) {
   const reduce = useReducedMotion();
   const hydrated = useHydrated();
+  const ref = useRef<HTMLDivElement>(null);
+  // null until measured. A group already on screen at mount stays static: hiding
+  // it again after hydration would push LCP out to the hydration time.
+  const [armed, setArmed] = useState<boolean | null>(null);
 
-  // Prerender / no-JS / reduced-motion: static, visible content.
+  useLayoutEffect(() => {
+    if (!hydrated) return;
+    const el = ref.current;
+    setArmed(!!el && el.getBoundingClientRect().top > window.innerHeight * 0.92);
+  }, [hydrated]);
+
+  // Prerender / no-JS / reduced-motion / above the fold: static, visible content.
   // (Hydration render agrees via the server snapshot, so no mismatch.)
-  if (reduce || !hydrated) {
-    return <div className={className}>{children}</div>;
+  if (reduce || !hydrated || !armed) {
+    return (
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    );
   }
 
   return (

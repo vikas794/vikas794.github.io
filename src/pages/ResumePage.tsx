@@ -45,20 +45,20 @@ export default function ResumePage() {
         </p>
         <p className="mt-6 flex flex-wrap gap-3">
           <a href={PDF_PATH} download className="btn btn-primary no-underline">
-            Download résumé — PDF, {PDF_SIZE}
+            Download résumé, PDF, {PDF_SIZE}
           </a>
         </p>
 
-        <div className="no-print mt-10 border border-rule" role="region" aria-label="Résumé PDF preview">
+        <div className="no-print mt-10 min-h-[70vh] border border-rule" role="region" aria-label="Résumé PDF preview">
           <ResumePdfPreview file={PDF_PATH} />
         </div>
 
         <div className="sec-scope mt-12">
-          <h2 className="sec-title">HTML version — ATS-friendly</h2>
+          <h2 className="sec-title">HTML version, ATS-friendly</h2>
           {experiences.map((e) => (
             <section key={e.company} className="mt-8 max-w-evidence">
               <h3 className="t-title">
-                {e.role} — {e.company}
+                {e.role}, {e.company}
               </h3>
               <p className="mt-1 font-mono text-xs text-ink-3">{e.period}</p>
               <p className="mt-3 max-w-prose text-small text-ink-2">{e.productContext}</p>
@@ -108,7 +108,7 @@ export default function ResumePage() {
                   <a href={c.url} target="_blank" rel="noopener noreferrer">
                     {c.name}
                   </a>{" "}
-                  — {c.issuer}
+                 , {c.issuer}
                 </li>
               ))}
             </ul>
@@ -119,7 +119,7 @@ export default function ResumePage() {
             <ul className="mt-3 list-disc pl-5 text-small leading-relaxed">
               {education.map((e) => (
                 <li key={e.school}>
-                  {e.degree} — {e.school}, {e.location} ({e.period}) | {e.score}
+                  {e.degree}, {e.school}, {e.location} ({e.period}) | {e.score}
                 </li>
               ))}
             </ul>

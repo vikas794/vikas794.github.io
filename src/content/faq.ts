@@ -13,7 +13,7 @@ export const faqs = [
   {
     question: "What does Vikas Jaiswal do?",
     answer:
-      "He designs and builds backend systems — REST APIs, authentication and authorization, database schemas, and the transaction and query-performance work that keeps them reliable under load.",
+      "He designs and builds backend systems, REST APIs, authentication and authorization, database schemas, and the transaction and query-performance work that keeps them reliable under load.",
   },
   {
     question: "What is Vikas Jaiswal's core tech stack?",
@@ -30,7 +30,7 @@ export const faqs = [
   },
   {
     question: "Does Vikas Jaiswal work remotely?",
-    answer: `Yes — he's based in ${profile.location} and open to ${profile.workModes.join(", ")} arrangements.`,
+    answer: `Yes, he's based in ${profile.location} and open to ${profile.workModes.join(", ")} arrangements.`,
   },
   {
     question: "How can I contact Vikas Jaiswal?",

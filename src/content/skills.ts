@@ -61,7 +61,7 @@ export const skillGroups: SkillGroup[] = [
 // "Certified" surfaces credentials on the home page itself — the full
 // list with verification links lives on /about/ and /resume/.
 export const skillLedger: { label: string; value: string }[] = [
-  { label: "Backend", value: "Java 8–25, Spring Boot 3/4, Spring MVC, Hibernate, REST APIs" },
+  { label: "Backend", value: "Java 8-25, Spring Boot 3/4, Spring MVC, Hibernate, REST APIs" },
   { label: "Security", value: "Spring Security, JWT, OAuth2, RBAC, parameterized queries" },
   { label: "Data", value: "MS SQL Server, MySQL, indexing, DDD schema design" },
   { label: "Frontend", value: "Angular, TypeScript, PrimeNG, Thymeleaf, HTML5, SCSS" },

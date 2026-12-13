@@ -32,7 +32,7 @@ export function WipeLine({ as: Tag = "span", children, className }: { as?: Eleme
     const apply = () => {
       const top = el.getBoundingClientRect().top;
       const vh = window.innerHeight;
-      const p = Math.round(clamp((vh * 0.92 + endSlack(vh) - top) / (vh * 0.3)) * 100);
+      const p = Math.round(clamp((vh * 0.98 + endSlack(vh) - top) / (vh * 0.12)) * 100);
       if (p === last) return;
       last = p;
       el.style.clipPath = p >= 100 ? "" : `inset(0 ${100 - p}% 0 0)`;

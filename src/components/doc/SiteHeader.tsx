@@ -109,7 +109,7 @@ export default function SiteHeader({
       }}
     >
       <div className="site-wrap header-bar">
-        <Link to="/" className="wordmark no-underline" aria-label="Vikas Jaiswal — home">
+        <Link to="/" className="wordmark no-underline">
           <span className="wordmark-name">Vikas Jaiswal</span>
           <span className="wordmark-role" aria-hidden="true">
             Backend engineer

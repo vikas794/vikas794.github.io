@@ -37,7 +37,7 @@ export default function CodeBlock({ code }: { code: CodeExcerpt }) {
             l.note
               ? [
                   <li key={i} className="text-code leading-relaxed text-ink-2">
-                    <span className="font-mono text-xs text-accent">L{i + 1}</span> — {l.note}
+                    <span className="font-mono text-xs text-accent">L{i + 1}</span>: {l.note}
                   </li>,
                 ]
               : []

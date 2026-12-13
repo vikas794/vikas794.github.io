@@ -42,7 +42,7 @@ export const profile = {
   region: "Maharashtra",
   country: "IN",
   postalAddress: "Santacruz, Mumbai 400055",
-  availability: "Open to backend engineering roles — remote or hybrid",
+  availability: "Open to backend engineering roles, remote or hybrid",
   workModes: ["remote", "hybrid", "on-site"] as const,
   email: "vikasjaiswal794@gmail.com",
   phoneDisplay: "+91 82915 19911",
@@ -65,9 +65,9 @@ export const profile = {
   // Hero ledger (right column must stand alone without a photo)
   ledger: [
     { label: "Role", value: "Java Backend Developer" },
-    { label: "Stack", value: "Java 8–25 · Spring Boot 4 · MS SQL Server" },
+    { label: "Stack", value: "Java 8-25 · Spring Boot 4 · MS SQL Server" },
     { label: "Location", value: "Mumbai, India" },
-    { label: "Availability", value: "Open to work — remote / hybrid" },
+    { label: "Availability", value: "Open to work, remote / hybrid" },
   ] as const,
   channels: [
     { id: "email", label: "Email", value: "vikasjaiswal794@gmail.com", href: "mailto:vikasjaiswal794@gmail.com" },

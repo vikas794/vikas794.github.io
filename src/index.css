@@ -604,7 +604,12 @@ html.vt-route::view-transition {
     animation: route-new-in 260ms var(--ease-out) both;
   }
 
+  /* The old page holds full opacity while the new one fades in over it, so no frame goes blank. */
   @keyframes route-old-out {
+    70% {
+      opacity: 1;
+    }
+
     to {
       opacity: 0;
       transform: translateX(calc(var(--vt-shift) * -1));
@@ -3042,4 +3047,37 @@ html[data-intro="play"]::before {
 html:not(.dark) .signal-field .media-loop {
   mix-blend-mode: multiply;
   opacity: 0.35;
+}
+
+/* ============================================================
+   Jury pass: hover answers in the site's motion verb (a line draws)
+   ============================================================ */
+.wordmark-name {
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 450ms var(--ease-expo);
+}
+
+.toc-link {
+  transition: color var(--dur-1) var(--ease-out), translate 350ms var(--ease-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover .wordmark-name,
+  .wordmark:focus-visible .wordmark-name {
+    background-size: 100% 2px;
+  }
+
+  .toc-link:hover {
+    translate: -4px 0;
+  }
+
+  .theme-toggle {
+    transition: background-color var(--dur-1) var(--ease-out), scale 250ms var(--ease-expo);
+  }
+
+  .theme-toggle:hover {
+    scale: 1.08;
+    background-color: var(--paper-2, var(--rule));
+  }
 }

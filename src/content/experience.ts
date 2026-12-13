@@ -18,7 +18,7 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    period: "Jul 2025 — Present",
+    period: "Jul 2025 to Present",
     role: "Software Developer",
     company: "WEQ Technologies · Mumbai",
     current: true,
@@ -28,9 +28,9 @@ export const experiences: Experience[] = [
       {
         label: "SHIPPED",
         items: [
-          "Engineered Zerodha Kite Connect OAuth integration and real-time market data streaming via WebSocket (STOMP) — supporting thousands of concurrent users on a live trading platform",
+          "Engineered Zerodha Kite Connect OAuth integration and real-time market data streaming via WebSocket (STOMP), supporting thousands of concurrent users on a live trading platform",
           "Designed a trade management system covering entry, exit, stop-loss, and bracket orders with Webhook-based real-time sync",
-          "Built a multi-channel async notification engine: FCM V1, WhatsApp Business API (Aisensy), and SMTP — zero blocking on request threads via @Async",
+          "Built a multi-channel async notification engine: FCM V1, WhatsApp Business API (Aisensy), and SMTP, zero blocking on request threads via @Async",
           "Integrated 100MS SDK with per-room JWT token generation; built automated PDF invoices with iText7 + Thymeleaf → AWS S3",
         ],
       },
@@ -38,7 +38,7 @@ export const experiences: Experience[] = [
         label: "HARDENED",
         items: [
           "Implemented granular RBAC using Spring Security @PreAuthorize across 30+ multi-tenant modules",
-          "Replaced legacy HQL string concatenation with parameterized queries — eliminated SQL injection surface across all modules",
+          "Replaced legacy HQL string concatenation with parameterized queries, eliminated SQL injection surface across all modules",
         ],
       },
       {
@@ -64,7 +64,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    period: "Jan 2024 — Jul 2025",
+    period: "Jan 2024 to Jul 2025",
     role: "Database Engineer & Backend Developer",
     company: "Medify Nexus · Mumbai",
     current: false,
@@ -74,8 +74,8 @@ export const experiences: Experience[] = [
       {
         label: "SHIPPED",
         items: [
-          "Built REST APIs secured with Spring Security + JWT for a healthcare platform — reduced external integration time by 40%",
-          "Automated ETL pipelines (Python) for health record processing — eliminated 80% of manual data-handling effort",
+          "Built REST APIs secured with Spring Security + JWT for a healthcare platform, reduced external integration time by 40%",
+          "Automated ETL pipelines (Python) for health record processing, eliminated 80% of manual data-handling effort",
         ],
       },
       {
@@ -95,12 +95,12 @@ export const experiences: Experience[] = [
     tech: ["Spring Security", "JWT", "MS SQL Server", "ETL / Python", "Multithreading", "@Async", "DDD", "Java 8+"],
   },
   {
-    period: "Feb 2022 — Jan 2024",
+    period: "Feb 2022 to Jan 2024",
     role: "Associate Software Engineer",
     company: "Wipro Pvt Ltd · Mumbai",
     current: false,
     productContext:
-      "Enterprise backend services delivered across the full SDLC in Agile sprints — REST APIs backed by Hibernate and tuned SQL.",
+      "Enterprise backend services delivered across the full SDLC in Agile sprints, REST APIs backed by Hibernate and tuned SQL.",
     groups: [
       {
         label: "SHIPPED",
@@ -112,7 +112,7 @@ export const experiences: Experience[] = [
       {
         label: "TEAM",
         items: [
-          "Collaborated in Agile sprints across a 7-person team using Jira and GitHub — peer reviews and design discussions included",
+          "Collaborated in Agile sprints across a 7-person team using Jira and GitHub, peer reviews and design discussions included",
         ],
       },
     ],

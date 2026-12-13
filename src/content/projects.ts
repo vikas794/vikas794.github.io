@@ -68,24 +68,24 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcomes: [
       { metric: "Concurrent tick consumers", before: "Polling per client", after: "Thousands on one socket", method: "WebSocket session count in production" },
-      { metric: "Request-thread blocking on market data", before: "Coupled", after: "Zero — async pipeline", method: "Thread-dump + scheduler separation review" },
+      { metric: "Request-thread blocking on market data", before: "Coupled", after: "Zero, async pipeline", method: "Thread-dump + scheduler separation review" },
     ],
     codeRef: "Tick-publish excerpt, annotated",
     code: {
       path: "BrokerWebSocketService.java",
-      honesty: "Simplified illustration of the production pattern — structure faithful, details trimmed — not a verbatim paste.",
+      honesty: "Simplified illustration of the production pattern, structure faithful, details trimmed, not a verbatim paste.",
       lines: [
         { code: "// One socket in; the STOMP broker fans each tick out to every subscribed session." },
         { code: "void onTick(Tick tick) {" },
-        { code: "  messagingTemplate.convertAndSend(", note: "Spring's in-memory simple broker owns the fan-out — no custom session loop." },
+        { code: "  messagingTemplate.convertAndSend(", note: "Spring's in-memory simple broker owns the fan-out, no custom session loop." },
         { code: "    \"/topic/ticks/\" + tick.token(), tick);" },
-        { code: "  listeners.forEach(l -> l.onTick(tick));", note: "In-process consumers (P&L, research) — not client sessions." },
+        { code: "  listeners.forEach(l -> l.onTick(tick));", note: "In-process consumers (P&L, research), not client sessions." },
         { code: "}" },
       ],
     },
     diagram: "fanout",
     whatIdDoDifferently:
-      "Two things. First, per-session backpressure accounting: today a client that stops reading is detected only when its send fails — I'd track unread depth per session and shed the slowest consumers before they cost the rest a tick. Second, a recorded tick-replay harness: market hours are the worst time to discover a fan-out regression, so I'd capture a busy hour of ticks and replay it in CI to prove the broadcast path holds before every deploy.",
+      "Two things. First, per-session backpressure accounting: today a client that stops reading is detected only when its send fails, I'd track unread depth per session and shed the slowest consumers before they cost the rest a tick. Second, a recorded tick-replay harness: market hours are the worst time to discover a fan-out regression, so I'd capture a busy hour of ticks and replay it in CI to prove the broadcast path holds before every deploy.",
     updated: "2026-04-03",
     featured: true,
   },
@@ -150,7 +150,7 @@ export const caseStudies: CaseStudy[] = [
     codeRef: "HQL-concat → parameterized, annotated",
     code: {
       path: "OrderRepositoryImpl.java",
-      honesty: "Simplified illustration of the pattern — entity and field names are generic, not a verbatim paste from the production code.",
+      honesty: "Simplified illustration of the pattern, entity and field names are generic, not a verbatim paste from the production code.",
       lines: [
         { code: "// Before: user input is spliced into the query text." },
         { code: "String hql = \"from Order o where o.status = '\" + status + \"'\";", note: "Injectable: a crafted status value changes the query itself." },

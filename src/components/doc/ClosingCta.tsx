@@ -12,10 +12,6 @@ export default function ClosingCta() {
   return (
     <section id="contact" aria-labelledby="contact-cta" className="section close">
       <div className="site-wrap">
-        <p className="status">
-          <span className="status-dot" aria-hidden="true" />
-          {profile.availability}
-        </p>
         <h2 id="contact-cta" className="close-title">
           Hiring a backend engineer? <em>Let&apos;s talk.</em>
         </h2>

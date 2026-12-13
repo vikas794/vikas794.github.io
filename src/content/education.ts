@@ -11,7 +11,7 @@ export const education: Education[] = [
     degree: "B.Sc. Computer Science",
     school: "NMFC College",
     location: "Mumbai",
-    period: "2018–2021",
+    period: "2018-2021",
     score: "CGPA 7.78/10",
   },
 ];
