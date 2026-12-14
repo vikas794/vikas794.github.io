@@ -3081,3 +3081,97 @@ html:not(.dark) .signal-field .media-loop {
     background-color: var(--paper-2, var(--rule));
   }
 }
+
+/* ---------- footer name: vector scene in the letters + lens ---------- */
+.footer-mark-stage {
+  position: relative;
+  margin-top: clamp(3rem, 2rem + 5vw, 7rem);
+  /* Bleed into the gutters so the full word fits; the layers add the padding back. */
+  margin-inline: calc(-1 * var(--gutter));
+  overflow: hidden;
+  --fan: url("/media/footer-fan-light.svg");
+}
+
+html.dark .footer-mark-stage {
+  --fan: url("/media/footer-fan-dark.svg");
+}
+
+.footer-mark-stage .footer-mark {
+  margin-top: 0;
+  padding: 0.14em var(--gutter) 0.08em; /* line-height < 1 would clip ascenders */
+}
+
+/* Letters filled with the scene (and a light sweep), clipped to the real text. */
+.footer-mark-name {
+  color: transparent;
+  background:
+    linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.65) 50%, transparent 60%) -60% 0 / 60% 100% no-repeat,
+    var(--fan) 50% 50% / 108% 108% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-mark-name {
+    animation:
+      fm-sweep 9s var(--ease-out) infinite,
+      fm-push 22s ease-in-out infinite alternate;
+  }
+
+  /* Entrance: the name is developed left to right once the footer scrolls into view. */
+  .footer-mark-stage[data-phase="armed"] .footer-mark-name {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .footer-mark-stage[data-phase="in"] .footer-mark-name {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.8s var(--ease-expo);
+  }
+}
+
+@keyframes fm-sweep {
+  0% { background-position: -60% 0, 50% 50%; }
+  45%, 100% { background-position: 160% 0, 50% 50%; }
+}
+
+@keyframes fm-push {
+  from { background-size: 60% 100%, 108% 108%; }
+  to { background-size: 60% 100%, 126% 126%; }
+}
+
+/* Behind the lens: the role at the same size as the name, drifting past. */
+.footer-mark-lens {
+  --lx: 0px;
+  --ly: 0px;
+  --lr: 0px;
+  position: absolute;
+  inset: 0;
+  clip-path: circle(var(--lr) at var(--lx) var(--ly));
+  background: var(--paper);
+  pointer-events: none;
+}
+
+.footer-mark-lens::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--lx) - var(--lr));
+  top: calc(var(--ly) - var(--lr));
+  width: calc(var(--lr) * 2);
+  height: calc(var(--lr) * 2);
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.footer-mark-lens-text {
+  color: var(--accent);
+  overflow: hidden;
+}
+
+.footer-mark-track {
+  display: inline-block;
+  animation: fm-drift 26s linear infinite;
+}
+
+@keyframes fm-drift {
+  to { transform: translateX(-50%); }
+}
