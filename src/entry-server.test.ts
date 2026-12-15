@@ -35,21 +35,18 @@ describe("entry-server", () => {
     expect(rootHtml).toContain("This page doesn&#x27;t exist.");
   });
 
-  // The enhanced experience (clock, cursor) must only
-  // appear after hydration. The prerendered home page has to be the complete,
-  // plain version a crawler or a no-JS visitor gets.
+  // The prerendered home page is the complete plain version: every scene's
+  // words, the Quick view, and no motion-only content.
   it("prerenders the home page as the complete plain version", async () => {
     const { rootHtml } = await render("/");
-    for (const id of ["top", "approach", "work", "results", "expertise", "experience", "contact"]) {
+    for (const id of ["top", "curious", "speed", "trust", "ownership", "next", "end"]) {
       expect(rootHtml).toContain(`id="${id}"`);
     }
-    expect(rootHtml).toContain("work-title");
-    expect(rootHtml).toContain("xp-tags");
-    expect(rootHtml).toContain("Where I&#x27;ve worked");
+    expect(rootHtml).toContain("How does this");
+    expect(rootHtml).toContain("fm-view-quick");
     for (const slug of ["market-ticks-fanout", "healthcare-backend-trust", "sql-injection-surface"]) {
       expect(rootHtml).toContain(`/projects/${slug}/`);
     }
-    expect(rootHtml).not.toContain("<time");
-    expect(rootHtml).not.toContain("cursor-ring");
+    expect(rootHtml).not.toContain("<canvas");
   });
 });

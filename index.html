@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="ranky-verification" content="675e361cb94d1635e192c992db348ced" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -22,33 +22,29 @@
 
     <!-- Theme & Mobile -->
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="theme-color" content="#f6f3ec" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <script>
-      // Pre-paint theme: dark is the default (the <html> element ships with
-      // class="dark", so the prerendered page and no-JS agree). Only an
-      // explicit stored "light" choice removes it, before first paint.
-      (function () {
-        try {
-          if (localStorage.getItem("theme") === "light") {
-            document.documentElement.classList.remove("dark");
-            var m = document.querySelector('meta[name="theme-color"]');
-            if (m) m.setAttribute("content", "#efede8");
-          }
-        } catch (e) {}
-      })();
-    </script>
-
-    <script>
-      // First visit to the home page: the hero waits (CSS) until the preloader finishes.
-      // A timer releases it even if scripts fail.
+      // Before first paint: theme (a stored manual choice wins, otherwise CSS
+      // follows the device) and, on the home page, the view (?view=quick or the
+      // choice kept for this visit).
       (function () {
         try {
           var d = document.documentElement;
-          if (location.pathname === "/" && sessionStorage.getItem("intro") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(min-width: 768px)").matches) {
-            d.setAttribute("data-intro", "play");
-            setTimeout(function () { d.setAttribute("data-intro", "done"); }, 2600);
+          var t = localStorage.getItem("theme");
+          var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+          if (t === "light" || t === "dark") {
+            d.classList.add(t);
+            dark = t === "dark";
+          }
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", dark ? "#0a0f1c" : "#f6f3ec");
+          if (location.pathname === "/") {
+            var q = new URLSearchParams(location.search).get("view");
+            var v = q || sessionStorage.getItem("view");
+            d.setAttribute("data-view", v === "quick" ? "quick" : "film");
+            if (q) sessionStorage.setItem("view", v === "quick" ? "quick" : "film");
           }
         } catch (e) {}
       })();

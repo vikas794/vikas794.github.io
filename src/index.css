@@ -1,32 +1,32 @@
-@import "@fontsource-variable/bricolage-grotesque/standard.css";
-@import "@fontsource-variable/newsreader/opsz-italic.css";
-@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource-variable/sora";
+@import "@fontsource/caveat/500.css";
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "tailwindcss";
+@import "./styles/film.css";
 
 /* ============================================================
-   SIGNAL — token layer (Tailwind v4). See DESIGN.md.
-   One upstream socket, thousands of sessions: a graphite ground,
-   a tight grotesk that carries the page, a serif italic for the
-   one human phrase, mono for measurements, and one hot signal.
+   TOKENS (DESIGN.md section 4). Night glows, day is a blueprint on
+   paper. Legacy names (--paper, --ink, --accent ...) alias the new
+   tokens so pages not yet restyled follow the new palette.
    ============================================================ */
 
 @theme {
-  --font-display: "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;
-  --font-serif: "Newsreader Variable", "Newsreader", "Georgia", serif;
-  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Sora Variable", system-ui, -apple-system, sans-serif;
+  --font-serif: "Sora Variable", system-ui, sans-serif;
+  --font-sans: "Sora Variable", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", "Segoe Print", cursive;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
   --text-small: 0.9375rem;
   --text-code: 0.8125rem;
 
-  --tracking-label: 0.14em;
+  --tracking-label: 0em;
   --leading-display: 1.08;
 
   --container-prose: 36rem;
   --container-evidence: 55rem;
-  --container-site: 90rem;
+  --container-site: 75rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -38,16 +38,24 @@
   --dur-base: 280ms;
   --dur-slow: 600ms;
 
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-xl: 10px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 
-  --shadow-overlay: 0 8px 32px rgb(14 15 17 / 0.16);
-  --shadow-dialog: 0 24px 64px rgb(14 15 17 / 0.24);
+  --shadow-overlay: 0 8px 32px rgb(21 26 36 / 0.12);
+  --shadow-dialog: 0 24px 64px rgb(21 26 36 / 0.2);
 }
 
 @theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-mute: var(--mute);
+  --color-build: var(--build);
+  --color-data: var(--data);
+  --color-warn: var(--warn);
+  --color-stop: var(--stop);
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
   --color-ink: var(--ink);
@@ -62,49 +70,81 @@
   --color-negative: var(--negative);
 }
 
-/* Light: bone paper, graphite ink, a deeper signal for AA on paper. */
+/* Day (the base): follows the device unless a choice is stored (html.light / html.dark). */
 :root {
-  --paper: #efede8;
-  --paper-2: #e5e2dc;
-  --ink: #0e0f11;
-  --ink-2: #3a3d43;
-  --ink-3: #5b5f66;
-  --rule: #d2cec6;
-  --rule-interactive: #7d7a74;
-  --accent: #c4360c;
-  --accent-soft: #f6d9cb;
-  --grain: 0.04;
-  --dot: #cfcbc3;
-  --field-line: rgb(14 15 17 / 0.16);
-  --on-accent: #faf8f4;
-  --positive: #17713a;
-  --negative: #a11c1c;
+  --bg: #f6f3ec;
+  --surface: #ffffff;
+  --text: #151a24;
+  --mute: #4c5567;
+  --build: #2453d4;
+  --data: #00727a;
+  --warn: #8f5300;
+  --stop: #b92d2d;
+  --glow: 0;
+  --line: rgb(21 26 36 / 0.16);
+  --on-build: #ffffff;
   --prose-max: 36rem;
   --evidence-max: 55rem;
   --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
   color-scheme: light;
 }
 
-/* Dark (default): graphite, never pure black; the signal runs hot. */
+/* Night */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg: #0a0f1c;
+    --surface: #131b2e;
+    --text: #eef2fa;
+    --mute: #a9b4cc;
+    --build: #8aaeff;
+    --data: #5ce1e6;
+    --warn: #ffb454;
+    --stop: #ff6b6b;
+    --glow: 1;
+    --line: rgb(238 242 250 / 0.16);
+    --on-build: #0a0f1c;
+    --shadow-overlay: 0 8px 32px rgb(0 0 0 / 0.45);
+    --shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+
 html.dark {
-  --paper: #0b0c0e;
-  --paper-2: #131518;
-  --ink: #edece7;
-  --ink-2: #b3b5ba;
-  --ink-3: #8b8f97;
-  --rule: #23262b;
-  --rule-interactive: #5b6068;
-  --accent: #ff5c28;
-  --accent-soft: #3a1a0f;
-  --grain: 0.05;
-  --dot: #24272c;
-  --field-line: rgb(237 236 231 / 0.13);
-  --on-accent: #0b0c0e;
-  --positive: #5be08a;
-  --negative: #ff6b6b;
+  --bg: #0a0f1c;
+  --surface: #131b2e;
+  --text: #eef2fa;
+  --mute: #a9b4cc;
+  --build: #8aaeff;
+  --data: #5ce1e6;
+  --warn: #ffb454;
+  --stop: #ff6b6b;
+  --glow: 1;
+  --line: rgb(238 242 250 / 0.16);
+  --on-build: #0a0f1c;
   --shadow-overlay: 0 8px 32px rgb(0 0 0 / 0.45);
   --shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.6);
   color-scheme: dark;
+}
+
+/* Legacy aliases for pages still on the old stylesheet. */
+:root,
+html.dark,
+html.light {
+  --paper: var(--bg);
+  --paper-2: var(--surface);
+  --ink: var(--text);
+  --ink-2: var(--mute);
+  --ink-3: var(--mute);
+  --rule: var(--line);
+  --rule-interactive: var(--mute);
+  --accent: var(--build);
+  --accent-soft: color-mix(in srgb, var(--build) 14%, var(--bg));
+  --on-accent: var(--on-build);
+  --positive: var(--data);
+  --negative: var(--stop);
+  --grain: 0;
+  --dot: var(--line);
+  --field-line: var(--line);
 }
 
 /* ---------------- base ---------------- */
@@ -211,18 +251,15 @@ h3 {
   font-variant-ligatures: none;
 }
 
-/* The one human phrase in a heading: serif italic, never bold. */
+/* The one human phrase in a heading: the build colour, same weight family. */
 h1 em,
 h2 em,
 h3 em,
 .serif-em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-stretch: 100%;
-  letter-spacing: -0.02em;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--build);
 }
-
 .tabular {
   font-variant-numeric: tabular-nums;
 }

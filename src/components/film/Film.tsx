@@ -1,0 +1,118 @@
+import { ArrowRight, ArrowUpRight, Download, Mail } from "lucide-react";
+import { Link } from "react-router";
+import { profile } from "../../content/profile";
+import { experiences } from "../../content/experience";
+import { scenes, logoNames } from "../../content/scenes";
+import TechLogo from "../TechLogo";
+import CopyEmail from "../CopyEmail";
+import { RESUME_PDF } from "../layout/Header";
+import ChapterNav from "./ChapterNav";
+import Portrait from "./Portrait";
+import { NextFrame, OpeningFrame, OwnershipFrame, SpeedFrame, TrustFrame } from "./frames";
+
+const byId = Object.fromEntries(scenes.map((s) => [s.id, s]));
+
+function Scene({ id, children, frame, className = "" }: { id: string; children: React.ReactNode; frame?: React.ReactNode; className?: string }) {
+  const s = byId[id];
+  return (
+    <section id={id} className={`fm-scene ${className}`} aria-labelledby={`${id}-h`}>
+      <div className="fm-wrap fm-grid">
+        <div className="fm-copy">
+          <h2 id={`${id}-h`} className="fm-h2">
+            {s.title}
+          </h2>
+          <p className="fm-lede">{s.line}</p>
+          {children}
+        </div>
+        {frame && <div className="fm-art">{frame}</div>}
+      </div>
+    </section>
+  );
+}
+
+const More = ({ to, children }: { to: string; children: string }) => (
+  <Link to={to} className="fm-link">
+    {children}
+    <ArrowRight size={16} aria-hidden="true" />
+  </Link>
+);
+
+// The film as a static, fully readable page. Motion and 3D are layered on
+// top later and never gate the words.
+export default function Film() {
+  return (
+    <div className="fm-film">
+      <ChapterNav />
+      <section id="top" className="fm-scene fm-opening" aria-labelledby="opening-h">
+        <div className="fm-wrap fm-grid">
+          <div className="fm-copy">
+            <h1 id="opening-h" className="fm-h1">
+              How does this <em>work?</em>
+            </h1>
+            <p className="fm-lede">{profile.headline}.</p>
+          </div>
+          <div className="fm-art">
+            <OpeningFrame />
+          </div>
+        </div>
+      </section>
+
+      <Scene id="curious" className="fm-curious">
+        <Portrait />
+      </Scene>
+
+      <Scene id="speed" frame={<SpeedFrame />}>
+        <More to="/projects/market-ticks-fanout/">How one socket feeds thousands</More>
+      </Scene>
+
+      <Scene id="trust" frame={<TrustFrame />}>
+        <More to="/projects/sql-injection-surface/">How the injection surface was closed</More>
+      </Scene>
+
+      <Scene id="ownership" frame={<OwnershipFrame />}>
+        <a href="https://github.com/vikas794/atlas" className="fm-link" target="_blank" rel="noopener noreferrer">
+          Atlas on GitHub
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+        <ul className="fm-logos" aria-label="Technologies I use">
+          {logoNames.map((n) => (
+            <TechLogo key={n} name={n} />
+          ))}
+        </ul>
+      </Scene>
+
+      <Scene id="next" frame={<NextFrame />}>
+        <More to="/about/">How I work</More>
+      </Scene>
+
+      <section id="end" className="fm-scene fm-end" aria-labelledby="end-h">
+        <div className="fm-wrap">
+          <h2 id="end-h" className="fm-h2">
+            {byId.end.title}
+          </h2>
+          <ol className="fm-rows" aria-label="Experience">
+            {experiences.map((e) => (
+              <li key={e.company}>
+                <span className="fm-row-role">{e.role}</span>
+                <span className="fm-row-co">{e.company.split(" · ")[0]}</span>
+                <span className="fm-row-when">{e.period}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="fm-lede">{byId.end.line}</p>
+          <div className="fm-actions">
+            <a href={`mailto:${profile.email}`} className="fm-btn fm-btn-primary fm-btn-lg">
+              <Mail size={18} aria-hidden="true" />
+              Email me
+            </a>
+            <a href={RESUME_PDF} download className="fm-btn fm-btn-ghost fm-btn-lg">
+              <Download size={18} aria-hidden="true" />
+              Résumé
+            </a>
+            <CopyEmail email={profile.email} className="fm-btn fm-btn-quiet fm-btn-lg" />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

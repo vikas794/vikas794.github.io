@@ -18,13 +18,11 @@ describe('App', () => {
     // New document chrome
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Vikas Jaiswal' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Vikas Jaiswal/ })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Quick view/ }).length).toBeGreaterThan(0);
 
-    // Home route: single display h1 + proof strip
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'I build the backends that move money, data, and messages'
-    );
-    expect(screen.getByRole('heading', { name: 'Results, measured' })).toBeInTheDocument();
-    expect(screen.getByText('Selected work')).toBeInTheDocument();
+    // Home route: the film's single h1 and its scene headings
+    expect(screen.getAllByRole('heading', { level: 1 })[0]).toHaveTextContent('How does this work?');
+    expect(screen.getByRole('heading', { name: 'Fetch once, cache, share with many.' })).toBeInTheDocument();
   });
 });

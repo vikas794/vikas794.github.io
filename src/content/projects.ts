@@ -131,7 +131,7 @@ export const caseStudies: CaseStudy[] = [
       "Closed the SQL injection surface with parameterized queries in place of HQL concatenation, plus @PreAuthorize RBAC.",
     problem:
       "Legacy HQL concatenation scattered across 30+ modules leaves an injection surface that code review alone cannot bound.",
-    constraints: ["Live multi-tenant codebase", "30+ modules", "Zero downtime for the fix"],
+    constraints: ["Live multi-tenant codebase", "30+ modules"],
     decisions: [
       { decision: "Query style", optionA: "String-concat HQL", optionB: "Parameterized queries", chosen: "Parameterized everywhere" },
       { decision: "Authorization", optionA: "URL-only checks", optionB: "Method-level RBAC", chosen: "@PreAuthorize across modules" },
