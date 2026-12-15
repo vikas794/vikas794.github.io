@@ -45,6 +45,21 @@
             var v = q || sessionStorage.getItem("view");
             d.setAttribute("data-view", v === "quick" ? "quick" : "film");
             if (q) sessionStorage.setItem("view", v === "quick" ? "quick" : "film");
+            // Opening: once per session, never with reduced motion or Quick view.
+            if (v !== "quick" && !sessionStorage.getItem("intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              d.setAttribute("data-intro", "play");
+              // Ends on any click, key or scroll, or after 3s. Never blocks.
+              var end = function () {
+                if (d.getAttribute("data-intro") !== "play") return;
+                d.setAttribute("data-intro", "done");
+                try { sessionStorage.setItem("intro", "1"); } catch (e) {}
+                window.dispatchEvent(new Event("fm-intro-done"));
+              };
+              ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(function (n) {
+                addEventListener(n, end, { passive: true, once: true });
+              });
+              setTimeout(end, 3000);
+            }
           }
         } catch (e) {}
       })();

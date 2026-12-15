@@ -1,0 +1,75 @@
+import { useEffect, useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { BoxGeometry, EdgesGeometry, LineDashedMaterial, LineSegments, type Group } from "three";
+import gsap from "gsap";
+import Stage from "./Stage";
+import Block from "./Block";
+import { useTokens, type Tokens } from "./tokens";
+
+const SIZE = 1.5;
+
+// The question's answer is a solid block: it rises out of the flat sketch,
+// then an unfinished (dashed) block hovers above it.
+function Scene({ t }: { t: Tokens }) {
+  const cube = useRef<Group>(null);
+  const ghost = useRef<Group>(null);
+  const state = useRef({ lift: 0 });
+
+  const dashed = useMemo(() => {
+    const g = new EdgesGeometry(new BoxGeometry(0.9, 0.9, 0.9));
+    const m = new LineDashedMaterial({ color: t.data, dashSize: 0.1, gapSize: 0.08 });
+    const l = new LineSegments(g, m);
+    l.computeLineDistances();
+    return l;
+  }, [t.data]);
+
+  useEffect(() => {
+    const intro = document.documentElement.getAttribute("data-intro") === "play";
+    // Lift once the typed headline and the sketch are done (about 1.6s after
+    // navigation). If 3D arrives after that, the SVG block was already showing,
+    // so start lifted instead of replaying the rise.
+    const wait = 1.6 - performance.now() / 1000;
+    const rise = intro && wait > 0;
+    const tween = gsap.to(state.current, { lift: 1, duration: rise ? 1.1 : 0.01, delay: rise ? wait : 0, ease: "power3.out" });
+    const done = () => tween.progress(1);
+    window.addEventListener("fm-intro-done", done);
+    return () => {
+      window.removeEventListener("fm-intro-done", done);
+      tween.kill();
+    };
+  }, []);
+
+  useFrame(({ clock }) => {
+    const e = state.current.lift;
+    if (cube.current) {
+      const s = 0.04 + 0.96 * e;
+      cube.current.scale.y = s;
+      cube.current.position.y = (SIZE * s) / 2;
+    }
+    if (ghost.current) {
+      ghost.current.visible = e > 0.7;
+      ghost.current.position.y = SIZE + 0.75 + Math.sin(clock.elapsedTime * 1.4) * 0.06;
+      ghost.current.scale.setScalar(Math.min(1, Math.max(0, (e - 0.7) / 0.3)));
+    }
+  });
+
+  return (
+    <>
+      <group ref={cube}>
+        <Block t={t} size={[SIZE, SIZE, SIZE]} />
+      </group>
+      <group ref={ghost}>
+        <primitive object={dashed} />
+      </group>
+    </>
+  );
+}
+
+export default function OpeningStage({ onReady }: { onReady: () => void }) {
+  const t = useTokens();
+  return (
+    <Stage worldWidth={6.5} target={[-0.9, 1.5, 0.9]} onReady={onReady}>
+      <Scene t={t} />
+    </Stage>
+  );
+}

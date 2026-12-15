@@ -7,7 +7,9 @@ import TechLogo from "../TechLogo";
 import CopyEmail from "../CopyEmail";
 import { RESUME_PDF } from "../layout/Header";
 import ChapterNav from "./ChapterNav";
+import Typed from "./Typed";
 import Portrait from "./Portrait";
+import Staged from "./Staged";
 import { NextFrame, OpeningFrame, OwnershipFrame, SpeedFrame, TrustFrame } from "./frames";
 
 const byId = Object.fromEntries(scenes.map((s) => [s.id, s]));
@@ -46,13 +48,15 @@ export default function Film() {
       <section id="top" className="fm-scene fm-opening" aria-labelledby="opening-h">
         <div className="fm-wrap fm-grid">
           <div className="fm-copy">
-            <h1 id="opening-h" className="fm-h1">
-              How does this <em>work?</em>
+            <h1 id="opening-h" className="fm-h1" aria-label="How does this work?">
+              <Typed words={[{ text: "How" }, { text: "does" }, { text: "this" }, { text: "work?", em: true }]} />
             </h1>
             <p className="fm-lede">{profile.headline}.</p>
           </div>
           <div className="fm-art">
-            <OpeningFrame />
+            <Staged kind="opening" ratio="420 / 310">
+              <OpeningFrame />
+            </Staged>
           </div>
         </div>
       </section>
@@ -61,7 +65,11 @@ export default function Film() {
         <Portrait />
       </Scene>
 
-      <Scene id="speed" frame={<SpeedFrame />}>
+      <Scene id="speed" frame={
+          <Staged kind="speed" ratio="420 / 260">
+            <SpeedFrame />
+          </Staged>
+        }>
         <More to="/projects/market-ticks-fanout/">How one socket feeds thousands</More>
       </Scene>
 

@@ -95,8 +95,33 @@ html.dark .fm-ico-moon { display: none; }
 .cross-line { stroke: var(--stop); stroke-width: 3; stroke-linecap: round; }
 .frame-label { font: 500 16px var(--font-sans); fill: var(--mute); }
 .frame-hand { font: 500 24px var(--font-hand); fill: var(--build); }
-.sketch path { stroke: var(--build); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: fm-draw 1.6s var(--ease-out) 0.2s forwards; }
+.sketch path { stroke: var(--build); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fm-h1 .w { display: inline-block; white-space: nowrap; }
+
+/* ---------- Opening intro: html[data-intro="play"], 3s at most ---------- */
+html[data-intro="play"] .sketch path { stroke-dashoffset: 1; animation: fm-draw 1.4s var(--ease-out) 0.35s forwards; }
+html[data-intro="play"] .sketch path:nth-child(2) { animation-delay: 1.5s; animation-duration: 0.1s; }
+html[data-intro="play"] .sketch path:nth-child(3) { animation-delay: 1.1s; animation-duration: 0.7s; }
+html[data-intro="play"] .fm-h1 .ch { opacity: 0; animation: fm-type 1ms steps(1) forwards; animation-delay: calc(var(--i) * 38ms + 0.1s); }
+html[data-intro="play"] .fm-opening .fm-lede { opacity: 0; transform: translateY(8px); animation: fm-rise 360ms var(--ease-out) 0.9s forwards; }
+html[data-intro="play"] .fm-opening .frame-hand { opacity: 0; animation: fm-type 1ms steps(1) 1.8s forwards; }
+html[data-intro="play"] .fm-opening .cube-fallback { opacity: 0; animation: fm-rise 600ms var(--ease-out) 1.7s forwards; }
+@media (max-width: 767px) {
+  /* phones: type fast so the headline is complete almost at first paint (LCP) */
+  html[data-intro="play"] .fm-h1 .ch { animation-delay: calc(var(--i) * 12ms + 0.05s); }
+  html[data-intro="play"] .fm-opening .fm-lede { animation-delay: 0.45s; }
+}
 @keyframes fm-draw { to { stroke-dashoffset: 0; } }
+@keyframes fm-type { to { opacity: 1; } }
+@keyframes fm-rise { to { opacity: 1; transform: none; } }
+
+/* ---------- 3D stage layered over the SVG frame ---------- */
+.fm-staged { position: relative; width: 100%; max-width: 520px; margin-inline: auto; }
+.fm-staged .fm-frame { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.fm-canvas { position: absolute; inset: 0; pointer-events: none; }
+.fm-canvas canvas { display: block; }
+.fm-staged.is-3d .cube-fallback { display: none; }
+.fm-staged[data-kind="speed"].is-3d .fm-frame { visibility: hidden; }
 
 /* ---------- portrait: background layer, behind the words ---------- */
 .fm-curious { position: relative; isolation: isolate; overflow: hidden; }
@@ -168,6 +193,5 @@ html.dark .fm-portrait-night { display: block; }
 .fm-footer-fine { margin-top: 20px; color: var(--mute); font-size: 0.8125rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sketch path { animation: none; stroke-dashoffset: 0; }
   .fm-btn, .fm-icon-btn, .fm-proof { transition: none; }
 }

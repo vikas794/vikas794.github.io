@@ -14,9 +14,11 @@ export function OpeningFrame() {
         </g>
         <text className="frame-hand" x="210" y="300" textAnchor="middle">how does it work?</text>
       </g>
-      <Box x={20} y={-70} z={-10} w={64} d={64} h={64} />
-      <Line from={[52, -38, 54]} to={[52, -38, 90]} className="lane lane-dash" />
-      <Box x={36} y={-54} z={96} w={32} d={32} h={14} tone="data" dashed />
+      <g className="cube-fallback">
+        <Box x={20} y={-70} z={-10} w={64} d={64} h={64} />
+        <Line from={[52, -38, 54]} to={[52, -38, 90]} className="lane lane-dash" />
+        <Box x={36} y={-54} z={96} w={32} d={32} h={14} tone="data" dashed />
+      </g>
     </Frame>
   );
 }

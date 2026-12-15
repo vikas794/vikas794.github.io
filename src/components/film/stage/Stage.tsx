@@ -1,0 +1,66 @@
+/* eslint-disable react-hooks/immutability -- imperative three.js updates inside useFrame */
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Vector3 } from "three";
+
+// One camera and one light for every scene: true isometric, orthographic,
+// light from the upper left so top > left face > right face.
+const LOOK = new Vector3();
+
+function Rig({ worldWidth, target, progress }: { worldWidth: number; target: [number, number, number]; progress?: { current: number } }) {
+  const { camera, size } = useThree();
+  useFrame(() => {
+    const p = progress?.current ?? 0;
+    const base = size.width / worldWidth;
+    const cam = camera as import("three").OrthographicCamera;
+    cam.zoom = base * (1 + 0.1 * p); // the camera pushes in as you scroll
+    const pan = (p - 0.5) * 0.9;
+    cam.position.set(10 + pan, 10, 10 - pan);
+    cam.lookAt(LOOK.set(target[0] + pan, target[1], target[2] - pan));
+    cam.updateProjectionMatrix();
+  });
+  return null;
+}
+
+export default function Stage({
+  children,
+  worldWidth,
+  target = [0, 0.5, 0],
+  progress,
+  onReady,
+}: {
+  children: ReactNode;
+  worldWidth: number;
+  target?: [number, number, number];
+  progress?: { current: number };
+  onReady: () => void;
+}) {
+  const host = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+
+  // Pause rendering when off screen (the tab being hidden pauses rAF itself).
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
+    if (host.current) io.observe(host.current);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={host} className="fm-canvas" aria-hidden="true">
+      <Canvas
+        orthographic
+        flat
+        dpr={[1, 2]}
+        frameloop={visible ? "always" : "never"}
+        gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
+        camera={{ position: [10, 10, 10], zoom: 60, near: -50, far: 100 }}
+        onCreated={onReady}
+      >
+        <ambientLight intensity={0.8} />
+        <directionalLight position={[3, 8, 6]} intensity={3.1} />
+        <Rig worldWidth={worldWidth} target={target} progress={progress} />
+        {children}
+      </Canvas>
+    </div>
+  );
+}
