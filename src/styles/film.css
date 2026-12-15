@@ -121,24 +121,23 @@ html[data-intro="play"] .fm-opening .cube-fallback { opacity: 0; animation: fm-r
 .fm-canvas { position: absolute; inset: 0; pointer-events: none; }
 .fm-canvas canvas { display: block; }
 .fm-staged.is-3d .cube-fallback { display: none; }
-.fm-staged[data-kind="speed"].is-3d .fm-frame { visibility: hidden; }
+.fm-staged:not([data-kind="opening"]).is-3d .fm-frame { visibility: hidden; }
 
 /* ---------- portrait: background layer, behind the words ---------- */
 .fm-curious { position: relative; isolation: isolate; overflow: hidden; }
 .fm-curious .fm-copy { padding-top: clamp(0px, 48vw, 340px); }
 @media (min-width: 768px) { .fm-curious { min-height: 640px; display: grid; align-items: center; } .fm-curious .fm-copy { padding-top: 0; max-width: 34rem; } }
-.fm-portrait { position: absolute; z-index: -1; top: 0; right: 0; width: min(78vw, 420px); opacity: 0.4; pointer-events: none;
+.fm-portrait { --po: 0.4; position: absolute; z-index: -1; top: 0; right: 0; width: min(78vw, 420px); opacity: var(--po); pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent); }
-@media (min-width: 768px) { .fm-portrait { top: auto; bottom: 0; width: 560px; opacity: 0.55; right: max(0px, calc((100vw - 75rem) / 2)); } }
+@media (min-width: 768px) { .fm-portrait { top: auto; bottom: 0; width: 560px; --po: 0.55; right: max(0px, calc((100vw - 75rem) / 2)); } }
 .fm-portrait img { display: block; width: 100%; height: auto; }
-.fm-portrait-day { display: block; }
-.fm-portrait-night { display: none; }
-html.dark .fm-portrait-day { display: none; }
-html.dark .fm-portrait-night { display: block; }
-@media (prefers-color-scheme: dark) {
-  html:not(.light) .fm-portrait-day { display: none; }
-  html:not(.light) .fm-portrait-night { display: block; }
+/* The photo fades in behind the sketch as the scene arrives. */
+@supports (animation-timeline: view()) {
+  .fm-portrait { animation: fm-photo linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; }
 }
+@keyframes fm-photo { from { opacity: 0; } to { opacity: var(--po); } }
+.fm-rv { opacity: 0; transform: translateY(16px); }
+.fm-rv.is-in { opacity: 1; transform: none; transition: opacity 350ms var(--ease-out), transform 350ms var(--ease-out); }
 
 /* ---------- chapter indicator (desktop) ---------- */
 .fm-chapters { display: none; }
