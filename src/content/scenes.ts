@@ -30,7 +30,7 @@ export const scenes: Scene[] = [
     id: "ownership",
     chapter: "Owns it",
     title: "From requirement to production.",
-    line: "Data, API and a React screen as one system. In Atlas, a personal project, I moved a prototype to a layered FastAPI and React app.",
+    line: "Data, API and a React screen as one system. Atlas is the one I built end to end on my own.",
   },
   {
     id: "next",

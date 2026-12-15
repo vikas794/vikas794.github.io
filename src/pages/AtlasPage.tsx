@@ -51,8 +51,7 @@ export default function AtlasPage() {
           <ul className="at-list">{atlas.does.map((x) => <li key={x}>{x}</li>)}</ul>
         </section>
         <section aria-labelledby="at-mine">
-          <h2 id="at-mine" className="at-h">My part</h2>
-          <p className="at-note">Atlas is a shared project. This list is the work recorded under my commits.</p>
+          <h2 id="at-mine" className="at-h">What I built</h2>
           <ul className="at-list">{atlas.mine.map((x) => <li key={x}>{x}</li>)}</ul>
         </section>
         <section aria-labelledby="at-dec">
