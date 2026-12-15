@@ -16,6 +16,9 @@ class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
 const stages = {
   opening: lazy(() => import("./stage/OpeningStage")),
   speed: lazy(() => import("./stage/SpeedStage")),
+  trust: lazy(() => import("./stage/TrustStage")),
+  ownership: lazy(() => import("./stage/OwnershipStage")),
+  next: lazy(() => import("./stage/NextStage")),
 };
 
 // The SVG frame always renders (it is the no-3D version). When 3D is allowed,

@@ -1,14 +1,11 @@
 /* eslint-disable react-hooks/immutability -- imperative three.js updates inside useFrame */
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, InstancedMesh, LineBasicMaterial, LineSegments, Object3D, Vector3, type Mesh } from "three";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Stage from "./Stage";
 import Block from "./Block";
 import { useTokens, type Tokens } from "./tokens";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useScrollProgress } from "./scroll";
 
 const PHONE = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
 const COLS = PHONE ? 6 : 8;
@@ -42,13 +39,6 @@ function Scene({ t, progress }: { t: Tokens; progress: { current: number } }) {
     const m = new LineBasicMaterial({ color: new Color(t.data), transparent: true, opacity: 0.45 });
     return new LineSegments(g, m);
   }, [t.data]);
-
-  useEffect(() => {
-    const host = document.getElementById("speed");
-    if (!host) return;
-    const st = ScrollTrigger.create({ trigger: host, start: "top 85%", end: "bottom 30%", scrub: true, onUpdate: (s) => (progress.current = s.progress) });
-    return () => st.kill();
-  }, [progress]);
 
   const tmp = useMemo(() => new Object3D(), []);
   const from = useMemo(() => new Vector3(), []);
@@ -111,7 +101,7 @@ function Scene({ t, progress }: { t: Tokens; progress: { current: number } }) {
 
 export default function SpeedStage({ onReady }: { onReady: () => void }) {
   const t = useTokens();
-  const progress = useRef(0);
+  const progress = useScrollProgress("speed");
   return (
     <Stage worldWidth={10.8} target={[0.6, 1.5, 0.6]} progress={progress} onReady={onReady}>
       <Scene t={t} progress={progress} />

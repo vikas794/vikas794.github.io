@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ArrowRight, ArrowUpRight, Download, Mail } from "lucide-react";
 import { Link } from "react-router";
 import { profile } from "../../content/profile";
@@ -41,7 +42,21 @@ const More = ({ to, children }: { to: string; children: string }) => (
 
 // The film as a static, fully readable page. Motion and 3D are layered on
 // top later and never gate the words.
+// Text enters once as it scrolls into view. Only what starts below the fold
+// is hidden, and only after hydration, so nothing is ever hidden without JS.
+function useRevealOnce() {
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = [...document.querySelectorAll<HTMLElement>(".fm-scene:not(.fm-opening) .fm-copy, .fm-rows")].filter((el) => el.getBoundingClientRect().top > innerHeight);
+    els.forEach((el) => el.classList.add("fm-rv"));
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("is-in"), io.unobserve(e.target))), { rootMargin: "0px 0px -10% 0px" });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 export default function Film() {
+  useRevealOnce();
   return (
     <div className="fm-film">
       <ChapterNav />
@@ -73,11 +88,19 @@ export default function Film() {
         <More to="/projects/market-ticks-fanout/">How one socket feeds thousands</More>
       </Scene>
 
-      <Scene id="trust" frame={<TrustFrame />}>
+      <Scene id="trust" frame={
+          <Staged kind="trust" ratio="420 / 250">
+            <TrustFrame />
+          </Staged>
+        }>
         <More to="/projects/sql-injection-surface/">How the injection surface was closed</More>
       </Scene>
 
-      <Scene id="ownership" frame={<OwnershipFrame />}>
+      <Scene id="ownership" frame={
+          <Staged kind="ownership" ratio="420 / 320">
+            <OwnershipFrame />
+          </Staged>
+        }>
         <a href="https://github.com/vikas794/atlas" className="fm-link" target="_blank" rel="noopener noreferrer">
           Atlas on GitHub
           <ArrowUpRight size={16} aria-hidden="true" />
@@ -89,7 +112,11 @@ export default function Film() {
         </ul>
       </Scene>
 
-      <Scene id="next" frame={<NextFrame />}>
+      <Scene id="next" frame={
+          <Staged kind="next" ratio="420 / 320">
+            <NextFrame />
+          </Staged>
+        }>
         <More to="/about/">How I work</More>
       </Scene>
 

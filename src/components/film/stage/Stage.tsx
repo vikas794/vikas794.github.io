@@ -7,16 +7,16 @@ import { Vector3 } from "three";
 // light from the upper left so top > left face > right face.
 const LOOK = new Vector3();
 
-function Rig({ worldWidth, target, progress }: { worldWidth: number; target: [number, number, number]; progress?: { current: number } }) {
+function Rig({ worldWidth, target, progress, zoom, pan }: { worldWidth: number; target: [number, number, number]; progress?: { current: number }; zoom: [number, number]; pan: boolean }) {
   const { camera, size } = useThree();
   useFrame(() => {
     const p = progress?.current ?? 0;
     const base = size.width / worldWidth;
     const cam = camera as import("three").OrthographicCamera;
-    cam.zoom = base * (1 + 0.1 * p); // the camera pushes in as you scroll
-    const pan = (p - 0.5) * 0.9;
-    cam.position.set(10 + pan, 10, 10 - pan);
-    cam.lookAt(LOOK.set(target[0] + pan, target[1], target[2] - pan));
+    cam.zoom = base * (zoom[0] + (zoom[1] - zoom[0]) * p); // the camera moves as you scroll
+    const pn = pan ? (p - 0.5) * 0.9 : 0;
+    cam.position.set(10 + pn, 10, 10 - pn);
+    cam.lookAt(LOOK.set(target[0] + pn, target[1], target[2] - pn));
     cam.updateProjectionMatrix();
   });
   return null;
@@ -27,12 +27,16 @@ export default function Stage({
   worldWidth,
   target = [0, 0.5, 0],
   progress,
+  zoom = [1, 1.1],
+  pan = true,
   onReady,
 }: {
   children: ReactNode;
   worldWidth: number;
   target?: [number, number, number];
   progress?: { current: number };
+  zoom?: [number, number];
+  pan?: boolean;
   onReady: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -58,7 +62,7 @@ export default function Stage({
       >
         <ambientLight intensity={0.8} />
         <directionalLight position={[3, 8, 6]} intensity={3.1} />
-        <Rig worldWidth={worldWidth} target={target} progress={progress} />
+        <Rig worldWidth={worldWidth} target={target} progress={progress} zoom={zoom} pan={pan} />
         {children}
       </Canvas>
     </div>
