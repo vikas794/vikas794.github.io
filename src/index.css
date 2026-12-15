@@ -1408,17 +1408,13 @@ html {
   color: var(--ink-2);
 }
 
-/* Headline emphasis everywhere (HeadlineReveal's <Mark>): the serif italic
-   phrase in the signal colour. No highlighter swipe in this world. */
+/* Headline emphasis (HeadlineReveal's <Mark>): same Sora, build colour. */
 .mark {
   background: none;
-  color: var(--accent);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-stretch: 100%;
-  letter-spacing: -0.02em;
-  padding: 0 0.04em 0 0;
+  color: var(--build);
+  font-style: normal;
+  font-weight: 600;
+  padding: 0;
   margin: 0;
   animation: none;
 }

@@ -5,6 +5,8 @@ import Home from "../pages/Home";
 import AboutPage from "../pages/AboutPage";
 import ExperiencePage from "../pages/ExperiencePage";
 import ProjectsPage from "../pages/ProjectsPage";
+import AtlasPage from "../pages/AtlasPage";
+import { atlas } from "../content/atlas";
 import ProjectDetailPage from "../pages/ProjectDetailPage";
 import ResumePage from "../pages/ResumePage";
 import ContactPage from "../pages/ContactPage";
@@ -69,6 +71,14 @@ export const routes: AppRoute[] = [
       },
     })
   ),
+  {
+    path: "/projects/atlas/",
+    element: <AtlasPage />,
+    meta: {
+      title: `Atlas | ${base}`,
+      description: atlas.metaDescription,
+    },
+  },
   {
     path: "/resume/",
     element: <ResumePage />,

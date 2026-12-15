@@ -1,4 +1,5 @@
 import Seo from "../seo/Seo";
+import { useDesktopWidth } from "../motion/media";
 import ResumePdfPreview from "../components/ResumePdfPreview";
 import { profile } from "../content/profile";
 import { experiences } from "../content/experience";
@@ -18,6 +19,7 @@ const PDF_SIZE = "54 KB";
 // fields, and PDFs are poorly tagged. The print sheet in index.css renders
 // a clean one-pager.
 export default function ResumePage() {
+  const wide = useDesktopWidth(); // phones get the buttons and the HTML text, not a PDF preview
   return (
     <>
       <Seo
@@ -49,9 +51,11 @@ export default function ResumePage() {
           </a>
         </p>
 
-        <div className="no-print mt-10 min-h-[70vh] border border-rule" role="region" aria-label="Résumé PDF preview">
-          <ResumePdfPreview file={PDF_PATH} />
-        </div>
+        {wide && (
+          <div className="no-print mt-10 min-h-[70vh] border border-rule" role="region" aria-label="Résumé PDF preview">
+            <ResumePdfPreview file={PDF_PATH} />
+          </div>
+        )}
 
         <div className="sec-scope mt-12">
           <h2 className="sec-title">HTML version, ATS-friendly</h2>

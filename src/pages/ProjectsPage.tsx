@@ -4,6 +4,8 @@ import { caseStudies, alsoShipped } from "../content/projects";
 import Reveal, { RevealItem } from "../components/Reveal";
 import HeadlineReveal from "../components/HeadlineReveal";
 import SectionHeading from "../components/SectionHeading";
+import { Link } from "react-router";
+import { atlas } from "../content/atlas";
 import FeatureMap from "../components/map/FeatureMap";
 import WorkShowcase from "../components/doc/WorkShowcase";
 
@@ -44,6 +46,13 @@ export default function ProjectsPage() {
         <div className="mt-16 md:mt-24">
           <WorkShowcase studies={caseStudies} as="h2" />
         </div>
+
+        <section aria-labelledby="atlas-h" className="mt-28">
+          <SectionHeading id="atlas-h">Personal project</SectionHeading>
+          <p className="prose mt-6">
+            <Link to="/projects/atlas/">Atlas</Link>: {atlas.answer}
+          </p>
+        </section>
 
         <section aria-labelledby="also-shipped" className="mt-28">
           <SectionHeading id="also-shipped">
