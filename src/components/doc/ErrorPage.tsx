@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { ArrowRight, Mail } from "lucide-react";
 import { Link } from "react-router";
 import Reveal, { RevealItem } from "../Reveal";
-import Magnetic from "../Magnetic";
 
 interface ErrorPageProps {
   code: string;
@@ -38,7 +37,7 @@ export default function ErrorPage({ code, eyebrow, title, message, detail }: Err
         </RevealItem>
         <RevealItem>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Magnetic>
+            
               <Link to="/" className="btn btn-primary group no-underline">
                 Back to home
                 <ArrowRight
@@ -47,7 +46,7 @@ export default function ErrorPage({ code, eyebrow, title, message, detail }: Err
                   className="transition-transform duration-150 group-hover:translate-x-1"
                 />
               </Link>
-            </Magnetic>
+            
             <Link to="/contact/" className="btn btn-ghost no-underline">
               <Mail size={16} aria-hidden="true" />
               Contact me

@@ -8,7 +8,6 @@ import Reveal, { RevealItem } from "../components/Reveal";
 import HeadlineReveal from "../components/HeadlineReveal";
 import SectionHeading from "../components/SectionHeading";
 import CopyEmail from "../components/CopyEmail";
-import Magnetic from "../components/Magnetic";
 import {
   LIMITS,
   MIN_FILL_MS,
@@ -132,9 +131,9 @@ export default function ContactPage() {
           Remote or hybrid from Mumbai, available now. Email is the fastest way to reach me, and I reply within a day.
         </p>
         <p className="mt-8 flex flex-wrap items-center gap-4">
-          <Magnetic>
+          
             <CopyEmail email={profile.email} />
-          </Magnetic>
+          
           <a href={`mailto:${profile.email}`} className="btn btn-ghost no-underline">
             Open in mail app
           </a>
@@ -227,7 +226,7 @@ export default function ContactPage() {
                     <textarea
                       id="contact-message"
                       name="message"
-                      data-lenis-prevent
+                     
                       required
                       maxLength={LIMITS.message.max}
                       aria-invalid={fieldErrors.message ? true : undefined}

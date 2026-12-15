@@ -3,20 +3,17 @@ import { Outlet, useLocation } from "react-router";
 import { useTheme } from "../hooks/useTheme";
 import { useHydrated } from "../hooks/useHydrated";
 import { prefetchResumeAssets } from "../lib/prefetchResume";
-import Navbar from "./doc/SiteHeader";
-import Footer from "./doc/SiteFooter";
+import Header from "./layout/Header";
+import Footer from "./layout/Footer";
+import BottomBar from "./layout/BottomBar";
 import BackToTop from "./doc/BackToTop";
 import ErrorBoundary from "./ErrorBoundary";
-import SmoothScroll from "../motion/SmoothScroll";
 import ToastHost from "./Toast";
-import Enhancements from "../motion/Enhancements";
-import Preloader from "./signal/Preloader";
-import SoundEngine from "./SoundEngine";
 
 // Route changes move focus to <main>, scroll to top, and announce via a
 // polite live region. <main id="main" tabindex="-1"> — no redundant role=main.
 export default function AppShell() {
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
   const location = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const liveRef = useRef<HTMLDivElement>(null);
@@ -44,15 +41,11 @@ export default function AppShell() {
 
   return (
     <>
-      <SmoothScroll />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Preloader />
-      <SoundEngine />
-      <Enhancements />
       <ToastHost />
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <Header toggleTheme={toggleTheme} />
       <main id="main" tabIndex={-1} ref={mainRef} className="relative isolate">
         <ErrorBoundary key={location.pathname}>
           <Outlet />
@@ -60,6 +53,7 @@ export default function AppShell() {
       </main>
       <Footer />
       <BackToTop />
+      <BottomBar />
       <div ref={liveRef} className="sr-only" aria-live="polite" role="status" />
     </>
   );
