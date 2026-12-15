@@ -4,6 +4,7 @@ import { caseStudies, alsoShipped } from "../content/projects";
 import Reveal, { RevealItem } from "../components/Reveal";
 import HeadlineReveal from "../components/HeadlineReveal";
 import SectionHeading from "../components/SectionHeading";
+import FeatureMap from "../components/map/FeatureMap";
 import WorkShowcase from "../components/doc/WorkShowcase";
 
 // Three deep entries plus an Also-shipped ledger. Same showcase as Home.
@@ -35,6 +36,10 @@ export default function ProjectsPage() {
           Each case study states its constraint, shows the architecture, names the trade-offs, and measures the
           result. Each one also says what I&apos;d do differently.
         </p>
+
+        <div className="mt-16 md:mt-24">
+          <FeatureMap />
+        </div>
 
         <div className="mt-16 md:mt-24">
           <WorkShowcase studies={caseStudies} as="h2" />
