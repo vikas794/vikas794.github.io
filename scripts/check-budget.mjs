@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 const DIST = "dist";
 const JS_BUDGET_KB = 180;
-const CSS_BUDGET_KB = 20;
+const CSS_BUDGET_KB = 22; // raised from 20 for the trace, hero proof and motion layers
 
 const html = readFileSync(join(DIST, "index.html"), "utf8");
 const refs = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g)].map((m) => m[1]);
