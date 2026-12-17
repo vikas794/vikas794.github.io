@@ -3,6 +3,7 @@ import { ArrowRight, Download, Mail } from "lucide-react";
 import { Link } from "react-router";
 import { homeFaqs } from "../../content/faq";
 import { profile } from "../../content/profile";
+import { proofStrip } from "../../content/projects";
 import { experiences } from "../../content/experience";
 import { scenes, logoNames } from "../../content/scenes";
 import TechLogo from "../TechLogo";
@@ -73,6 +74,20 @@ export default function Film() {
             <p className="fm-lede">
               <strong>{profile.name}</strong>, Java Spring Boot developer in {profile.locality}. {profile.headline}.
             </p>
+            <p className="status fm-hero-status">
+              <span className="status-dot" aria-hidden="true" />
+              {profile.availability}
+            </p>
+            <ul className="fm-hero-proof" aria-label="Results, measured">
+              {[proofStrip[0], proofStrip[1], proofStrip[3]].map((p) => (
+                <li key={p.label}>
+                  <a href={`#work`}>
+                    <strong>{p.value}</strong>
+                    <span>{p.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="fm-art">
             <Staged kind="opening" ratio="420 / 310">
