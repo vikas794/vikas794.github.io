@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { BoxGeometry, EdgesGeometry, LineDashedMaterial, LineSegments, type Group } from "three";
+import { BoxGeometry, EdgesGeometry, LineDashedMaterial, LineSegments, type Group, type Mesh } from "three";
 import gsap from "gsap";
 import Stage from "./Stage";
 import Block from "./Block";
@@ -8,6 +8,7 @@ import { useTokens, type Tokens } from "./tokens";
 import { useFinePointer, useMotionOk } from "../../../motion/media";
 
 const SIZE = 1.5;
+const PACKETS = 4; // small blocks that stream into the big one: many requests, one answer
 
 // The question's answer is a solid block: it rises out of the flat sketch,
 // then an unfinished (dashed) block hovers above it.
@@ -42,6 +43,7 @@ function Scene({ t }: { t: Tokens }) {
 
   // The blocks turn toward the pointer (fine pointers only); everyone else gets a slow sway.
   const rig = useRef<Group>(null);
+  const packets = useRef<(Mesh | null)[]>([]);
   const aim = useRef(0);
   const motionOk = useMotionOk();
   const fine = useFinePointer();
@@ -58,6 +60,13 @@ function Scene({ t }: { t: Tokens }) {
       rig.current.rotation.y += (want - rig.current.rotation.y) * Math.min(1, dt * 4);
     }
     const e = state.current.lift;
+    packets.current.forEach((m, i) => {
+      if (!m) return;
+      const k = ((clock.elapsedTime * 0.22 + i / PACKETS) % 1);
+      m.visible = e > 0.9;
+      m.position.set(0.85 + (1 - k) * 4.2, 0.12, ((i % 2) - 0.5) * 0.7);
+      m.scale.setScalar(Math.min(1, (1 - k) * 4, k * 6));
+    });
     if (cube.current) {
       const s = 0.04 + 0.96 * e;
       cube.current.scale.y = s;
@@ -75,6 +84,12 @@ function Scene({ t }: { t: Tokens }) {
       <group ref={cube}>
         <Block t={t} size={[SIZE, SIZE, SIZE]} />
       </group>
+      {Array.from({ length: PACKETS }, (_, i) => (
+        <mesh key={i} ref={(m) => { packets.current[i] = m; }} visible={false}>
+          <boxGeometry args={[0.2, 0.2, 0.2]} />
+          <meshBasicMaterial color={t.data} />
+        </mesh>
+      ))}
       <group ref={ghost}>
         <primitive object={dashed} />
       </group>
