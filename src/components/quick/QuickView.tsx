@@ -15,9 +15,9 @@ export default function QuickView() {
   return (
     <div className="fm-quick">
       <div className="fm-wrap">
-        <h1 className="fm-h1 fm-h1-quick">
+        <h2 className="fm-h1 fm-h1-quick">
           {profile.role}, <em>{profile.experienceYears}+ years.</em>
-        </h1>
+        </h2>
         <p className="fm-lede">{profile.headline}. {profile.availability}.</p>
 
         <h2 className="fm-h3">What can he prove?</h2>

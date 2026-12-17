@@ -56,7 +56,7 @@ export default function Header({ toggleTheme }: { toggleTheme: () => void }) {
           ))}
         </nav>
         <div className="fm-header-actions">
-          <a href={home ? (quick ? "/" : "/?view=quick") : "/?view=quick"} className="fm-btn fm-btn-ghost" onClick={onQuick} aria-pressed={home ? quick : undefined}>
+          <a href={home ? (quick ? "/" : "/?view=quick") : "/?view=quick"} className="fm-btn fm-btn-ghost" onClick={onQuick} role={home ? "button" : undefined} aria-pressed={home ? quick : undefined}>
             <Zap size={16} aria-hidden="true" />
             <span>{home && quick ? "Full story" : "Quick view"}</span>
           </a>

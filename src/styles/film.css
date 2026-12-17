@@ -403,3 +403,13 @@ html[data-intro="play"] .fm-opening .fm-hero-proof { opacity: 0; transform: tran
     @keyframes fm-drift { from { transform: translateY(36px); } to { transform: translateY(-36px); } }
   }
 }
+
+/* jury pass: hover feedback on nav + brand, 24px hit area on inline links, anchor offset */
+.fm-nav a { background: linear-gradient(currentColor, currentColor) 14px calc(100% - 8px) / 0 1px no-repeat; transition: color 200ms var(--ease-out), background-size 260ms var(--ease-out); }
+.fm-nav a:hover, .fm-nav a[aria-current="page"] { background-size: calc(100% - 28px) 1px; }
+.fm-brand-name { transition: letter-spacing 260ms var(--ease-out); }
+.fm-brand:hover .fm-brand-name { letter-spacing: 0.02em; }
+.ledger-value a, .prose a { display: inline-block; min-height: 24px; line-height: 24px; }
+.prose a { display: inline; }
+[id] { scroll-margin-top: 88px; }
+@media (prefers-reduced-motion: reduce) { .fm-nav a, .fm-brand-name { transition: none; } }
