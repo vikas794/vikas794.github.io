@@ -64,4 +64,11 @@ export const faqs = [
     question: "How much experience does Vikas Jaiswal have as a Java backend engineer?",
     answer: `${profile.experienceYears}+ years of professional Java backend development since ${profile.experienceSince}, with Java 8 through 25 and Spring Boot 3 and 4 in production across ${profile.domains.join(", ")}.`,
   },
+  {
+    question: "Is there a Java developer in Mumbai open to work?",
+    answer: `Yes. ${profile.name} is a Java Spring Boot backend developer based in Mumbai (Santacruz), with ${profile.experienceYears}+ years of experience. He is ${profile.availability.toLowerCase()}. Email: ${profile.email}.`,
+  },
 ];
+
+// The short set shown on the home page and in its FAQPage JSON-LD.
+export const homeFaqs = [faqs[0], faqs[2], faqs[4], faqs[faqs.length - 1]];

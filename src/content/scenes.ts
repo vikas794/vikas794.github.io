@@ -15,6 +15,12 @@ export const scenes: Scene[] = [
     line: "Java backend developer in Mumbai, four years in. I take a feature from the first question to running in production.",
   },
   {
+    id: "trace",
+    chapter: "Trace",
+    title: "Follow one request.",
+    line: "Every request that reaches my code passes the same checkpoints.",
+  },
+  {
     id: "work",
     chapter: "Work",
     title: "What I have built, one case study per card.",

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { Link } from "react-router";
+import { homeFaqs } from "../../content/faq";
 import { profile } from "../../content/profile";
 import { experiences } from "../../content/experience";
 import { scenes, logoNames } from "../../content/scenes";
@@ -12,6 +13,7 @@ import Typed from "./Typed";
 import Portrait from "./Portrait";
 import Staged from "./Staged";
 import WorkStack from "../work/WorkStack";
+import RequestTrace from "./RequestTrace";
 import { NextFrame, OpeningFrame } from "./frames";
 
 const byId = Object.fromEntries(scenes.map((s) => [s.id, s]));
@@ -68,7 +70,9 @@ export default function Film() {
             <h1 id="opening-h" className="fm-h1" aria-label="How does this work?">
               <Typed words={[{ text: "How" }, { text: "does" }, { text: "this" }, { text: "work?", em: true }]} />
             </h1>
-            <p className="fm-lede">{profile.headline}.</p>
+            <p className="fm-lede">
+              <strong>{profile.name}</strong>, Java Spring Boot developer in {profile.locality}. {profile.headline}.
+            </p>
           </div>
           <div className="fm-art">
             <Staged kind="opening" ratio="420 / 310">
@@ -81,6 +85,8 @@ export default function Film() {
       <Scene id="curious" className="fm-curious">
         <Portrait />
       </Scene>
+
+      <RequestTrace />
 
       <section id="work" className="fm-scene fm-work" aria-labelledby="work-h">
         <div className="fm-wrap">
@@ -104,6 +110,22 @@ export default function Film() {
         }>
         <More to="/about/">How I work</More>
       </Scene>
+
+      <section id="answers" className="fm-scene fm-answers" aria-labelledby="answers-h">
+        <div className="fm-wrap">
+          <h2 id="answers-h" className="fm-h2">
+            Quick answers.
+          </h2>
+          <dl className="fm-qa">
+            {homeFaqs.map((f) => (
+              <div key={f.question}>
+                <dt>{f.question}</dt>
+                <dd>{f.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <section id="end" className="fm-scene fm-end" aria-labelledby="end-h">
         <div className="fm-wrap">
