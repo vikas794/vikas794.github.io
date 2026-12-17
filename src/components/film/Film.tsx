@@ -147,6 +147,14 @@ export default function Film() {
           <h2 id="end-h" className="fm-h2">
             {byId.end.title}
           </h2>
+          <p className="status fm-end-status">
+            <span className="status-dot" aria-hidden="true" />
+            Open now. I reply within a day.
+          </p>
+          <a href={`mailto:${profile.email}`} className="fm-bigmail">
+            {profile.email}
+            <ArrowRight size={28} aria-hidden="true" />
+          </a>
           <ol className="fm-rows" aria-label="Experience">
             {experiences.map((e) => (
               <li key={e.company}>

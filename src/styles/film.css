@@ -355,3 +355,12 @@ html[data-intro="play"] .fm-opening .fm-hero-proof { opacity: 0; transform: tran
   html[data-intro="play"] .fm-opening .fm-hero-proof { animation-delay: 0.55s; }
 }
 @media (prefers-reduced-motion: reduce) { .fm-hero-proof a { transition: none; } }
+
+/* ---------- closing: the address is the headline's answer ---------- */
+.fm-end-status { margin-top: 20px; }
+.fm-bigmail { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; max-width: 100%; color: var(--build); font-weight: 700; font-size: clamp(1rem, 0.3rem + 3.6vw, 3rem); letter-spacing: -0.02em; line-height: 1.15; text-decoration: none; overflow-wrap: anywhere;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 400ms var(--ease-out); padding-bottom: 6px; }
+.fm-bigmail:hover, .fm-bigmail:focus-visible { background-size: 100% 2px; }
+.fm-bigmail svg { flex: none; transition: transform 300ms var(--ease-out); }
+.fm-bigmail:hover svg { transform: translateX(6px); }
+@media (prefers-reduced-motion: reduce) { .fm-bigmail, .fm-bigmail svg { transition: none; } }
