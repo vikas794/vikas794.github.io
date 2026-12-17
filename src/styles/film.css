@@ -109,7 +109,7 @@ html[data-intro="play"] .fm-opening .cube-fallback { opacity: 0; animation: fm-r
 @media (max-width: 767px) {
   /* phones: type fast so the headline is complete almost at first paint (LCP) */
   html[data-intro="play"] .fm-h1 .ch { animation-delay: calc(var(--i) * 12ms + 0.05s); }
-  html[data-intro="play"] .fm-opening .fm-lede { animation-delay: 0.45s; }
+  html[data-intro="play"] .fm-opening .fm-lede { animation-delay: 0.1s; animation-duration: 200ms; }
 }
 @keyframes fm-draw { to { stroke-dashoffset: 0; } }
 @keyframes fm-type { to { opacity: 1; } }
