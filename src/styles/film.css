@@ -364,3 +364,32 @@ html[data-intro="play"] .fm-opening .fm-hero-proof { opacity: 0; transform: tran
 .fm-bigmail svg { flex: none; transition: transform 300ms var(--ease-out); }
 .fm-bigmail:hover svg { transform: translateX(6px); }
 @media (prefers-reduced-motion: reduce) { .fm-bigmail, .fm-bigmail svg { transition: none; } }
+
+/* ---------- small, purposeful motion: orientation, affordance, feedback ---------- */
+.fm-link svg, .wk-open svg { transition: transform 240ms var(--ease-out); }
+.fm-link:hover svg, .wk-open:hover svg { transform: translateX(4px); }
+.fm-logo { transition: color 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.fm-logo:hover { color: var(--text); transform: translateY(-2px); }
+.wk-card { transition: border-color 200ms var(--ease-out), box-shadow 300ms var(--ease-out); }
+.wk-card:hover { box-shadow: 0 0 0 1px var(--tone-c), 0 16px 40px -20px color-mix(in srgb, var(--tone-c) calc(var(--glow) * 55%), transparent); }
+.fm-rows li, .fm-qa > div { position: relative; transition: padding-left 280ms var(--ease-out); }
+.fm-rows li::before, .fm-qa > div::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--build); transform: scaleY(0); transform-origin: top; transition: transform 280ms var(--ease-out); }
+.fm-rows li:hover, .fm-qa > div:hover { padding-left: 14px; }
+.fm-rows li:hover::before, .fm-qa > div:hover::before { transform: scaleY(1); }
+.fm-hero-proof li:nth-child(2) a { transition-delay: 40ms; }
+.fm-hero-proof li:nth-child(3) a { transition-delay: 80ms; }
+
+/* reading progress: one hairline that fills as the story is read */
+@supports (animation-timeline: scroll()) {
+  .fm-film::before { content: ""; position: fixed; z-index: 45; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--build), var(--data)); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; animation: fm-progress linear both; animation-timeline: scroll(root block); }
+  @keyframes fm-progress { to { transform: scaleX(1); } }
+  /* headings arrive as they enter, so scrolling reads as reveal, not as jump */
+  @media (hover: hover) {
+    .fm-h2, .tr-title, .fm-logos { animation: fm-arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes fm-arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-film::before, .fm-h2, .tr-title, .fm-logos { animation: none !important; }
+  .fm-link svg, .wk-open svg, .fm-logo, .wk-card, .fm-rows li, .fm-qa > div, .fm-rows li::before, .fm-qa > div::before { transition: none; }
+}
