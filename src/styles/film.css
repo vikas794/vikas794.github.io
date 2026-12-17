@@ -393,3 +393,5 @@ html[data-intro="play"] .fm-opening .fm-hero-proof { opacity: 0; transform: tran
   .fm-film::before, .fm-h2, .tr-title, .fm-logos { animation: none !important; }
   .fm-link svg, .wk-open svg, .fm-logo, .wk-card, .fm-rows li, .fm-qa > div, .fm-rows li::before, .fm-qa > div::before { transition: none; }
 }
+.tr-packet { position: absolute; left: 6px; top: calc(8px + (100% - 16px) * var(--p)); width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--build) 35%, transparent), 0 0 18px var(--build); pointer-events: none; opacity: 0; }
+.tr-rail.is-live .tr-packet { opacity: 1; }

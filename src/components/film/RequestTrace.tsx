@@ -13,7 +13,7 @@ export default function RequestTrace() {
   useEffect(() => {
     const el = rail.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const items = [...el.children] as HTMLElement[];
+    const items = [...el.querySelectorAll<HTMLElement>(".tr-stop")];
     const logEl = log.current;
     const logs = [...(logEl?.children ?? [])] as HTMLElement[];
     let raf = 0;
@@ -52,6 +52,7 @@ export default function RequestTrace() {
         <p className="fm-lede">Every request that reaches my code passes the same checkpoints. Scroll to send one through.</p>
         <div className="tr-grid">
         <ol className="tr-rail" ref={rail}>
+          <li className="tr-packet" aria-hidden="true" />
           {trace.map((s, i) => (
             <li key={s.id} className="tr-stop" data-tone={s.tone}>
               <span className="tr-node" aria-hidden="true" />
