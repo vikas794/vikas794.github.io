@@ -37,6 +37,8 @@ export function useTokens(): Tokens {
 export function stageOk(): boolean {
   if (typeof window === "undefined") return false;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  // Phones and tablets: a live WebGL scene under a touch scroll costs frames, and the SVG frames say the same thing.
+  if (matchMedia("(pointer: coarse)").matches) return false;
   const n = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
   if (n.connection?.saveData) return false;
   if ((n.deviceMemory && n.deviceMemory <= 2) || (n.hardwareConcurrency && n.hardwareConcurrency <= 2)) return false;

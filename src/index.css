@@ -702,17 +702,6 @@ html.vt-route::view-transition {
 
 /* ---------------- motion guards ---------------- */
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-/* Lenis drives scrolling itself; native smooth-scroll would fight it. */
-html.lenis-active {
-  scroll-behavior: auto;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

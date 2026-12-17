@@ -23,6 +23,6 @@ describe('App', () => {
 
     // Home route: the film's single h1 and its scene headings
     expect(screen.getAllByRole('heading', { level: 1 })[0]).toHaveTextContent('How does this work?');
-    expect(screen.getByRole('heading', { name: 'Fetch once, cache, share with many.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'What I have built, one case study per card.' })).toBeInTheDocument();
   });
 });

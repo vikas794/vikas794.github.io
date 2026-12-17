@@ -15,22 +15,10 @@ export const scenes: Scene[] = [
     line: "Java backend developer in Mumbai, four years in. I take a feature from the first question to running in production.",
   },
   {
-    id: "speed",
-    chapter: "Speed",
-    title: "Fetch once, cache, share with many.",
-    line: "One live market socket feeds thousands of open screens, and order and billing never wait on it.",
-  },
-  {
-    id: "trust",
-    chapter: "Trust",
-    title: "The right people see the right data.",
-    line: "Role checks sit on the methods themselves, across 30+ modules, and no query is built from user text.",
-  },
-  {
-    id: "ownership",
-    chapter: "Owns it",
-    title: "From requirement to production.",
-    line: "Data, API and a React screen as one system. Atlas is the one I built end to end on my own.",
+    id: "work",
+    chapter: "Work",
+    title: "What I have built, one case study per card.",
+    line: "Each card states the problem, what I did and, where it was measured, the result. Open one for the full write-up.",
   },
   {
     id: "next",

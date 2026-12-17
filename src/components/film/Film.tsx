@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowRight, ArrowUpRight, Download, Mail } from "lucide-react";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import { Link } from "react-router";
 import { profile } from "../../content/profile";
 import { experiences } from "../../content/experience";
@@ -11,7 +11,8 @@ import ChapterNav from "./ChapterNav";
 import Typed from "./Typed";
 import Portrait from "./Portrait";
 import Staged from "./Staged";
-import { NextFrame, OpeningFrame, OwnershipFrame, SpeedFrame, TrustFrame } from "./frames";
+import WorkStack from "../work/WorkStack";
+import { NextFrame, OpeningFrame } from "./frames";
 
 const byId = Object.fromEntries(scenes.map((s) => [s.id, s]));
 
@@ -46,7 +47,8 @@ const More = ({ to, children }: { to: string; children: string }) => (
 // is hidden, and only after hydration, so nothing is ever hidden without JS.
 function useRevealOnce() {
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Touch: copy is simply there. Hiding it and fading it in makes the scroll feel late.
+    if (matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
     const els = [...document.querySelectorAll<HTMLElement>(".fm-scene:not(.fm-opening) .fm-copy, .fm-rows")].filter((el) => el.getBoundingClientRect().top > innerHeight);
     els.forEach((el) => el.classList.add("fm-rv"));
     const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("is-in"), io.unobserve(e.target))), { rootMargin: "0px 0px -10% 0px" });
@@ -80,37 +82,20 @@ export default function Film() {
         <Portrait />
       </Scene>
 
-      <Scene id="speed" frame={
-          <Staged kind="speed" ratio="420 / 260">
-            <SpeedFrame />
-          </Staged>
-        }>
-        <More to="/projects/market-ticks-fanout/">How one socket feeds thousands</More>
-      </Scene>
-
-      <Scene id="trust" frame={
-          <Staged kind="trust" ratio="420 / 250">
-            <TrustFrame />
-          </Staged>
-        }>
-        <More to="/projects/sql-injection-surface/">How the injection surface was closed</More>
-      </Scene>
-
-      <Scene id="ownership" frame={
-          <Staged kind="ownership" ratio="420 / 320">
-            <OwnershipFrame />
-          </Staged>
-        }>
-        <a href="https://github.com/vikas794/atlas" className="fm-link" target="_blank" rel="noopener noreferrer">
-          Atlas on GitHub
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
-        <ul className="fm-logos" aria-label="Technologies I use">
-          {logoNames.map((n) => (
-            <TechLogo key={n} name={n} />
-          ))}
-        </ul>
-      </Scene>
+      <section id="work" className="fm-scene fm-work" aria-labelledby="work-h">
+        <div className="fm-wrap">
+          <h2 id="work-h" className="fm-h2">
+            {byId.work.title}
+          </h2>
+          <p className="fm-lede">{byId.work.line}</p>
+          <WorkStack />
+          <ul className="fm-logos" aria-label="Technologies I use">
+            {logoNames.map((n) => (
+              <TechLogo key={n} name={n} />
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <Scene id="next" frame={
           <Staged kind="next" ratio="420 / 320">

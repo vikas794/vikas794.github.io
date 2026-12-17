@@ -1,4 +1,4 @@
-import { Box, Dot, Frame, Label, Line } from "./iso";
+import { Box, Frame, Label, Line } from "./iso";
 
 // Static SVG frames: the readable, no-3D version of every scene. Phase 2+
 // swaps some of them for a lazy 3D stage; these stay as the fallback.
@@ -19,53 +19,6 @@ export function OpeningFrame() {
         <Line from={[52, -38, 54]} to={[52, -38, 90]} className="lane lane-dash" />
         <Box x={36} y={-54} z={96} w={32} d={32} h={14} tone="data" dashed />
       </g>
-    </Frame>
-  );
-}
-
-export function SpeedFrame() {
-  const ks = [-70, -35, 0, 35, 70];
-  return (
-    <Frame label="One data source splitting into five parallel lanes that feed many screens" oy={120} h={260}>
-      <Box x={-90} y={-90} w={60} d={60} h={50} tone="data" />
-      <Label at={[-124, 4, 0]} anchor="end">one source</Label>
-      {ks.map((k) => (
-        <Line key={`l${k}`} from={[-60, -60, 50]} to={[50 + k, 50 - k, 34]} />
-      ))}
-      {ks.map((k) => (
-        <g key={`s${k}`}>
-          <Dot at={[-60 + (110 + k) * 0.4, -60 + (110 - k) * 0.4, 44]} />
-          <Dot at={[-60 + (110 + k) * 0.75, -60 + (110 - k) * 0.75, 38]} />
-        </g>
-      ))}
-      {ks.map((k) => (
-        <Box key={`b${k}`} x={50 + k - 13} y={50 - k - 3} w={26} d={6} h={34} />
-      ))}
-      <Label at={[50, 50, -34]}>thousands of screens</Label>
-    </Frame>
-  );
-}
-
-export function TrustFrame() {
-  return (
-    <Frame label="Requests passing through three gates; an unsafe request is stopped at the second" oy={125} h={250}>
-      <Line from={[-130, -12, 4]} to={[130, -12, 4]} />
-      <Line from={[-130, 12, 4]} to={[-10, 12, 4]} />
-      <Box x={-84} y={-34} w={8} d={68} h={62} />
-      <Dot at={[-110, -12, 4]} />
-      <Dot at={[-110, 12, 4]} tone="stop" />
-      <Dot at={[-48, -12, 4]} />
-      <Box x={-14} y={-34} w={8} d={68} h={62} />
-      <Dot at={[-30, 12, 4]} tone="stop" />
-      <g className="cross">
-        <Line from={[-30, 4, 30]} to={[-30, 20, 14]} className="cross-line" />
-        <Line from={[-30, 20, 30]} to={[-30, 4, 14]} className="cross-line" />
-      </g>
-      <Dot at={[30, -12, 4]} />
-      <Box x={56} y={-34} w={8} d={68} h={62} />
-      <Dot at={[96, -12, 4]} />
-      <Label at={[-20, 70, -25]} hand>blocked</Label>
-      <Label at={[100, -30, -30]}>allowed</Label>
     </Frame>
   );
 }

@@ -39,7 +39,7 @@ describe("entry-server", () => {
   // words, the Quick view, and no motion-only content.
   it("prerenders the home page as the complete plain version", async () => {
     const { rootHtml } = await render("/");
-    for (const id of ["top", "curious", "speed", "trust", "ownership", "next", "end"]) {
+    for (const id of ["top", "curious", "work", "next", "end"]) {
       expect(rootHtml).toContain(`id="${id}"`);
     }
     expect(rootHtml).toContain("How does this");

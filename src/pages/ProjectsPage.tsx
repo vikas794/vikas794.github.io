@@ -1,13 +1,11 @@
 import Seo from "../seo/Seo";
 import { projectListJsonLd, breadcrumbJsonLd } from "../seo/jsonld";
-import { caseStudies, alsoShipped } from "../content/projects";
+import { alsoShipped } from "../content/projects";
+import { works } from "../content/works";
 import Reveal, { RevealItem } from "../components/Reveal";
 import HeadlineReveal from "../components/HeadlineReveal";
 import SectionHeading from "../components/SectionHeading";
-import { Link } from "react-router";
-import { atlas } from "../content/atlas";
-import FeatureMap from "../components/map/FeatureMap";
-import WorkShowcase from "../components/doc/WorkShowcase";
+import WorkArticle from "../components/work/WorkArticle";
 
 // Three deep entries plus an Also-shipped ledger. Same showcase as Home.
 export default function ProjectsPage() {
@@ -15,7 +13,7 @@ export default function ProjectsPage() {
     <>
       <Seo
         title="Projects | Vikas Jaiswal · Case Studies"
-        description="Three backend case studies: market-tick fan-out, healthcare performance and SQL-injection hardening."
+        description="Backend case studies: market-tick fan-out, healthcare performance, SQL-injection hardening, Atlas and the features I built, each as problem, what I did and result."
         path="/projects/"
       />
       <script type="application/ld+json">{JSON.stringify(projectListJsonLd())}</script>
@@ -30,29 +28,20 @@ export default function ProjectsPage() {
       <div className="site-wrap page-wrap">
         <HeadlineReveal
           id="projects-h1"
-          text="Three projects, written up properly."
-          highlight="written up properly."
+          text="Everything I built, as case studies."
+          highlight="case studies."
           className="t-display max-w-[16ch]"
         />
         <p className="prose mt-8">
-          Each case study states its constraint, shows the architecture, names the trade-offs, and measures the
-          result. Each one also says what I&apos;d do differently.
+          Every card has the same shape: the problem, what I did, and the result where it was measured. The three
+          deepest ones have a full write-up, and each says what I'd do differently.
         </p>
 
-        <div className="mt-16 md:mt-24">
-          <FeatureMap />
+        <div className="wk-list mt-16 md:mt-24">
+          {works.map((w) => (
+            <WorkArticle key={w.id} w={w} as="h2" demo />
+          ))}
         </div>
-
-        <div className="mt-16 md:mt-24">
-          <WorkShowcase studies={caseStudies} as="h2" />
-        </div>
-
-        <section aria-labelledby="atlas-h" className="mt-28">
-          <SectionHeading id="atlas-h">Personal project</SectionHeading>
-          <p className="prose mt-6">
-            <Link to="/projects/atlas/">Atlas</Link>: {atlas.answer}
-          </p>
-        </section>
 
         <section aria-labelledby="also-shipped" className="mt-28">
           <SectionHeading id="also-shipped">
