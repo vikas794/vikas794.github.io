@@ -60,8 +60,28 @@ function useRevealOnce() {
   }, []);
 }
 
+// The closing button leans toward the pointer: a small pull that says "this one".
+function useMagnet() {
+  useEffect(() => {
+    if (!matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    const btn = document.querySelector<HTMLElement>(".fm-end .fm-btn-primary");
+    if (!btn) return;
+    const move = (e: PointerEvent) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      btn.style.translate = `${dx * 10}px ${dy * 8}px`;
+    };
+    const leave = () => { btn.style.translate = ""; };
+    btn.addEventListener("pointermove", move);
+    btn.addEventListener("pointerleave", leave);
+    return () => { btn.removeEventListener("pointermove", move); btn.removeEventListener("pointerleave", leave); };
+  }, []);
+}
+
 export default function Film() {
   useRevealOnce();
+  useMagnet();
   return (
     <div className="fm-film">
       <ChapterNav />

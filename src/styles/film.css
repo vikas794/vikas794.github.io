@@ -395,3 +395,4 @@ html[data-intro="play"] .fm-opening .fm-hero-proof { opacity: 0; transform: tran
 }
 .tr-packet { position: absolute; left: 6px; top: calc(8px + (100% - 16px) * var(--p)); width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--build) 35%, transparent), 0 0 18px var(--build); pointer-events: none; opacity: 0; }
 .tr-rail.is-live .tr-packet { opacity: 1; }
+.fm-end .fm-btn-primary { transition: transform 160ms var(--ease-out), translate 200ms var(--ease-out); }
