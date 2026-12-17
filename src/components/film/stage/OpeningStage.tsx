@@ -5,6 +5,7 @@ import gsap from "gsap";
 import Stage from "./Stage";
 import Block from "./Block";
 import { useTokens, type Tokens } from "./tokens";
+import { useFinePointer, useMotionOk } from "../../../motion/media";
 
 const SIZE = 1.5;
 
@@ -39,7 +40,23 @@ function Scene({ t }: { t: Tokens }) {
     };
   }, []);
 
-  useFrame(({ clock }) => {
+  // The blocks turn toward the pointer (fine pointers only); everyone else gets a slow sway.
+  const rig = useRef<Group>(null);
+  const aim = useRef(0);
+  const motionOk = useMotionOk();
+  const fine = useFinePointer();
+  useEffect(() => {
+    if (!motionOk || !fine) return;
+    const move = (ev: PointerEvent) => { aim.current = (ev.clientX / window.innerWidth - 0.5) * 2; };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, [motionOk, fine]);
+
+  useFrame(({ clock }, dt) => {
+    if (rig.current) {
+      const want = motionOk ? (fine ? aim.current * 0.55 : Math.sin(clock.elapsedTime * 0.5) * 0.18) : 0;
+      rig.current.rotation.y += (want - rig.current.rotation.y) * Math.min(1, dt * 4);
+    }
     const e = state.current.lift;
     if (cube.current) {
       const s = 0.04 + 0.96 * e;
@@ -54,14 +71,14 @@ function Scene({ t }: { t: Tokens }) {
   });
 
   return (
-    <>
+    <group ref={rig}>
       <group ref={cube}>
         <Block t={t} size={[SIZE, SIZE, SIZE]} />
       </group>
       <group ref={ghost}>
         <primitive object={dashed} />
       </group>
-    </>
+    </group>
   );
 }
 
