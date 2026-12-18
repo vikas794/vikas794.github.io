@@ -1,0 +1,31 @@
+---
+import { profile } from '../content/profile';
+interface Props { lead?: string }
+const { lead = 'Unreleased' } = Astro.props;
+const mail = `mailto:${profile.email}?subject=Backend%20role`;
+const year = new Date().getFullYear();
+---
+<section class="finale wrap" data-era="next" id="contact" aria-labelledby="finale-h">
+  <div>
+    <p class="mono" style="color: var(--c-muted)">{lead}: v4.0, the next role</p>
+    <h2 id="finale-h" class="sr-only">Contact Vikas</h2>
+    <a class="finale__mail display" href={mail} data-cursor="Write" data-split="lines">Email Vikas</a>
+    <p class="prose" style="font-size: var(--t-m); max-width: 36ch">Open to Java backend roles, remote or hybrid. Mumbai based.</p>
+  </div>
+  <footer class="foot">
+    <div><h2>Elsewhere</h2><ul>
+      <li><a class="mono-link" href={profile.linkedin} rel="me noopener">LinkedIn</a></li>
+      <li><a class="mono-link" href={profile.github} rel="me noopener">GitHub</a></li>
+      <li><a class="mono-link" href={profile.twitter} rel="me noopener">X</a></li>
+      <li><a class="mono-link" href={profile.telegram} rel="me noopener">Telegram</a></li>
+    </ul></div>
+    <div><h2>Pages</h2><ul>
+      <li><a class="mono-link" href="/experience/">Release notes</a></li>
+      <li><a class="mono-link" href="/projects/">Projects</a></li>
+      <li><a class="mono-link" href="/resume/">Résumé</a></li>
+      <li><a class="mono-link" href="/contact/">Contact form</a></li>
+    </ul></div>
+    <div><h2>Colophon</h2><p class="mono">Archivo and JetBrains Mono. Built with Astro, GSAP and Lenis.</p></div>
+    <div><h2>Build</h2><p class="mono">© {year} {profile.name}<br />{profile.location}</p></div>
+  </footer>
+</section>

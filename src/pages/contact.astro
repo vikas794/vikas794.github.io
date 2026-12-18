@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { profile } from '../content/profile';
+const mail = `mailto:${profile.email}?subject=Backend%20role`;
+const channels = profile.channels.filter((c) => c.id !== 'whatsapp' && c.id !== 'email');
+---
+<Base crumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]}>
+  <PageHero era="next" kicker="Unreleased: v4.0" title="Contact" lede="Tell me about the role. I reply to every message.">
+    <p style="margin-top: 2rem"><a class="btn btn--primary" href={mail} data-fill data-cursor="Write"><span class="btn__fill" aria-hidden="true"></span>Email Vikas<span class="arr" aria-hidden="true">↗</span></a></p>
+  </PageHero>
+  <section class="section wrap" data-era="next" aria-label="Contact">
+    <div class="cols">
+      <h2>Write to me</h2>
+      <form class="form" action="https://formspree.io/f/xaeeqrjg" method="POST" data-contact>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div><button class="btn" type="submit" data-fill><span class="btn__fill" aria-hidden="true"></span>Send message</button></div>
+        <p class="form__status" role="status" aria-live="polite" data-status></p>
+      </form>
+      <h2>Elsewhere</h2>
+      <ul class="list">{channels.map((c) => <li><a class="link" href={c.href} rel="me noopener">{c.label}</a> <span class="mono" style="color: var(--c-muted)">{c.value}</span></li>)}</ul>
+    </div>
+  </section>
+  <script>
+    document.addEventListener('submit', async (e) => {
+      const f = (e.target as HTMLElement).closest<HTMLFormElement>('form[data-contact]');
+      if (!f) return;
+      e.preventDefault();
+      const status = f.querySelector<HTMLElement>('[data-status]')!;
+      status.textContent = 'Sending...';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error();
+        f.reset();
+        status.textContent = 'Sent. I will reply by email.';
+      } catch { status.textContent = 'That did not send. Email me directly instead.'; }
+    });
+  </script>
+</Base>

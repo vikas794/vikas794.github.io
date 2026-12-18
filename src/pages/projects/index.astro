@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Finale from '../../components/Finale.astro';
+import { caseStudies, alsoShipped } from '../../content/projects';
+import { projectListJsonLd } from '../../seo/jsonld';
+---
+<Base jsonLd={[projectListJsonLd()]} crumbs={[{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }]}>
+  <PageHero era="v2" kicker="Case studies" title="Projects" lede="Three backend case studies from production work, and one build of my own. Each one states how its numbers were measured." />
+  <section class="section wrap" data-era="v2" aria-label="All projects">
+    <ul class="rows">
+      {caseStudies.map((c) => (
+        <li><a class="row" href={`/projects/${c.slug}/`} data-cursor="Read"><span class="row__n">{c.number}</span><span class="row__t">{c.title}</span><span class="row__s mono">{c.stack}</span></a></li>
+      ))}
+      <li><a class="row" href="/projects/atlas/" data-cursor="Read"><span class="row__n">04</span><span class="row__t">Atlas, a personal AI content-analysis app</span><span class="row__s mono">Python · FastAPI · React · TypeScript</span></a></li>
+    </ul>
+    <h2 class="mono" style="margin-top: 4rem; font-weight: 700">Also shipped</h2>
+    <ul class="also">{alsoShipped.map((a) => <li><strong>{a.title}</strong>{a.line}</li>)}</ul>
+  </section>
+  <Finale />
+</Base>

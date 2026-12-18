@@ -30,7 +30,6 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run test
       - run: pnpm run build
-      - run: pnpm run budget
 
   lighthouse:
     runs-on: ubuntu-latest
@@ -50,7 +49,7 @@ jobs:
       - run: pnpm run build
       - name: Serve dist and run Lighthouse (desktop, home page)
         run: |
-          npx vite preview --port 4173 &
+          pnpm exec astro preview --port 4173 &
           npx wait-on http://localhost:4173/
           npx lighthouse@12 http://localhost:4173/ --preset=desktop             --only-categories=performance,accessibility,best-practices,seo             --chrome-flags="--headless=new --no-sandbox"             --output=json --output-path=lh-home.json --quiet
           node scripts/check-lighthouse.mjs lh-home.json

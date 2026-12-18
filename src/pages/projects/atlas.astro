@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Btn from '../../components/Btn.astro';
+import Finale from '../../components/Finale.astro';
+import { atlas } from '../../content/atlas';
+---
+<Base crumbs={[{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name: 'Atlas', path: '/projects/atlas/' }]}>
+  <PageHero era="v2" kicker="Personal project" title="Atlas" lede={atlas.answer}>
+    <p class="cs-meta mono"><span>{atlas.stack}</span></p>
+    <p style="margin-top: 2rem"><Btn href={atlas.repo} primary rel="noopener">Read the code</Btn></p>
+  </PageHero>
+  <section class="section wrap" data-era="v2" aria-label="About Atlas">
+    <div class="cols">
+      <h2>What it does</h2>
+      <ul class="list">{atlas.does.map((x) => <li>{x}</li>)}</ul>
+      <h2>What I built</h2>
+      <ul class="list">{atlas.mine.map((x) => <li>{x}</li>)}</ul>
+      <h2>Decisions</h2>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th scope="col">Decision</th><th scope="col">Chosen</th><th scope="col">Why</th></tr></thead>
+        <tbody>{atlas.decisions.map((d) => <tr><th scope="row">{d.decision}</th><td data-label="Chosen">{d.chosen}</td><td data-label="Why">{d.why}</td></tr>)}</tbody>
+      </table></div>
+      <h2>API surface</h2>
+      <pre class="code" tabindex="0" aria-label="Atlas endpoints">{atlas.endpoints.join('\n')}</pre>
+    </div>
+  </section>
+  <Finale />
+</Base>

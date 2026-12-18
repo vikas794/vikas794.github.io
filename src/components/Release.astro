@@ -1,0 +1,17 @@
+---
+import type { Experience } from '../content/experience';
+interface Props { exp: Experience; tag: string; era: string; limit?: number; tech?: boolean }
+const { exp, tag, era, limit, tech = false } = Astro.props;
+---
+<li class="release" data-era={era} id={`release-${tag.replace('.', '-')}`}>
+  <p class="release__meta mono"><span class="release__tag">{tag}</span><span>{exp.period}</span></p>
+  <h3>{exp.role}, {exp.company.split(' · ')[0]}</h3>
+  <p class="release__ctx">{exp.productContext}</p>
+  {exp.groups.map((g) => (
+    <div class="release__group">
+      <h4>{g.label}</h4>
+      <ul>{(limit ? g.items.slice(0, limit) : g.items).map((i) => <li>{i}</li>)}</ul>
+    </div>
+  ))}
+  {tech && <ul class="release__tech" aria-label="Stack">{exp.tech.map((t) => <li>{t}</li>)}</ul>}
+</li>

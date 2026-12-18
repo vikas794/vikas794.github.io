@@ -1,0 +1,20 @@
+---
+import { profile } from '../content/profile';
+interface Props { path: string }
+const { path } = Astro.props;
+const links = [
+  { href: '/experience/', label: 'Release notes' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/about/', label: 'About' },
+  { href: '/resume/', label: 'Résumé' },
+  { href: '/contact/', label: 'Contact' },
+];
+const here = (h: string) => path.startsWith(h);
+---
+<header class="frame">
+  <a class="frame__name" href="/" aria-label={`${profile.name}, home`} aria-current={path === '/' ? 'page' : undefined}>{profile.name}</a>
+  <button class="frame__menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="frame__nav" id="site-nav" aria-label="Main">
+    {links.map((l) => <a href={l.href} aria-current={here(l.href) ? 'page' : undefined}><span class="roll"><span>{l.label}</span><span aria-hidden="true">{l.label}</span></span></a>)}
+  </nav>
+</header>

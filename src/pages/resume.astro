@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Btn from '../components/Btn.astro';
+import Finale from '../components/Finale.astro';
+import { experiences } from '../content/experience';
+import { skillLedger } from '../content/skills';
+import { education } from '../content/education';
+import { certifications } from '../content/certifications';
+import { profile } from '../content/profile';
+---
+<Base crumbs={[{ name: 'Home', path: '/' }, { name: 'Résumé', path: '/resume/' }]}>
+  <PageHero era="v1" kicker="Résumé" title="Résumé" lede={`${profile.name}, ${profile.titleLong}, ${profile.location}.`}>
+    <p style="margin-top: 2rem"><Btn href="/Vikas_Jaiswal_JavaBackendDeveloper.pdf" primary download>Download the PDF</Btn></p>
+  </PageHero>
+  <section class="section wrap" data-era="v1" aria-label="Résumé text">
+    <div class="cols">
+      <h2>Skills</h2>
+      <dl class="faq">{skillLedger.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+      <h2>Experience</h2>
+      <div style="display: grid; gap: 2.5rem">
+        {experiences.map((e) => (
+          <div>
+            <p class="mono" style="color: var(--c-muted)">{e.period}</p>
+            <p style="font-size: var(--t-m); font-weight: 700">{e.role}, {e.company}</p>
+            <ul class="list" style="margin-top: 0.8rem">{e.groups.flatMap((g) => g.items).map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <h2>Education</h2>
+      <ul class="list">{education.map((e) => <li>{e.degree}, {e.school}, {e.location}. {e.period}. {e.score}.</li>)}</ul>
+      <h2>Certifications</h2>
+      <ul class="list">{certifications.map((c) => <li><a class="link" href={c.url} rel="noopener">{c.name}</a></li>)}</ul>
+    </div>
+  </section>
+  <Finale />
+</Base>

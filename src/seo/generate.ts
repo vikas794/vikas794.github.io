@@ -40,8 +40,8 @@ function gitDate(paths: string[]): string | null {
   }
 }
 
-const siteGitDate = gitDate(["src/content", "src/pages", "src/components"]);
-const projectsGitDate = gitDate(["src/content/projects.ts", "src/pages/ProjectDetailPage.tsx"]);
+const siteGitDate = gitDate(["src/content", "src/pages", "src/components", "src/layouts"]);
+const projectsGitDate = gitDate(["src/content/projects.ts", "src/pages/projects/[slug].astro"]);
 
 function lastmodFor(path: string): string {
   const slugMatch = path.match(/^\/projects\/([^/]+)\/$/);
