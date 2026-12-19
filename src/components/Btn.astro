@@ -1,5 +1,0 @@
----
-interface Props { href: string; primary?: boolean; arrow?: boolean; class?: string; [k: string]: unknown }
-const { href, primary, arrow = true, class: cls = '', ...rest } = Astro.props;
----
-<a class:list={['btn', { 'btn--primary': primary }, cls]} href={href} data-fill {...rest}><span class="btn__fill" aria-hidden="true"></span><slot />{arrow && <span class="arr" aria-hidden="true">↗</span>}</a>
