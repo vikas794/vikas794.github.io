@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <title>Vikas Jaiswal</title>
-  <rect width="512" height="512" rx="112" fill="#1d3bff"/>
-  <g transform="translate(0 -22)" fill="#ffffff">
-    <polygon points="104,134 232,134 232,152 214,152 270,352 258,386 244,386 148,152 104,152"/>
-    <polygon points="146,152 214,152 272,352 258,386"/>
-    <polygon points="286,134 392,134 392,152 354,152 266,386 248,386 258,352 318,152 286,152"/>
-  </g>
-  <rect x="190" y="418" width="132" height="12" rx="2" fill="#f0784b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Vikas Jaiswal — Java Spring Boot Backend Developer</title>
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <text x="32" y="40" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="-1.2"><tspan fill="#5ce1e6">{</tspan><tspan fill="#f8fafc">VJ</tspan><tspan fill="#5ce1e6">}</tspan></text>
 </svg>
