@@ -1,0 +1,118 @@
+/* ------------------------------------------------------------------
+   Motion — all continuous motion lives on transform / opacity /
+   stroke-dashoffset, and is switched off under reduced motion.
+   ------------------------------------------------------------------ */
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -300;
+  }
+}
+
+@keyframes fanFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -320;
+  }
+}
+
+@keyframes railScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .flow-dash {
+    animation: none !important;
+    stroke-dasharray: 5 7;
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+
+  .fan-branch-flow {
+    animation: none !important;
+    stroke-dasharray: 6 7;
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+
+  .fan-node-cyan,
+  .fan-node-blue,
+  .lane-rail,
+  .live-dot,
+  .pulse-dot {
+    animation: none !important;
+  }
+
+  .pulse-dot,
+  .live-dot {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+  }
+
+  .lane-rail {
+    transform: none;
+  }
+
+  .btn:hover,
+  .opinion-card:hover,
+  .cap-card:hover {
+    transform: none;
+  }
+
+  /* Show both query states stacked, tabs removed */
+  .js .query-panel,
+  .query-visual .query-panel {
+    display: block !important;
+    animation: none !important;
+  }
+
+  .query-visual .query-tabs {
+    display: none !important;
+  }
+
+  .query-radio {
+    display: none !important;
+  }
+}

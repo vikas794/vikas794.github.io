@@ -1,0 +1,329 @@
+/* ------------------------------------------------------------------
+   Print / Save as PDF — applies to /, /resume and /code-architecture
+   ------------------------------------------------------------------ */
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Hide chrome, CTAs, decorative visuals and utility bars */
+  .site-header,
+  .skip-link,
+  .conversion,
+  .resume-toolbar,
+  .mobile-menu-panel,
+  .hero-backdrop,
+  .hero-visual,
+  .hero-actions,
+  .hero-drawer,
+  .profile-portrait,
+  .profile-actions,
+  .fanout-graphic,
+  .pipeline-graphic,
+  .arch-anchors,
+  .arch-visual,
+  .arch-hero::before,
+  .faq-intro-card,
+  .atlas-link,
+  .query-tabs,
+  .query-dots,
+  .btn {
+    display: none !important;
+  }
+
+  .page-offset {
+    padding-top: 0 !important;
+  }
+
+  .container {
+    max-width: none !important;
+    padding-inline: 0 !important;
+  }
+
+  .section,
+  .hero {
+    padding-block: 10pt !important;
+    border-top: 1px solid #999999 !important;
+  }
+
+  .section-head {
+    margin-bottom: 8pt !important;
+    max-width: none !important;
+  }
+
+  .section-title {
+    font-size: 15pt !important;
+  }
+
+  .section-lede,
+  .hero-sub,
+  .hero-philosophy {
+    font-size: 9pt !important;
+    max-width: none !important;
+  }
+
+  .hero-title {
+    font-size: 21pt !important;
+    line-height: 1.15 !important;
+  }
+
+  .hero-eyebrow {
+    border: 1px solid #999999 !important;
+    font-size: 8pt !important;
+    break-inside: avoid;
+  }
+
+  .hero-stats {
+    border-top: 1px solid #999999 !important;
+    margin-top: 8pt !important;
+    padding-top: 6pt !important;
+  }
+
+  /* Force every collapsible drawer and FAQ item open */
+  details::details-content {
+    content-visibility: visible !important;
+    display: block !important;
+    height: auto !important;
+  }
+
+  details > *:not(summary) {
+    display: block !important;
+  }
+
+  details > summary {
+    list-style: none;
+    cursor: default;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Cards become clean bordered blocks with no page splits */
+  .case-study,
+  .arch-case,
+  .atlas-card,
+  .profile-card,
+  .role-card,
+  .opinion-card,
+  .domain-card,
+  .shipped-card,
+  .cert-card,
+  .cap-card,
+  .faq-item,
+  .resume-sheet {
+    border: 1px solid #999999 !important;
+    border-radius: 4pt !important;
+    padding: 8pt 10pt !important;
+    margin-bottom: 8pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .case-study,
+  .arch-case .arch-case-grid,
+  .hero-grid,
+  .experience-layout,
+  .atlas-card,
+  .case-study-list,
+  .arch-case-list {
+    display: block !important;
+  }
+
+  .case-study-visual,
+  .case-study-body,
+  .arch-col {
+    margin-bottom: 6pt;
+  }
+
+  .metric-strip {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 4pt !important;
+  }
+
+  .metric {
+    border: 1px solid #999999 !important;
+    padding: 4pt 6pt !important;
+    break-inside: avoid;
+  }
+
+  .metric-value {
+    font-size: 12pt !important;
+  }
+
+  .opinions-grid,
+  .matrix-grid,
+  .shipped-grid,
+  .cert-grid,
+  .cap-grid,
+  .faq-layout {
+    display: block !important;
+  }
+
+  .faq-item {
+    margin-bottom: 4pt;
+  }
+
+  .faq-summary {
+    min-height: 0 !important;
+    padding: 4pt 6pt !important;
+  }
+
+  .faq-summary .icon {
+    display: none !important;
+  }
+
+  .faq-answer {
+    padding: 0 6pt 5pt !important;
+  }
+
+  /* Code stays legible on paper */
+  .code-block,
+  .query-visual,
+  .endpoint-panel {
+    border: 1px solid #999999 !important;
+    border-radius: 4pt !important;
+    padding: 6pt 8pt !important;
+    white-space: pre-wrap !important;
+    overflow: visible !important;
+    break-inside: avoid;
+    font-size: 8pt !important;
+  }
+
+  .query-code {
+    white-space: pre-wrap !important;
+    overflow: visible !important;
+    font-size: 8pt !important;
+  }
+
+  .query-visual .query-panel {
+    display: block !important;
+  }
+
+  .query-head {
+    border-bottom: 1px solid #999999 !important;
+    padding: 0 0 4pt !important;
+  }
+
+  .query-radio {
+    display: none !important;
+  }
+
+  .arch-decisions,
+  .arch-col {
+    break-inside: avoid;
+  }
+
+  .arch-decision,
+  .next-block,
+  .decision {
+    border: 1px solid #999999 !important;
+    border-radius: 4pt !important;
+    padding: 4pt 6pt !important;
+  }
+
+  .strategy-note {
+    display: none !important;
+  }
+
+  /* Résumé: crisp 1–2 page ATS document */
+  .resume-main {
+    padding: 0 !important;
+  }
+
+  .resume-sheet {
+    max-width: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .resume-sheet .icon {
+    display: none !important;
+  }
+
+  .resume-name {
+    font-size: 20pt !important;
+  }
+
+  .resume-role {
+    border: none !important;
+    padding: 0 !important;
+    font-size: 9.5pt !important;
+  }
+
+  .resume-contact {
+    gap: 1pt 10pt !important;
+    font-size: 8.5pt !important;
+  }
+
+  .resume-contact a {
+    min-height: 0 !important;
+    text-decoration: none !important;
+  }
+
+  .resume-section {
+    margin-top: 9pt !important;
+  }
+
+  .resume-section-title {
+    font-size: 8.5pt !important;
+    margin-bottom: 5pt !important;
+    border-bottom: 1px solid #999999 !important;
+  }
+
+  .resume-role-block,
+  .resume-skill-row,
+  .resume-two-col > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .resume-role-block {
+    padding-bottom: 6pt !important;
+    margin-bottom: 6pt !important;
+  }
+
+  .resume-bullets li,
+  .resume-section > p,
+  .resume-skill-items,
+  .resume-role-context {
+    font-size: 8.8pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .resume-certs a {
+    min-height: 0 !important;
+    text-decoration: none !important;
+  }
+
+  .resume-skills-grid {
+    grid-template-columns: 115pt minmax(0, 1fr);
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}
