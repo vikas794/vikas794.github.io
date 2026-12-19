@@ -20,21 +20,27 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Live endpoints and indexability
+      - name: Live endpoints, metadata and indexability
         id: live
         run: |
           set -u
           fail=0
-          for p in "" sitemap.xml sitemap.txt robots.txt llms.txt feed.xml about/ projects/ contact/; do
+          for p in "" sitemap.xml sitemap.txt robots.txt resume/ code-architecture/ google55cf3945321b0fe5.html 30d0ff6a661046118bc260dddce10f28.txt assets/Vikas_Jaiswal_JavaBackendDeveloper.pdf assets/og-portfolio-preview.png assets/og-resume-preview.png assets/og-architecture-preview.png favicon.svg; do
             code=$(curl -s -o /dev/null -w '%{http_code}' -L "$SITE/$p")
             [ "$code" = "200" ] || { echo "::error::$SITE/$p returned $code"; fail=1; }
           done
-          home=$(curl -sL "$SITE/")
-          echo "$home" | grep -qi '<link rel="canonical"' || { echo "::error::home missing canonical"; fail=1; }
-          echo "$home" | grep -qi 'application/ld+json' || { echo "::error::home missing JSON-LD"; fail=1; }
-          if echo "$home" | grep -qi 'name="robots"[^>]*noindex'; then echo "::error::home is noindex"; fail=1; fi
-          if curl -sI "$SITE/" | grep -qi 'x-robots-tag:.*noindex'; then echo "::error::X-Robots-Tag noindex"; fail=1; fi
+          for p in "" resume/ code-architecture/; do
+            html=$(curl -sL "$SITE/$p")
+            echo "$html" | grep -qi '<link rel="canonical"' || { echo "::error:/$p missing canonical"; fail=1; }
+            echo "$html" | grep -qi 'application/ld+json' || { echo "::error:/$p missing JSON-LD"; fail=1; }
+            if echo "$html" | grep -qi 'name="robots"[^>]*noindex'; then echo "::error:/$p is noindex"; fail=1; fi
+            if curl -sI "$SITE/$p" | grep -qi 'x-robots-tag:.*noindex'; then echo "::error::X-Robots-Tag noindex on /$p"; fail=1; fi
+          done
           curl -s "$SITE/robots.txt" | grep -qi '^Disallow: /$' && { echo "::error::robots.txt blocks everything"; fail=1; }
+          locs=$(curl -sL "$SITE/sitemap.xml" | grep -c '<loc>')
+          [ "$locs" -eq 3 ] || { echo "::error::sitemap has $locs URLs (expected 3)"; fail=1; }
+          curl -sL "$SITE/google55cf3945321b0fe5.html" | grep -q 'google-site-verification: google55cf3945321b0fe5.html' || { echo "::error::Google verification file changed"; fail=1; }
+          curl -sL "$SITE/30d0ff6a661046118bc260dddce10f28.txt" | grep -q '30d0ff6a661046118bc260dddce10f28' || { echo "::error::IndexNow key file changed"; fail=1; }
           exit $fail
 
       - name: Link check
@@ -42,13 +48,11 @@ jobs:
         if: always()
         uses: lycheeverse/lychee-action@v2
         with:
-          # Formspree's form endpoint is POST-only; Lychee's GET always gets 405.
           args: >-
             --no-progress --max-retries 2 --timeout 20
             --accept 200,201,204,301,302,308,403,429,999
-            --exclude '^https://formspree\.io/f/'
-            '${{ env.SITE }}/' '${{ env.SITE }}/about/' '${{ env.SITE }}/experience/'
-            '${{ env.SITE }}/projects/' '${{ env.SITE }}/resume/' '${{ env.SITE }}/contact/'
+            '${{ env.SITE }}/' '${{ env.SITE }}/resume/'
+            '${{ env.SITE }}/code-architecture/'
           fail: true
 
       - name: Lighthouse
@@ -58,7 +62,8 @@ jobs:
         with:
           urls: |
             ${{ env.SITE }}/
-            ${{ env.SITE }}/projects/
+            ${{ env.SITE }}/resume/
+            ${{ env.SITE }}/code-architecture/
           configPath: ./.github/lighthouserc.json
           uploadArtifacts: true
           temporaryPublicStorage: true

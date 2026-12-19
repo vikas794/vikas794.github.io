@@ -1,33 +1,24 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Builds the prerendered React + Vite portfolio and deploys it to GitHub Pages.
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
-
-  # Monthly rebuild: refreshes computed copy ("N+ years") and keeps the
-  # site's freshness signal alive with zero manual work.
+  # Monthly rebuild keeps "N+ years" copy fresh and signals site freshness.
   schedule:
     - cron: "17 4 1 * *"
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
   deploy:
     environment:
       name: github-pages
@@ -37,7 +28,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # full history: sitemap lastmod + IndexNow diff use git log
+          fetch-depth: 0 # full history: IndexNow diff + sitemap freshness
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
@@ -46,7 +37,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: 'pnpm'
+          cache: "pnpm"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Lint
@@ -55,37 +46,61 @@ jobs:
         run: pnpm run test
       - name: Build
         run: pnpm run build
-      - name: Assert prerendered routes
+      - name: Assert prerendered routes and guardrails
         run: |
-          for r in about experience projects resume contact projects/market-ticks-fanout projects/healthcare-backend-trust projects/sql-injection-surface; do
-            f="dist/$r/index.html"
+          set -euo pipefail
+          for r in index.html resume/index.html code-architecture/index.html 404.html; do
+            f="dist/$r"
             test -f "$f" || (echo "missing $f" && exit 1)
             grep -q "<title>" "$f" || (echo "no <title> in $f" && exit 1)
+            grep -q 'name="description"' "$f" || (echo "no meta description in $f" && exit 1)
+            grep -q '<link rel="canonical"' "$f" || (echo "no canonical in $f" && exit 1)
+            grep -q 'property="og:image"' "$f" || (echo "no OG image in $f" && exit 1)
+            grep -q 'data-route="' "$f" || (echo "no data-route in $f" && exit 1)
           done
-          test -f dist/404.html || (echo "missing dist/404.html" && exit 1)
+          grep -q 'data-route="home"' dist/index.html
+          grep -q 'data-route="resume"' dist/resume/index.html
+          grep -q 'data-route="code-architecture"' dist/code-architecture/index.html
+          grep -q 'data-route="not-found"' dist/404.html
+          grep -q '"@type":"Person"' dist/index.html
+          grep -q '"@type":"FAQPage"' dist/index.html
+          grep -q '"@type":"Person"' dist/resume/index.html
+          grep -q '"@type":"BreadcrumbList"' dist/code-architecture/index.html
           if grep -r "data-msg=" dist; then echo "client-render fallback in dist" && exit 1; fi
           test -f dist/sitemap.xml || (echo "missing dist/sitemap.xml" && exit 1)
           actual="$(grep -c '<loc>' dist/sitemap.xml)"
-          test "$actual" -ge 9 || (echo "sitemap has only $actual URLs (expected >= 9)" && exit 1)
-          # every prerendered page must be in the sitemap
-          pages="$(find dist -name index.html -not -path 'dist/index.html' -not -path 'dist/error/*' | wc -l)"
-          test "$actual" -eq "$((pages + 1))" || (echo "sitemap ($actual) != prerendered pages ($((pages + 1)))" && exit 1)
+          test "$actual" -eq 3 || (echo "sitemap has $actual URLs (expected 3)" && exit 1)
           test -f dist/sitemap.txt || (echo "missing dist/sitemap.txt" && exit 1)
           txt="$(grep -c '^https://' dist/sitemap.txt)"
-          test "$txt" -eq "$actual" || (echo "sitemap.txt ($txt) != sitemap.xml ($actual)" && exit 1)
+          test "$txt" -eq 3 || (echo "sitemap.txt has $txt URLs (expected 3)" && exit 1)
           grep -q "https://vikas794.github.io/sitemap.xml" dist/robots.txt || (echo "robots missing sitemap ref" && exit 1)
-          test -f dist/llms.txt || (echo "missing dist/llms.txt" && exit 1)
-          test -f dist/llms-full.txt || (echo "missing dist/llms-full.txt" && exit 1)
-          grep -q "BreadcrumbList" dist/about/index.html || (echo "missing BreadcrumbList in about" && exit 1)
-          test -f dist/google55cf3945321b0fe5.html || (echo "search-console file missing" && exit 1)
+          grep -q "User-agent: \*" dist/robots.txt
+          for f in favicon.ico favicon.svg favicon.png apple-touch-icon.png; do
+            test -f "dist/$f" || (echo "missing dist/$f" && exit 1)
+          done
+          for f in assets/og-portfolio-preview.png assets/og-resume-preview.png assets/og-architecture-preview.png assets/Vikas_Jaiswal_JavaBackendDeveloper.pdf; do
+            test -f "dist/$f" || (echo "missing dist/$f" && exit 1)
+          done
+          for f in google55cf3945321b0fe5.html 30d0ff6a661046118bc260dddce10f28.txt; do
+            cmp "dist/$f" "public/$f" || (echo "verification file changed: $f" && exit 1)
+          done
+          test -f dist/media/portrait-day-640.avif
+          test -f dist/media/portrait-day-640.webp
+          test -f dist/fonts/inter-latin-wght-normal.woff2
+          test -f dist/fonts/jetbrains-mono-400_700-normal.woff2
+          test ! -e dist/fonts/archivo-100_900-normal.woff2
+          test ! -e dist/media/footer-fan-dark.svg
+          test ! -e dist/media/footer-fan-light.svg
+          test ! -e dist/media/portrait-night-640.avif
+          test ! -e dist/media/portrait-day-1200.avif
+          test ! -e dist/og-image.png
           echo "prerender assertions passed"
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          # Upload entire repository
-          path: './dist'
+          path: "./dist"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

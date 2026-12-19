@@ -1,5 +1,5 @@
-# Runs lint + tests + full build on every PR (incl. Dependabot) so a broken
-# change can never reach main -> deploy.yml.
+# Lint, tests, build, Playwright/axe verification and Lighthouse budgets on
+# every pull request so a broken change can never reach main -> deploy.yml.
 name: CI
 
 on:
@@ -30,14 +30,16 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run test
       - run: pnpm run build
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Verify build in a real browser (routes, a11y, interactions, print)
+        run: pnpm run verify
 
   lighthouse:
     runs-on: ubuntu-latest
     needs: check
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
       - uses: pnpm/action-setup@v6
         with:
           version: 9
@@ -47,9 +49,30 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
-      - name: Serve dist and run Lighthouse (desktop, home page)
+      - name: Serve the built site
+        run: pnpm exec vite preview --port 4173 --host 127.0.0.1 &
+      - name: Wait for preview server
+        run: curl -sf --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:4173/ > /dev/null
+      - name: Install Playwright Chromium (Lighthouse runtime)
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Lighthouse mobile budgets (home, resume, architecture)
         run: |
-          pnpm exec astro preview --port 4173 &
-          npx wait-on http://localhost:4173/
-          npx lighthouse@12 http://localhost:4173/ --preset=desktop             --only-categories=performance,accessibility,best-practices,seo             --chrome-flags="--headless=new --no-sandbox"             --output=json --output-path=lh-home.json --quiet
-          node scripts/check-lighthouse.mjs lh-home.json
+          set -euo pipefail
+          export CHROME_PATH="$(node --input-type=module -e "import { chromium } from 'playwright'; console.log(chromium.executablePath())")"
+          for entry in "home:" "resume:resume/" "architecture:code-architecture/"; do
+            name="${entry%%:*}"
+            route="${entry#*:}"
+            pnpm exec lighthouse "http://127.0.0.1:4173/${route}" \
+              --form-factor=mobile \
+              --screenEmulation.mobile=true \
+              --screenEmulation.width=412 \
+              --screenEmulation.height=823 \
+              --screenEmulation.deviceScaleFactor=1.75 \
+              --throttling-method=simulate \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --chrome-flags="--headless=new --no-sandbox --disable-gpu" \
+              --output=json \
+              --output-path="lh-${name}.json" \
+              --quiet
+          done
+          node scripts/check-lighthouse.mjs lh-home.json lh-resume.json lh-architecture.json
