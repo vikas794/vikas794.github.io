@@ -1,11 +1,30 @@
+import { useState, type CSSProperties } from "react";
+import { trackEvent } from "../lib/analytics";
+
 const LANE_COUNT = 3;
 
+function loadLabel(load: number): string {
+  if (load <= 25) return "Routine";
+  if (load <= 75) return "Busy";
+  return "Heavy batch";
+}
+
 export function PipelineSplitGraphic() {
+  const [load, setLoad] = useState(50);
+  const laneBefore = (8.5 + (load / 100) * 7).toFixed(2);
+  const laneAfter = (6.2 - (load / 100) * 3.4).toFixed(2);
+
   return (
     <div
       className="pipeline-graphic"
-      role="img"
-      aria-label="Before: sequential processing in one slow lane. After: parallel async lanes with batching feeding a composite-indexed MS SQL Server database. Verified figures: plus 30 percent throughput, minus 150 milliseconds latency, 2x faster reports, measured by the owner on the project."
+      role="group"
+      aria-label="Before: sequential processing in one slow lane. After: parallel async lanes with batching feeding a composite-indexed MS SQL Server database."
+      style={
+        {
+          "--lane-before": `${laneBefore}s`,
+          "--lane-after": `${laneAfter}s`,
+        } as CSSProperties
+      }
     >
       <div className="pipeline-row">
         <div className="pipeline-label">
@@ -67,6 +86,39 @@ export function PipelineSplitGraphic() {
               MS SQL Server
             </span>
           </div>
+        </div>
+      </div>
+
+      <div className="case-sim-control">
+        <label className="case-sim-label" htmlFor="pipeline-load">
+          <span>Simulated report load</span>
+          <output className="case-sim-value" htmlFor="pipeline-load">
+            {load}% · {loadLabel(load)}
+          </output>
+        </label>
+        <input
+          id="pipeline-load"
+          className="case-sim-range"
+          type="range"
+          min="0"
+          max="100"
+          step="25"
+          value={load}
+          style={{ "--sim-fill": `${load}%` } as CSSProperties}
+          aria-valuetext={`${load}% simulated report load, ${loadLabel(load)}`}
+          onChange={(event) => {
+            const next = Number(event.target.value);
+            setLoad(next);
+            trackEvent("case_visual_control", {
+              case_study_id: "healthcare-backend-trust",
+              control: "report_load",
+              value: next,
+            });
+          }}
+        />
+        <div className="case-sim-scale" aria-hidden="true">
+          <span>Routine</span>
+          <span>Heavy batch</span>
         </div>
       </div>
 

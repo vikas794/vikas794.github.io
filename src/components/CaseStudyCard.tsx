@@ -4,6 +4,7 @@ import { trackEvent } from "../lib/analytics";
 import { CaseStudyVisual } from "./CaseStudyVisual";
 import { CodeBlock } from "./CodeBlock";
 import { Icon } from "./Icon";
+import { MetricValue } from "./MetricValue";
 
 export function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
   const flip = index % 2 === 1;
@@ -31,7 +32,7 @@ export function CaseStudyCard({ study, index }: { study: CaseStudy; index: numbe
         <ul className="metric-strip" aria-label={`Verified outcomes for ${study.title}`}>
           {study.metrics.map((metric) => (
             <li className="metric" key={metric.label}>
-              <span className="metric-value">{metric.value}</span>
+              <MetricValue className="metric-value" value={metric.value} />
               <span className="metric-label">{metric.label}</span>
               <span className="metric-note">{metric.note}</span>
             </li>

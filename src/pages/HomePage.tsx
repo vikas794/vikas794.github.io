@@ -9,11 +9,14 @@ import { AlsoShippedSection } from "../components/AlsoShippedSection";
 import { CertificationsSection } from "../components/CertificationsSection";
 import { FaqSection } from "../components/FaqSection";
 import { SectionHeader } from "../components/SectionHeader";
+import { SectionRail } from "../components/SectionRail";
+import { StatementSection } from "../components/StatementSection";
 
 export function HomePage() {
   return (
     <main id="main" tabIndex={-1} className="page-home">
       <HeroSection />
+      <StatementSection />
 
       <section id="case-studies" className="section case-studies" aria-labelledby="case-studies-title">
         <div className="container">
@@ -39,6 +42,7 @@ export function HomePage() {
       <AlsoShippedSection />
       <CertificationsSection />
       <FaqSection />
+      <SectionRail />
     </main>
   );
 }

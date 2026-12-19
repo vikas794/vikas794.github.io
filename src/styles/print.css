@@ -76,8 +76,7 @@
   }
 
   .section-lede,
-  .hero-sub,
-  .hero-philosophy {
+.hero-sub {
     font-size: 9pt !important;
     max-width: none !important;
   }
@@ -87,10 +86,19 @@
     line-height: 1.15 !important;
   }
 
-  .hero-eyebrow {
-    border: 1px solid #999999 !important;
+  .hero-credential {
     font-size: 8pt !important;
     break-inside: avoid;
+  }
+
+  .hero-foot {
+    display: block !important;
+    margin-top: 8pt !important;
+    padding-top: 6pt !important;
+  }
+
+  .hero-foot-meta {
+    margin-top: 6pt !important;
   }
 
   .hero-stats {
@@ -104,6 +112,10 @@
     content-visibility: visible !important;
     display: block !important;
     height: auto !important;
+    block-size: auto !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    transition: none !important;
   }
 
   details > *:not(summary) {

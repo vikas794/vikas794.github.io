@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { RouteId } from "../lib/seo";
 import { useTheme } from "../hooks/useTheme";
+import { OPEN_PALETTE_EVENT } from "./CommandPalette";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -80,8 +81,10 @@ export function Header({ route }: { route: RouteId }) {
   }
 
   return (
-    <header className="site-header">
-      <div className="container header-inner">
+    <>
+      <div className="scroll-progress" aria-hidden="true" />
+      <header className="site-header">
+        <div className="container header-inner">
         <a className="brand" href="/" aria-label="{VJ} — Vikas Jaiswal, home">
           <span className="brand-mark" aria-hidden="true">
             <span className="brand-brace">{"{"}</span>VJ<span className="brand-brace">{"}"}</span>
@@ -118,6 +121,14 @@ export function Header({ route }: { route: RouteId }) {
           >
             Architecture
           </a>
+          <button
+            type="button"
+            className="palette-trigger"
+            aria-keyshortcuts="Control+K Meta+K"
+            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
+          >
+            Search <kbd>Ctrl K</kbd>
+          </button>
           <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
         </nav>
 
@@ -157,7 +168,8 @@ export function Header({ route }: { route: RouteId }) {
             </div>
           </details>
         </div>
-      </div>
-    </header>
+        </div>
+      </header>
+    </>
   );
 }

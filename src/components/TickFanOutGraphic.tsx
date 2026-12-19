@@ -1,8 +1,29 @@
+import { useState, type CSSProperties } from "react";
+import { trackEvent } from "../lib/analytics";
+
 const BRANCH_Y = [38, 68, 98, 128, 158, 188, 218];
 
+function loadLabel(load: number): string {
+  if (load <= 25) return "Steady";
+  if (load <= 75) return "Busy";
+  return "Market open burst";
+}
+
 export function TickFanOutGraphic() {
+  const [load, setLoad] = useState(50);
+  const fanSpeed = (5.4 - (load / 100) * 4.1).toFixed(2);
+  const pulseSpeed = (3.2 - (load / 100) * 1.8).toFixed(2);
+
   return (
-    <div className="fanout-graphic">
+    <div
+      className="fanout-graphic"
+      style={
+        {
+          "--fan-speed": `${fanSpeed}s`,
+          "--fan-pulse": `${pulseSpeed}s`,
+        } as CSSProperties
+      }
+    >
       <svg
         className="fanout-svg"
         viewBox="0 0 440 300"
@@ -67,6 +88,40 @@ export function TickFanOutGraphic() {
           </text>
         </g>
       </svg>
+
+      <div className="case-sim-control">
+        <label className="case-sim-label" htmlFor="fanout-load">
+          <span>Simulated tick load</span>
+          <output className="case-sim-value" htmlFor="fanout-load">
+            {load}% · {loadLabel(load)}
+          </output>
+        </label>
+        <input
+          id="fanout-load"
+          className="case-sim-range"
+          type="range"
+          min="0"
+          max="100"
+          step="25"
+          value={load}
+          style={{ "--sim-fill": `${load}%` } as CSSProperties}
+          aria-valuetext={`${load}% simulated tick load, ${loadLabel(load)}`}
+          onChange={(event) => {
+            const next = Number(event.target.value);
+            setLoad(next);
+            trackEvent("case_visual_control", {
+              case_study_id: "market-ticks-fanout",
+              control: "tick_load",
+              value: next,
+            });
+          }}
+        />
+        <div className="case-sim-scale" aria-hidden="true">
+          <span>Steady</span>
+          <span>Market open</span>
+        </div>
+      </div>
+
       <p className="graphic-caption">
         <span className="caption-dot" aria-hidden="true" />
         Thousands of concurrent WebSocket sessions fan out from one socket.

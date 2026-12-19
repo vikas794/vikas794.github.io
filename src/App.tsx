@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { AmbientEffects } from "./components/AmbientEffects";
+import { CommandPalette } from "./components/CommandPalette";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import type { RouteId } from "./lib/seo";
@@ -16,6 +18,8 @@ function shell(route: RouteId, page: ReactNode) {
       <Header route={route} />
       <div className="page-offset">{page}</div>
       <Footer route={route} />
+      <CommandPalette />
+      <AmbientEffects />
     </>
   );
 }

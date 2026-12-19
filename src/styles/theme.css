@@ -47,8 +47,11 @@ html.dark .mobile-menu[open] .menu-toggle { background: #e2e8f0; border-color: #
 html.dark .mobile-menu-panel { background: rgba(11, 17, 32, 0.98); }
 html.dark .resume-toolbar { background: rgba(11, 17, 32, 0.93); }
 html.dark .resume-head { border-bottom-color: var(--text-primary-light); }
-html.dark .hero-eyebrow,
 html.dark .hero-drawer { background: rgba(19, 28, 46, 0.8); }
+html.dark .hero-hl-orange { --token-color: #fdba74; }
+html.dark .hero-hl-blue { --token-color: #8aaeff; }
+html.dark .hero-hl-emerald { --token-color: #34d399; }
+html.dark .hero-token-rail { background: rgba(248, 250, 252, 0.16); }
 html.dark .opinion-label,
 html.dark .tier-supporting,
 html.dark .resume-role { background: #1f2b40; }
@@ -66,7 +69,6 @@ html.dark .hero-backdrop::after {
     linear-gradient(rgba(248, 250, 252, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(248, 250, 252, 0.04) 1px, transparent 1px);
 }
-html.dark .hero-philosophy,
 html.dark .skill-chip .icon,
 html.dark .tech-chip .icon,
 html.dark .role-group-label,

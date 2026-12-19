@@ -11,7 +11,12 @@ export type AnalyticsEventName =
   | "resume_pdf_download"
   | "case_study_drawer_expand"
   | "email_copy"
-  | "contact_channel_click";
+  | "contact_channel_click"
+  | "hero_request_sent"
+  | "hero_failure_toggle"
+  | "case_visual_control"
+  | "nav_rail_click"
+  | "palette_open";
 
 function ensureGtag(): (...args: GtagArgs) => void {
   if (typeof window === "undefined") {

@@ -1064,6 +1064,10 @@
     max-width: 560px;
   }
 
+  .hero-foot-meta {
+    grid-template-columns: 1fr;
+  }
+
   .case-study {
     grid-template-columns: 1fr;
   }
@@ -1171,8 +1175,41 @@
     border-radius: 18px;
   }
 
-  .hero-telemetry-card {
-    padding: 0.85rem 0.8rem 0.85rem;
+  .hero-sim-card {
+    --sim-gap-x: 24px;
+    --sim-gap-y: 28px;
+    padding: 0.8rem 0.72rem 0.75rem;
     border-radius: 16px;
+  }
+
+  .sim-stage {
+    padding: 0.65rem 0.6rem 0.6rem;
+  }
+
+  .sim-node {
+    min-height: 122px;
+    padding: 0.5rem 0.5rem 0.5rem;
+  }
+
+  .sim-node-title {
+    font-size: 0.8rem;
+  }
+
+  .sim-node-hint {
+    font-size: 0.64rem;
+  }
+
+  .sim-send {
+    min-width: 0;
+    padding-inline: 0.72rem;
+  }
+
+  .sim-status {
+    min-height: 6em;
+  }
+
+  .sim-trait {
+    padding-inline: 0.3rem;
+    font-size: 0.6rem;
   }
 }

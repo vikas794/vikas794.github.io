@@ -5,6 +5,7 @@ import { CaseStudyVisual } from "../components/CaseStudyVisual";
 import { CodeBlock } from "../components/CodeBlock";
 import { Icon } from "../components/Icon";
 import { OpinionCards } from "../components/HowIWorkSection";
+import { RequestPathScrolly } from "../components/RequestPathScrolly";
 import { SectionHeader } from "../components/SectionHeader";
 
 export function CodeArchitecturePage() {
@@ -22,6 +23,7 @@ export function CodeArchitecturePage() {
             confirmed capabilities behind the platform work, and the personal project Atlas.
           </p>
           <nav className="arch-anchors" aria-label="On this page">
+            <a href="#arch-request-path">Request path</a>
             <a href="#arch-case-studies">Case studies</a>
             <a href="#arch-capabilities">Capabilities</a>
             <a href="#arch-atlas">Atlas</a>
@@ -29,6 +31,8 @@ export function CodeArchitecturePage() {
           </nav>
         </div>
       </section>
+
+      <RequestPathScrolly />
 
       <section
         id="arch-case-studies"
