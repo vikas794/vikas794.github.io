@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { RouteId } from "../lib/seo";
+import { useTheme } from "../hooks/useTheme";
 import { Icon } from "./Icon";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface NavLink {
   id: string;
@@ -19,6 +21,7 @@ export function Header({ route }: { route: RouteId }) {
   const isHome = route === "home";
   const [activeSection, setActiveSection] = useState<string>("hero");
   const menuRef = useRef<HTMLDetailsElement>(null);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     if (!isHome) return;
@@ -115,6 +118,7 @@ export function Header({ route }: { route: RouteId }) {
           >
             Architecture
           </a>
+          <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
         </nav>
 
         <div className="header-mobile-actions">
@@ -129,6 +133,7 @@ export function Header({ route }: { route: RouteId }) {
             <Icon name="mail" size={16} />
             <span>Email</span>
           </a>
+          <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
           <details className="mobile-menu" ref={menuRef}>
             <summary className="menu-toggle" aria-label="Open navigation menu">
               <Icon name="menu" size={20} />

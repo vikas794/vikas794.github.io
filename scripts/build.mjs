@@ -58,6 +58,7 @@ function buildHtml({ route, routeMeta, html, entry, cssFiles }) {
     <meta name="description" content="${description}" />
     <meta name="robots" content="${robots}" />
     <meta name="author" content="Vikas Jaiswal" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f8fafc" />
     <link rel="canonical" href="${canonical}" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -83,7 +84,7 @@ ${cssLinks}
     <meta name="twitter:description" content="${description}" />
     <meta name="twitter:image" content="${ogImage}" />
     <meta name="twitter:image:alt" content="${ogImageAlt}" />
-    <script>document.documentElement.classList.add("js");</script>
+    <script>document.documentElement.classList.add("js");(function(){try{var s=localStorage.getItem("theme");if(s==="dark"||(s!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})();</script>
 ${jsonLd}
   </head>
   <body>
