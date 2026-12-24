@@ -1213,3 +1213,7 @@
     font-size: 0.6rem;
   }
 }
+
+.skill-chip--key {
+  border: 2px solid var(--accent-blue);
+}

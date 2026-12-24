@@ -78,6 +78,10 @@ test("static SEO and verification files are present and consistent", () => {
     "https://vikas794.github.io/",
     "https://vikas794.github.io/resume/",
     "https://vikas794.github.io/code-architecture/",
+    "https://vikas794.github.io/projects/",
+    "https://vikas794.github.io/experience/",
+    "https://vikas794.github.io/about/",
+    "https://vikas794.github.io/contact/",
   ]);
 
   const txtUrls = read("public/sitemap.txt").trim().split(/\r?\n/);
@@ -226,21 +230,21 @@ test("canonical FAQ has 14 verbatim questions and answers", () => {
   ];
   assert.deepEqual(questions, expected);
   assert.ok((faq.match(/^\s{4}answer:/gm) ?? []).length === 14);
-  assert.match(faq, /4\+ years of professional Java backend development since Feb 2022/);
+  assert.match(faq, /5\+ years of professional Java backend development since Feb 2022/);
 });
 
 test("home page keeps the required section order", () => {
   const home = read("src/pages/HomePage.tsx");
   const markers = [
     "<HeroSection />",
-    "caseStudies.map",
+    "<CaseStudiesSection />",
     "<HowIWorkSection />",
     "<CapabilityMatrix />",
     "<ExperienceSection />",
     "<AtlasSection />",
     "<AlsoShippedSection />",
     "<CertificationsSection />",
-    "<FaqSection />",
+    "<ContactSection />",
   ];
   const positions = markers.map((marker) => home.indexOf(marker));
   for (const position of positions) assert.ok(position >= 0);
@@ -258,7 +262,9 @@ test("workflows are rewritten for the new routes and checks", () => {
   assert.match(deploy, /code-architecture\/index\.html/);
   assert.match(deploy, /dist\/404\.html/);
   assert.match(deploy, /cron:/);
-  assert.doesNotMatch(deploy, /about|projects\/|contact\/index/);
+  for (const route of ["projects", "experience", "about", "contact"]) {
+    assert.match(deploy, new RegExp(`${route}/index\\.html`));
+  }
 
   const ci = read(".github/workflows/ci.yml");
   assert.match(ci, /pnpm run build/);
@@ -269,5 +275,5 @@ test("workflows are rewritten for the new routes and checks", () => {
   const seo = read(".github/workflows/seo-health.yml");
   assert.match(seo, /resume\//);
   assert.match(seo, /code-architecture\//);
-  assert.doesNotMatch(seo, /projects\//);
+  assert.match(seo, /contact\//);
 });

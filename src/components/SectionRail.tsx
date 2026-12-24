@@ -15,8 +15,7 @@ const RAIL_ITEMS: RailItem[] = [
   { id: "atlas", label: "Atlas" },
   { id: "also-shipped", label: "Also shipped" },
   { id: "certifications", label: "Certifications" },
-  { id: "faq", label: "FAQ" },
-  { id: "contact", label: "Contact" },
+  { id: "message", label: "Contact" },
 ];
 
 export function SectionRail() {

@@ -7,11 +7,11 @@ export const profile = {
   badge: "Azure-Certified Java Backend Developer",
   headline: "I build the backends that move money, data, and messages.",
   subHeadline:
-    "4+ years engineering secure, high-throughput Java & Spring Boot systems across FinTech, Healthcare, EdTech, and Logistics.",
+    "5+ years engineering secure, high-throughput Java & Spring Boot systems across FinTech, Healthcare, EdTech, and Logistics.",
   philosophy:
     "My work lives where nobody looks until it breaks: transaction boundaries, auth checks, query plans, retry behaviour. I like it there.",
   summary:
-    "Java Spring Boot Backend Developer with 4+ years (since Feb 2022) building secure, scalable backend systems in Java and Spring Boot across FinTech, Healthcare, EdTech, and Logistics.",
+    "Java Spring Boot Backend Developer with 5+ years (since Feb 2022) building secure, scalable backend systems in Java and Spring Boot across FinTech, Healthcare, EdTech, and Logistics.",
   location: "Santacruz, Mumbai 400055, Maharashtra, India",
   locationShort: "Mumbai, India",
   email: "vikasjaiswal794@gmail.com",
@@ -30,10 +30,10 @@ export const profile = {
   resumePath: "/assets/Vikas_Jaiswal_JavaBackendDeveloper.pdf",
   resumeFilename: "Vikas_Jaiswal_JavaBackendDeveloper.pdf",
   availability: "Open to Java backend engineering roles (remote, hybrid, or on-site; based in Mumbai)",
-  availabilityShort: "Available for Java Backend Roles (Remote / Hybrid • Mumbai)",
+  availabilityShort: "Available for Java Backend Roles (Remote / Hybrid / On-site • Mumbai)",
   replyNote: "I reply to every message.",
   languages: "English, Hindi",
-  experienceYears: "4+",
+  experienceYears: "5+",
   experienceSince: "Feb 2022",
   education: {
     degree: "B.Sc. Computer Science",

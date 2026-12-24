@@ -6,6 +6,10 @@ const HOST = "vikas794.github.io";
 const KEY = "30d0ff6a661046118bc260dddce10f28";
 const ROUTES = [
   { path: "", url: `https://${HOST}/` },
+  { path: "projects/", url: `https://${HOST}/projects/` },
+  { path: "experience/", url: `https://${HOST}/experience/` },
+  { path: "about/", url: `https://${HOST}/about/` },
+  { path: "contact/", url: `https://${HOST}/contact/` },
   { path: "resume/", url: `https://${HOST}/resume/` },
   { path: "code-architecture/", url: `https://${HOST}/code-architecture/` },
 ];

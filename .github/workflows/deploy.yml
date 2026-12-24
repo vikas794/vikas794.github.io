@@ -47,7 +47,7 @@ jobs:
       - name: Assert prerendered routes and guardrails
         run: |
           set -euo pipefail
-          for r in index.html resume/index.html code-architecture/index.html 404.html; do
+          for r in index.html projects/index.html experience/index.html about/index.html contact/index.html resume/index.html code-architecture/index.html 404.html; do
             f="dist/$r"
             test -f "$f" || (echo "missing $f" && exit 1)
             grep -q "<title>" "$f" || (echo "no <title> in $f" && exit 1)
@@ -61,16 +61,16 @@ jobs:
           grep -q 'data-route="code-architecture"' dist/code-architecture/index.html
           grep -q 'data-route="not-found"' dist/404.html
           grep -q '"@type":"Person"' dist/index.html
-          grep -q '"@type":"FAQPage"' dist/index.html
+          grep -q '"@type":"FAQPage"' dist/about/index.html
           grep -q '"@type":"Person"' dist/resume/index.html
           grep -q '"@type":"BreadcrumbList"' dist/code-architecture/index.html
           if grep -r "data-msg=" dist; then echo "client-render fallback in dist" && exit 1; fi
           test -f dist/sitemap.xml || (echo "missing dist/sitemap.xml" && exit 1)
           actual="$(grep -c '<loc>' dist/sitemap.xml)"
-          test "$actual" -eq 3 || (echo "sitemap has $actual URLs (expected 3)" && exit 1)
+          test "$actual" -eq 7 || (echo "sitemap has $actual URLs (expected 7)" && exit 1)
           test -f dist/sitemap.txt || (echo "missing dist/sitemap.txt" && exit 1)
           txt="$(grep -c '^https://' dist/sitemap.txt)"
-          test "$txt" -eq 3 || (echo "sitemap.txt has $txt URLs (expected 3)" && exit 1)
+          test "$txt" -eq 7 || (echo "sitemap.txt has $txt URLs (expected 7)" && exit 1)
           grep -q "https://vikas794.github.io/sitemap.xml" dist/robots.txt || (echo "robots missing sitemap ref" && exit 1)
           grep -q "User-agent: \*" dist/robots.txt
           for f in favicon.ico favicon.svg favicon.png apple-touch-icon.png; do

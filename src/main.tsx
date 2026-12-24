@@ -2,14 +2,15 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App";
 import { initAnalytics } from "./lib/analytics";
-import type { RouteId } from "./lib/seo";
+import { routeMeta, type RouteId } from "./lib/seo";
 import "./styles/index.css";
 
 const root = document.getElementById("root");
 // Dev server serves an empty shell: no data-route and nothing to hydrate.
-const path = location.pathname.replace(/\/$/, "");
+const path = location.pathname.replace(/\/?$/, "/");
 const route = (document.documentElement.dataset.route ??
-  (path === "/resume" ? "resume" : path === "/code-architecture" ? "code-architecture" : "home")) as RouteId;
+  Object.values(routeMeta).find((meta) => meta.path === path)?.id ??
+  "home") as RouteId;
 
 if (root) {
   const app = (

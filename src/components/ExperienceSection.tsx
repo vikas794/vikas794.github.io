@@ -12,15 +12,16 @@ const GROUP_TONE: Record<string, string> = {
   Team: "tone-blue",
 };
 
-export function ExperienceSection() {
+export function ExperienceSection({ level }: { level?: 1 | 2 }) {
   return (
     <section id="experience" className="section experience" aria-labelledby="experience-title">
       <div className="container">
         <SectionHeader
           id="experience-title"
+          level={level}
           eyebrow="05 — Track record"
           title="Experience"
-          lede="Four years of production backend work across live trading, healthcare data, and enterprise delivery."
+          lede="5+ years of production backend work across live trading, healthcare data, and enterprise delivery."
         />
 
         <div className="experience-layout">
@@ -50,7 +51,7 @@ export function ExperienceSection() {
                 </li>
                 <li>
                   <Icon name="calendar" size={16} />
-                  <span>4+ years in production · since {profile.experienceSince}</span>
+                  <span>5+ years in production · since {profile.experienceSince}</span>
                 </li>
                 <li>
                   <Icon name="badgeCheck" size={16} />

@@ -69,7 +69,7 @@ export function Footer({ route }: { route: RouteId }) {
             </p>
             <h2 id="contact-title">
               Available for Java Backend Roles{" "}
-              <span className="conversion-sub">(Remote / Hybrid • Mumbai)</span>
+              <span className="conversion-sub">(Remote / Hybrid / On-site • Mumbai)</span>
             </h2>
             <p className="conversion-lede">
               {profile.replyNote} Tell me what you are building and where the backend hurts.

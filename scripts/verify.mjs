@@ -17,7 +17,11 @@ const SITE = "https://vikas794.github.io";
 const EMAIL = "vikasjaiswal794@gmail.com";
 
 const ROUTES = [
-  { name: "home", path: "/", jsonLd: ["Person", "FAQPage"], status: 200 },
+  { name: "home", path: "/", jsonLd: ["Person"], status: 200 },
+  { name: "projects", path: "/projects/", jsonLd: ["BreadcrumbList"], status: 200 },
+  { name: "experience", path: "/experience/", jsonLd: ["BreadcrumbList"], status: 200 },
+  { name: "about", path: "/about/", jsonLd: ["FAQPage", "BreadcrumbList"], status: 200 },
+  { name: "contact", path: "/contact/", jsonLd: ["BreadcrumbList"], status: 200 },
   { name: "resume", path: "/resume/", jsonLd: ["Person", "WebPage", "BreadcrumbList"], status: 200 },
   {
     name: "code-architecture",
@@ -120,7 +124,7 @@ function reportAxe(label, violations) {
 async function testRoutes(browser, base) {
   section("Prerendered routes, metadata, JSON-LD, images, axe");
   for (const route of ROUTES) {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }); // scroll fade-ins would be read as low contrast
     const page = await context.newPage();
     const errors = [];
     const requests = [];
@@ -210,7 +214,6 @@ async function testRoutes(browser, base) {
       check(info.jsonLdTypes.includes(type), `${route.name}: JSON-LD includes ${type}`);
     }
     if (route.name === "home") {
-      check(info.jsonLdTypes.includes("FAQPage"), "home: FAQPage schema present");
       check(info.jsonLdTypes.includes("Person"), "home: Person schema present");
     }
     if (route.name === "not-found") {
@@ -250,12 +253,13 @@ async function testMobile(browser, base) {
     hasTouch: true,
     isMobile: true,
     deviceScaleFactor: 2,
+    reducedMotion: "reduce",
   });
   const page = await context.newPage();
   const errors = [];
   attachErrorWatcher(page, errors);
 
-  for (const route of ROUTES.slice(0, 3)) {
+  for (const route of ROUTES.filter((item) => item.name !== "not-found")) {
     await page.goto(base + route.path, { waitUntil: "networkidle" });
     await page.waitForTimeout(200);
     const overflow = await page.evaluate(() => ({
@@ -505,22 +509,11 @@ async function testInteractions(browser, base) {
   ]);
   check(page.url().endsWith("/code-architecture/"), `navigation: header Architecture link loads /code-architecture/ (${page.url()})`);
   await page.goto(base + "/", { waitUntil: "networkidle" });
-  await page.locator('.primary-nav a[href="#capabilities"]').click();
-  await page
-    .waitForFunction(
-      () => {
-        const target = document.getElementById("capabilities");
-        return Boolean(target && Math.abs(target.getBoundingClientRect().top) < 140);
-      },
-      null,
-      { timeout: 5000 },
-    )
-    .catch(() => {});
-  const scrolled = await page.evaluate(() => {
-    const target = document.getElementById("capabilities");
-    return target ? Math.abs(target.getBoundingClientRect().top) : 9999;
-  });
-  check(scrolled < 140, `navigation: in-page anchor scrolls to capabilities (top=${Math.round(scrolled)})`);
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: "networkidle" }),
+    page.locator('.primary-nav a[href="/contact/"]').click(),
+  ]);
+  check((await page.locator("form.contact-form").count()) === 1, "navigation: header Contact link loads the form");
 
   check(errors.length === 0, `interactions: no console/page errors (${errors.join(" | ")})`);
   await context.close();
@@ -608,8 +601,8 @@ async function testPrintAndNoJs(browser, base) {
     const restoredOpen = details.filter((el) => el.open).length;
     return { count: details.length, initiallyOpen, openedForPrint, restoredOpen };
   });
-  check(printFlow.count > 10, `print: home has details to reveal (${printFlow.count})`);
-  check(printFlow.openedForPrint, "print: beforeprint opens every drawer and FAQ");
+  check(printFlow.count > 3, `print: home has details to reveal (${printFlow.count})`);
+  check(printFlow.openedForPrint, "print: beforeprint opens every drawer");
   check(
     printFlow.restoredOpen === printFlow.initiallyOpen,
     `print: afterprint restores drawer state (${printFlow.restoredOpen} vs ${printFlow.initiallyOpen})`,
@@ -636,12 +629,10 @@ async function testPrintAndNoJs(browser, base) {
       before: visible(before),
       after: visible(after),
       tabs: getComputedStyle(document.querySelector(".query-tabs")).display,
-      sections: ["case-studies", "how-i-work", "capabilities", "experience", "atlas", "also-shipped", "certifications", "faq", "contact"].filter(
+      sections: ["case-studies", "how-i-work", "capabilities", "experience", "atlas", "also-shipped", "certifications", "message", "contact"].filter(
         (id) => document.getElementById(id) !== null,
       ),
-      faqCount: document.querySelectorAll("#faq details").length,
       caseCount: document.querySelectorAll("#case-studies article.case-study").length,
-      detailsText: document.querySelector("#faq details")?.textContent?.length ?? 0,
     };
   });
   check(!/\bjs\b/.test(noJsInfo.htmlClass), `no-JS: html has no js class (${noJsInfo.htmlClass})`);
@@ -651,8 +642,13 @@ async function testPrintAndNoJs(browser, base) {
   check(noJsInfo.sections.length === 9, `no-JS: all home sections present (${noJsInfo.sections.length}/9)`);
   check(noJsInfo.before && noJsInfo.after, "no-JS: both query panels visible");
   check(noJsInfo.tabs === "none", "no-JS: query tabs hidden when JS is off");
-  check(noJsInfo.faqCount >= 14 && noJsInfo.caseCount === 3, `no-JS: FAQ (${noJsInfo.faqCount}) and case studies (${noJsInfo.caseCount}) present`);
-  check(noJsInfo.detailsText > 50, "no-JS: FAQ answers in prerendered DOM");
+  check(noJsInfo.caseCount === 3, `no-JS: case studies (${noJsInfo.caseCount}) present`);
+  await noJsPage.goto(base + "/about/", { waitUntil: "load" });
+  const noJsFaq = await noJsPage.evaluate(() => ({
+    count: document.querySelectorAll("#faq details").length,
+    text: document.querySelector("#faq details")?.textContent?.length ?? 0,
+  }));
+  check(noJsFaq.count >= 14 && noJsFaq.text > 50, `no-JS: FAQ present on /about/ (${noJsFaq.count})`);
   await noJsPage.goto(base + "/resume/", { waitUntil: "load" });
   const noJsResume = await noJsPage.evaluate(() => ({
     h1: document.querySelector("h1")?.textContent?.trim() ?? "",

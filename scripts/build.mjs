@@ -130,6 +130,10 @@ async function main() {
   const required = [
     "index.html",
     "404.html",
+    "projects/index.html",
+    "experience/index.html",
+    "about/index.html",
+    "contact/index.html",
     "resume/index.html",
     "code-architecture/index.html",
     "sitemap.xml",
@@ -158,7 +162,7 @@ async function main() {
 
   const sitemap = await readFile(path.join(distDir, "sitemap.xml"), "utf8");
   const locCount = (sitemap.match(/<loc>/g) ?? []).length;
-  if (locCount !== 3) throw new Error(`sitemap.xml must contain 3 URLs, found ${locCount}`);
+  if (locCount !== 7) throw new Error(`sitemap.xml must contain 7 URLs, found ${locCount}`);
 
   console.log(`build complete in ${((Date.now() - started) / 1000).toFixed(1)}s`);
 }

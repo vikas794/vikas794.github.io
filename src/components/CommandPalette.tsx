@@ -66,6 +66,12 @@ export function CommandPalette() {
         preview: study.metrics.map((metric) => `${metric.value} ${metric.label}`),
         run: () => goSection(study.id),
       })),
+      ...["Projects", "Experience", "About", "Contact"].map((label) => ({
+        id: `p-${label.toLowerCase()}`,
+        group: "Pages",
+        label,
+        run: () => go(`/${label.toLowerCase()}/`),
+      })),
       { id: "p-resume", group: "Pages", label: "Résumé", run: () => go("/resume/") },
       {
         id: "p-arch",

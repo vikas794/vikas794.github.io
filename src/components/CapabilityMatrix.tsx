@@ -10,7 +10,7 @@ export function CapabilityMatrix() {
           id="capabilities-title"
           eyebrow="04 — Breadth"
           title="Capability matrix"
-          lede="Five domains, each split into what I run in production and the supporting tools I reach for when the problem calls for them."
+          lede="Five domains, each split into what I run in production and the supporting tools I reach for when the problem calls for them. Key strengths are highlighted."
         />
 
         <div className="matrix-grid">
@@ -34,9 +34,9 @@ export function CapabilityMatrix() {
                 </div>
                 <ul className="skill-list" aria-label={`${domain.title} core production skills`}>
                   {domain.core.map((skill) => (
-                    <li className="skill-chip" key={skill.label}>
+                    <li className={`skill-chip${skill.key ? " skill-chip--key" : ""}`} key={skill.label}>
                       <Icon name={skill.icon} size={18} />
-                      <span>{skill.label}</span>
+                      <span>{skill.key ? <strong>{skill.label}</strong> : skill.label}</span>
                     </li>
                   ))}
                 </ul>

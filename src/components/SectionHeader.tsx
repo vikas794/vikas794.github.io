@@ -5,19 +5,24 @@ export function SectionHeader({
   eyebrow,
   title,
   lede,
+  level = 2,
 }: {
   id?: string;
   eyebrow: string;
   title: ReactNode;
   lede?: ReactNode;
+  level?: 1 | 2;
 }) {
+  const Heading = level === 1 ? "h1" : "h2";
   return (
     <div className="section-head">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 id={id} className="section-title">
+      {level === 1 ? null : <p className="eyebrow">{eyebrow}</p>}
+      <Heading id={id} className="section-title">
         {title}
-      </h2>
+      </Heading>
       {lede ? <p className="section-lede">{lede}</p> : null}
+      {/* keeps the heading order intact: the cards below a page title are h3 */}
+      {level === 1 ? <h2 className="sr-only">Details</h2> : null}
     </div>
   );
 }

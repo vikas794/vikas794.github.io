@@ -2,7 +2,7 @@ import { faqs } from "../content/faq";
 import { profile, SITE_URL } from "../content/profile";
 import { certifications } from "../content/certifications";
 
-export type RouteId = "home" | "resume" | "code-architecture" | "not-found";
+export type RouteId = "home" | "projects" | "experience" | "about" | "contact" | "resume" | "code-architecture" | "not-found";
 
 export interface RouteMeta {
   id: RouteId;
@@ -20,7 +20,7 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
     path: "/",
     title: "Vikas Jaiswal — Java Spring Boot Backend Developer",
     description:
-      "4+ years building secure, scalable Java & Spring Boot backend systems across FinTech, Healthcare, EdTech, and Logistics. Azure-certified (AZ-900, DP-900).",
+      "5+ years building secure, scalable Java & Spring Boot backend systems across FinTech, Healthcare, EdTech, and Logistics. Azure-certified (AZ-900, DP-900).",
     ogImage: `${SITE_URL}/assets/og-portfolio-preview.png`,
     ogImageAlt:
       "Vikas Jaiswal — Java Spring Boot Backend Developer. I build the backends that move money, data, and messages.",
@@ -31,10 +31,10 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
     path: "/resume/",
     title: "Résumé — Vikas Jaiswal | Java Spring Boot Backend Developer",
     description:
-      "ATS-friendly résumé of Vikas Jaiswal, Java Backend Developer in Mumbai (4+ years). Experience at WEQ Technologies, Medify Nexus, and Wipro.",
+      "ATS-friendly résumé of Vikas Jaiswal, Java Backend Developer in Mumbai (5+ years). Experience at WEQ Technologies, Medify Nexus, and Wipro.",
     ogImage: `${SITE_URL}/assets/og-resume-preview.png`,
     ogImageAlt:
-      "Vikas Jaiswal — Résumé. 4+ years, Java 8–25, Spring Boot, Azure certified (AZ-900, DP-900).",
+      "Vikas Jaiswal — Résumé. 5+ years, Java 8–25, Spring Boot, Azure certified (AZ-900, DP-900).",
     robots: "index, follow",
   },
   "code-architecture": {
@@ -46,6 +46,46 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
     ogImage: `${SITE_URL}/assets/og-architecture-preview.png`,
     ogImageAlt:
       "Code & System Architecture Notes — One-to-many tick fan-out, pipeline split, parameterized HQL and RBAC.",
+    robots: "index, follow",
+  },
+  projects: {
+    id: "projects",
+    path: "/projects/",
+    title: "Projects — Vikas Jaiswal | Java Backend Developer",
+    description:
+      "Backend case studies: live market-tick fan-out, healthcare API performance, SQL injection hardening, and the Atlas personal project.",
+    ogImage: `${SITE_URL}/assets/og-portfolio-preview.png`,
+    ogImageAlt: "Vikas Jaiswal — Java Spring Boot Backend Developer.",
+    robots: "index, follow",
+  },
+  experience: {
+    id: "experience",
+    path: "/experience/",
+    title: "Experience — Vikas Jaiswal | Java Backend Developer",
+    description:
+      "5+ years of Java backend work at WEQ Technologies, Medify Nexus and Wipro, with certifications.",
+    ogImage: `${SITE_URL}/assets/og-resume-preview.png`,
+    ogImageAlt: "Vikas Jaiswal — Java Spring Boot Backend Developer.",
+    robots: "index, follow",
+  },
+  about: {
+    id: "about",
+    path: "/about/",
+    title: "About — Vikas Jaiswal | How I Work and Skills",
+    description:
+      "How Vikas Jaiswal works, the full backend skill set, and answers to common hiring questions.",
+    ogImage: `${SITE_URL}/assets/og-portfolio-preview.png`,
+    ogImageAlt: "Vikas Jaiswal — Java Spring Boot Backend Developer.",
+    robots: "index, follow",
+  },
+  contact: {
+    id: "contact",
+    path: "/contact/",
+    title: "Contact — Vikas Jaiswal | Java Backend Developer",
+    description:
+      "Send a message about a Java backend role. Open to remote, hybrid and on-site work from Mumbai.",
+    ogImage: `${SITE_URL}/assets/og-portfolio-preview.png`,
+    ogImageAlt: "Vikas Jaiswal — Java Spring Boot Backend Developer.",
     robots: "index, follow",
   },
   "not-found": {
@@ -61,6 +101,10 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
 
 export const routeCanonical: Record<RouteId, string> = {
   home: `${SITE_URL}/`,
+  projects: `${SITE_URL}/projects/`,
+  experience: `${SITE_URL}/experience/`,
+  about: `${SITE_URL}/about/`,
+  contact: `${SITE_URL}/contact/`,
   resume: `${SITE_URL}/resume/`,
   "code-architecture": `${SITE_URL}/code-architecture/`,
   "not-found": `${SITE_URL}/404.html`,
@@ -82,7 +126,7 @@ export function personSchema() {
     email: `mailto:${profile.email}`,
     jobTitle: profile.role,
     description:
-      "Java Spring Boot Backend Developer with 4+ years building secure, scalable backend systems across FinTech, Healthcare, EdTech, and Logistics.",
+      "Java Spring Boot Backend Developer with 5+ years building secure, scalable backend systems across FinTech, Healthcare, EdTech, and Logistics.",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Mumbai",
@@ -151,7 +195,40 @@ export function breadcrumbSchema(items: Array<{ name: string; url: string }>) {
 export function jsonLdForRoute(route: RouteId): string[] {
   const blocks: unknown[] = [];
   if (route === "home") {
-    blocks.push(personSchema(), faqSchema());
+    blocks.push(personSchema());
+  }
+  if (route === "projects") {
+    blocks.push(
+      breadcrumbSchema([
+        { name: "Home", url: `${SITE_URL}/` },
+        { name: "Projects", url: routeCanonical.projects },
+      ]),
+    );
+  }
+  if (route === "experience") {
+    blocks.push(
+      breadcrumbSchema([
+        { name: "Home", url: `${SITE_URL}/` },
+        { name: "Experience", url: routeCanonical.experience },
+      ]),
+    );
+  }
+  if (route === "about") {
+    blocks.push(faqSchema());
+    blocks.push(
+      breadcrumbSchema([
+        { name: "Home", url: `${SITE_URL}/` },
+        { name: "About", url: routeCanonical.about },
+      ]),
+    );
+  }
+  if (route === "contact") {
+    blocks.push(
+      breadcrumbSchema([
+        { name: "Home", url: `${SITE_URL}/` },
+        { name: "Contact", url: routeCanonical.contact },
+      ]),
+    );
   }
   if (route === "resume") {
     blocks.push(personSchema(), {

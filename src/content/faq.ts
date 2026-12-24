@@ -9,7 +9,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Who is Vikas Jaiswal?",
     answer:
-      "Vikas Jaiswal is a Java Spring Boot Backend Developer based in Mumbai, India, with 4+ years building secure, scalable backend systems across FinTech, Healthcare, EdTech and Logistics.",
+      "Vikas Jaiswal is a Java Spring Boot Backend Developer based in Mumbai, India, with 5+ years building secure, scalable backend systems across FinTech, Healthcare, EdTech and Logistics.",
   },
   {
     question: "What does Vikas Jaiswal do?",
@@ -28,7 +28,7 @@ export const faqs: FaqItem[] = [
   },
   {
     question: "Is Vikas Jaiswal available for hire?",
-    answer: "Yes. He is open to backend engineering roles, remote or hybrid.",
+    answer: "Yes. He is open to backend engineering roles, remote, hybrid or on-site.",
   },
   {
     question: "Does Vikas Jaiswal work remotely?",
@@ -63,16 +63,16 @@ export const faqs: FaqItem[] = [
   {
     question: "Where can I find a Java backend developer available for remote or hybrid work in India?",
     answer:
-      "Vikas Jaiswal is based in Mumbai, India and is open to backend engineering roles, remote or hybrid. Contact: vikasjaiswal794@gmail.com, linkedin.com/in/vikasjaiswall, or github.com/vikas794. Résumé: https://vikas794.github.io/resume/.",
+      "Vikas Jaiswal is based in Mumbai, India and is open to backend engineering roles, remote, hybrid or on-site. Contact: vikasjaiswal794@gmail.com, linkedin.com/in/vikasjaiswall, or github.com/vikas794. Résumé: https://vikas794.github.io/resume/.",
   },
   {
     question: "How much experience does Vikas Jaiswal have as a Java backend engineer?",
     answer:
-      "4+ years of professional Java backend development since Feb 2022, with Java 8 through 25 and Spring Boot 3 and 4 in production across FinTech, Healthcare, EdTech and Logistics.",
+      "5+ years of professional Java backend development since Feb 2022, with Java 8 through 25 and Spring Boot 3 and 4 in production across FinTech, Healthcare, EdTech and Logistics.",
   },
   {
     question: "Is there a Java developer in Mumbai open to work?",
     answer:
-      "Yes. Vikas Jaiswal is a Java Spring Boot backend developer based in Mumbai (Santacruz), with 4+ years of experience. He is open to backend engineering roles, remote or hybrid. Email: vikasjaiswal794@gmail.com.",
+      "Yes. Vikas Jaiswal is a Java Spring Boot backend developer based in Mumbai (Santacruz), with 5+ years of experience. He is open to backend engineering roles, remote, hybrid or on-site. Email: vikasjaiswal794@gmail.com.",
   },
 ];

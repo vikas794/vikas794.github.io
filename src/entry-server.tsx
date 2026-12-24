@@ -5,6 +5,10 @@ import { jsonLdForRoute, routeCanonical, routeMeta, type RouteId } from "./lib/s
 
 export const ROUTES: Array<{ id: RouteId; outFile: string }> = [
   { id: "home", outFile: "index.html" },
+  { id: "projects", outFile: "projects/index.html" },
+  { id: "experience", outFile: "experience/index.html" },
+  { id: "about", outFile: "about/index.html" },
+  { id: "contact", outFile: "contact/index.html" },
   { id: "resume", outFile: "resume/index.html" },
   { id: "code-architecture", outFile: "code-architecture/index.html" },
   { id: "not-found", outFile: "404.html" },

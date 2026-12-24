@@ -3,6 +3,7 @@ import type { IconName } from "./types";
 export interface Skill {
   label: string;
   icon: IconName;
+  key?: boolean;
 }
 
 export interface SkillDomain {
@@ -22,13 +23,13 @@ export const skillDomains: SkillDomain[] = [
     title: "Core Backend",
     icon: "server",
     core: [
-      { label: "Java (8, 17, 21, 25)", icon: "java" },
-      { label: "Spring Boot (3 & 4)", icon: "springboot" },
+      { label: "Java (8, 17, 21, 25)", key: true, icon: "java" },
+      { label: "Spring Boot (3 & 4)", key: true, icon: "springboot" },
       { label: "Spring MVC", icon: "spring" },
       { label: "Spring Data JPA", icon: "spring" },
       { label: "Hibernate", icon: "hibernate" },
-      { label: "REST APIs", icon: "rest" },
-      { label: "WebSockets (STOMP)", icon: "websocket" },
+      { label: "REST APIs", key: true, icon: "rest" },
+      { label: "WebSockets (STOMP)", key: true, icon: "websocket" },
       { label: "Webhooks", icon: "webhook" },
     ],
     supporting: [{ label: "Thymeleaf", icon: "thymeleaf" }],
@@ -38,10 +39,10 @@ export const skillDomains: SkillDomain[] = [
     title: "Security & Auth",
     icon: "shield",
     core: [
-      { label: "Spring Security", icon: "springsecurity" },
-      { label: "JWT", icon: "jwt" },
+      { label: "Spring Security", key: true, icon: "springsecurity" },
+      { label: "JWT", key: true, icon: "jwt" },
       { label: "OAuth2", icon: "oauth" },
-      { label: "RBAC (@PreAuthorize)", icon: "shield" },
+      { label: "RBAC (@PreAuthorize)", key: true, icon: "shield" },
       { label: "Parameterized HQL/SQL", icon: "parameterized" },
     ],
     supporting: [
@@ -54,11 +55,11 @@ export const skillDomains: SkillDomain[] = [
     title: "Database & Query Tuning",
     icon: "database",
     core: [
-      { label: "MS SQL Server", icon: "sqlserver" },
+      { label: "MS SQL Server", key: true, icon: "sqlserver" },
       { label: "MySQL", icon: "mysql" },
       { label: "JPA/JPQL", icon: "spring" },
-      { label: "Query Optimization", icon: "query" },
-      { label: "Composite Indexing", icon: "index" },
+      { label: "Query Optimization", key: true, icon: "query" },
+      { label: "Composite Indexing", key: true, icon: "index" },
       { label: "DDD Schema Design", icon: "ddd" },
     ],
     supporting: [
@@ -71,8 +72,8 @@ export const skillDomains: SkillDomain[] = [
     title: "Performance & Integrations",
     icon: "zap",
     core: [
-      { label: "Multithreading", icon: "threads" },
-      { label: "@Async", icon: "async" },
+      { label: "Multithreading", key: true, icon: "threads" },
+      { label: "@Async", key: true, icon: "async" },
       { label: "Streams API", icon: "streams" },
       { label: "Spring Scheduler", icon: "scheduler" },
       { label: "Kite Connect", icon: "kite" },
@@ -93,8 +94,8 @@ export const skillDomains: SkillDomain[] = [
     title: "Cloud, DevOps & UI Basics",
     icon: "cloud",
     core: [
-      { label: "AWS S3", icon: "amazons3" },
-      { label: "CI/CD Pipelines", icon: "cicd" },
+      { label: "AWS S3", key: true, icon: "amazons3" },
+      { label: "CI/CD Pipelines", key: true, icon: "cicd" },
       { label: "Git & GitHub", icon: "git" },
       { label: "Maven", icon: "maven" },
       { label: "Linux CLI", icon: "linux" },

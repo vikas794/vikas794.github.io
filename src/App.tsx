@@ -8,6 +8,7 @@ import { CodeArchitecturePage } from "./pages/CodeArchitecturePage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ResumePage } from "./pages/ResumePage";
+import { AboutPage, ContactPage, ExperiencePage, ProjectsPage } from "./pages/SubPages";
 
 function shell(route: RouteId, page: ReactNode) {
   return (
@@ -28,5 +29,9 @@ export function App({ route }: { route: RouteId }) {
   if (route === "resume") return shell(route, <ResumePage />);
   if (route === "code-architecture") return shell(route, <CodeArchitecturePage />);
   if (route === "not-found") return shell(route, <NotFoundPage />);
+  if (route === "projects") return shell(route, <ProjectsPage />);
+  if (route === "experience") return shell(route, <ExperiencePage />);
+  if (route === "about") return shell(route, <AboutPage />);
+  if (route === "contact") return shell(route, <ContactPage />);
   return shell("home", <HomePage />);
 }

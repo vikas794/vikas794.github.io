@@ -27,7 +27,7 @@ function startServer() {
         const info = await stat(filePath);
         if (!info.isFile()) throw new Error("not a file");
         const data = await readFile(filePath);
-        res.writeHead(200, { "content-type": MIME[path.extname(filePath)] ?? "application/octet-stream" });
+        res.writeHead(200, { "content-type": MIME[path.extname(filePath)] ?? "application/octet-stream", "access-control-allow-origin": "*" });
         res.end(data);
       } catch {
         res.writeHead(404);
@@ -71,7 +71,7 @@ function portfolioHtml(port) {
     .brand-role{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.04em;color:#94a3b8;margin-top:3px}
     .pill{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;border:1px solid #334155;background:rgba(15,23,42,.55);font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:#cbd5e1}
     .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
-    .mid{max-width:1000px}
+    .mid{max-width:740px}
     .eyebrow{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5ce1e6;margin-bottom:18px}
     h1{font-size:66px;line-height:1.06;font-weight:770;letter-spacing:-.038em;text-wrap:balance}
     h1 .hl{color:#5ce1e6}
@@ -106,7 +106,7 @@ function portfolioHtml(port) {
         <h1>I build the backends that <span class="hl">move money, data, and messages.</span></h1>
       </div>
       <div class="bottom">
-        <div class="meta"><strong>4+ years</strong> in production · FinTech · Healthcare · EdTech · Logistics</div>
+        <div class="meta"><strong>5+ years</strong> in production · FinTech · Healthcare · EdTech · Logistics</div>
         <div class="url">vikas794.github.io</div>
       </div>
     </div></div>
@@ -154,7 +154,7 @@ function resumeHtml(port) {
         <h1>Vikas Jaiswal</h1>
         <div class="role">Java Spring Boot Backend Developer</div>
         <div class="chips">
-          <span class="chip accent">4+ Years</span>
+          <span class="chip accent">5+ Years</span>
           <span class="chip">Java 8–25</span>
           <span class="chip">Spring Boot</span>
           <span class="chip">Azure Certified (AZ-900, DP-900)</span>
