@@ -669,7 +669,7 @@ async function testPrintAndNoJs(browser, base) {
     };
     const flow = styleOf(".flow-dash");
     const branch = styleOf(".fan-branch-flow");
-    const rail = styleOf(".sheets-done");
+    const rail = styleOf(".lane-rail");
     const btn = styleOf(".btn");
     const panelBefore = styleOf(".query-before");
     const panelAfter = styleOf(".query-after");

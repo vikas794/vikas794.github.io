@@ -358,58 +358,6 @@ html.dark .hero-hl-emerald { --token-color: var(--c-3fd39b); }
 .case-study .metric-value { font-size: clamp(1.9rem, 3vw, 2.6rem); }
 .opinion-title { font-size: var(--fs-title); }
 
-/* The same reports, one lane against two. */
-.race { display: grid; gap: 1.5rem; margin-bottom: 1.25rem; }
-.race-label { margin: 0 0 0.6rem; font-weight: 700; color: var(--text-primary-dark); }
-.sheets { display: grid; }
-.sheets > div {
-  display: grid;
-  grid-area: 1 / 1;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 8px;
-}
-
-/* Filled column by column, so two reports land together and the row is half as long. */
-.race-parallel .sheets { width: calc(50% - 4px); }
-.race-parallel .sheets > div {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column;
-}
-
-.sheet {
-  aspect-ratio: 3 / 4;
-  border: 2px dashed var(--border-slate);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--border-slate) 45%, transparent);
-}
-
-.sheets-done .sheet {
-  border: 0;
-  background:
-    linear-gradient(var(--band-ink) 0 0) 50% 30% / 60% 3px no-repeat,
-    linear-gradient(var(--band-ink) 0 0) 50% 50% / 60% 3px no-repeat,
-    linear-gradient(var(--band-ink) 0 0) 35% 70% / 30% 3px no-repeat,
-    var(--on-dark-blue);
-}
-
-.race-parallel .sheets-done .sheet { background-color: var(--on-dark-emerald); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .race-serial .sheets-done { animation: race-serial var(--race-time, 6s) steps(8) infinite; }
-  .race-parallel .sheets-done { animation: race-parallel var(--race-time, 6s) steps(4) infinite; }
-
-  @keyframes race-serial {
-    from { clip-path: inset(0 100% 0 0); }
-    90%, to { clip-path: inset(0); }
-  }
-
-  @keyframes race-parallel {
-    from { clip-path: inset(0 100% 0 0); }
-    45%, to { clip-path: inset(0); }
-  }
-}
-
 /* Injection stopped at the lock. */
 .lock-strip {
   display: grid;
