@@ -46,7 +46,7 @@ function buildHtml({ route, routeMeta, html, entry, cssFiles }) {
   const ogImage = escapeHtml(routeMeta.ogImage);
   const ogImageAlt = escapeHtml(routeMeta.ogImageAlt);
   const robots = escapeHtml(routeMeta.robots);
-  const siteName = escapeHtml("Vikas Jaiswal — Java Spring Boot Backend Developer");
+  const siteName = escapeHtml(routeMeta.siteName);
   const entryFile = escapeHtml(entry.file);
 
   return `<!doctype html>
@@ -65,9 +65,7 @@ function buildHtml({ route, routeMeta, html, entry, cssFiles }) {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="preload" href="/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/jetbrains-mono-400_700-normal.woff2" as="font" type="font/woff2" crossorigin />
 ${cssLinks}
-    <link rel="modulepreload" href="/${entryFile}" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${siteName}" />
     <meta property="og:locale" content="en_IN" />

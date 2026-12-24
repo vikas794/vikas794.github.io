@@ -43,10 +43,6 @@
   border-color: var(--c-8fb4ff);
 }
 
-.brand-brace {
-  color: var(--c-8fb4ff);
-}
-
 .primary-nav {
   display: flex;
   align-items: center;

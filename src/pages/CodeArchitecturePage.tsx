@@ -5,6 +5,7 @@ import { AtlasCard } from "../components/AtlasSection";
 import { CaseStudyVisual } from "../components/CaseStudyVisual";
 import { CodeBlock } from "../components/CodeBlock";
 import { Icon } from "../components/Icon";
+import { MetricStrip } from "../components/MetricStrip";
 import { OpinionCards } from "../components/HowIWorkSection";
 import { RequestPathScrolly } from "../components/RequestPathScrolly";
 import { SectionHeader } from "../components/SectionHeader";
@@ -63,15 +64,7 @@ export function CodeArchitecturePage() {
                   </div>
                 </header>
 
-                <ul className="metric-strip" aria-label={`Verified outcomes for ${study.title}`}>
-                  {study.metrics.map((metric) => (
-                    <li className="metric" key={metric.label}>
-                      <span className="metric-value">{metric.value}</span>
-                      <span className="metric-label">{metric.label}</span>
-                      <span className="metric-note">{metric.note}</span>
-                    </li>
-                  ))}
-                </ul>
+                <MetricStrip title={study.title} metrics={study.metrics} />
 
                 <div className="arch-case-grid">
                   <div className="arch-col">
@@ -85,13 +78,6 @@ export function CodeArchitecturePage() {
                       ))}
                     </ul>
 
-                    <h4 className="arch-label">Visual flow</h4>
-                    <div className="arch-visual">
-                      <CaseStudyVisual study={study} queryIdPrefix="arch" />
-                    </div>
-                  </div>
-
-                  <div className="arch-col">
                     <h4 className="arch-label">Alternatives considered → chosen</h4>
                     <div className="arch-decisions">
                       {study.decisions.map((decision) => (
@@ -99,11 +85,19 @@ export function CodeArchitecturePage() {
                           <span className="decision-label">{decision.decision}</span>
                           <p className="arch-decision-chosen">{decision.chosen}</p>
                           <ul className="arch-rejected">
-                            <li>Rejected: {decision.optionA}</li>
-                            <li>Rejected: {decision.optionB}</li>
+                            {decision.rejected.map((option) => (
+                              <li key={option}>Rejected: {option}</li>
+                            ))}
                           </ul>
                         </div>
                       ))}
+                    </div>
+                  </div>
+
+                  <div className="arch-col">
+                    <h4 className="arch-label">Visual flow</h4>
+                    <div className="arch-visual">
+                      <CaseStudyVisual study={study} queryIdPrefix="arch" />
                     </div>
 
                     {study.approach ? (

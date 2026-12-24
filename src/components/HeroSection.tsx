@@ -1,58 +1,46 @@
-import { Fragment, type CSSProperties } from "react";
+import type { PointerEvent } from "react";
 import { profile } from "../content/profile";
 import { trackEvent } from "../lib/analytics";
-import { RouteMachine } from "./RouteMachine";
 import { Icon } from "./Icon";
 
-interface HeroWord {
-  text: string;
-  token?: "orange" | "blue" | "emerald";
-}
-
-const HEADLINE_WORDS: HeroWord[] = [
-  { text: "I" },
-  { text: "build" },
-  { text: "the" },
-  { text: "backends" },
-  { text: "that" },
-  { text: "move" },
-  { text: "money,", token: "orange" },
-  { text: "data,", token: "blue" },
-  { text: "and" },
-  { text: "messages.", token: "emerald" },
+// Every carriage is a payload from the work described on this site.
+const LINES = [
+  { id: "money", label: "Money", cars: ["order placed", "stop-loss hit", "wallet top-up", "GST invoice", "payout PDF"] },
+  { id: "data", label: "Data", cars: ["health record", "CSV import", "batch saved", "report ready"] },
+  { id: "messages", label: "Messages", cars: ["market tick", "WhatsApp alert", "push notice", "email sent", "webhook in", "SMS queued"] },
 ];
+
+const BRAKE_MS = 700;
+
+// Ease the train on a line to a new speed: 0 brakes it, 1 lets it leave.
+// Without a running animation (reduced motion) there is nothing to change.
+function setSpeed(event: PointerEvent<HTMLElement>, target: number) {
+  const line = event.currentTarget;
+  const train = line.querySelector(".train")?.getAnimations()[0];
+  if (!train) return;
+  const from = train.playbackRate;
+  const started = performance.now();
+  const run = String(started);
+  line.dataset.run = run;
+  const step = (now: number) => {
+    if (line.dataset.run !== run) return;
+    const t = Math.min(Math.max((now - started) / BRAKE_MS, 0), 1);
+    train.playbackRate = from + (target - from) * (1 - (1 - t) ** 3);
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
 export function HeroSection() {
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
-      <div className="hero-backdrop" aria-hidden="true" />
-      <div className="container hero-grid">
+      <div className="hero-board">
         <div className="hero-copy">
-          <p className="hero-credential">
-            <span>
-              Azure-certified, based in Mumbai, open to remote or on-site
-            </span>
-          </p>
-
           <h1 id="hero-title" className="hero-title">
-            {HEADLINE_WORDS.map((word, index) => (
-              <Fragment key={word.text}>
-                {index > 0 ? " " : null}
-                <span className="hero-word" style={{ "--i": index } as CSSProperties}>
-                  {word.token ? (
-                    <span className={`hero-hl hero-hl-${word.token} hero-token-${word.token}`}>
-                      {word.text}
-                      <span className="hero-token-rail" aria-hidden="true" />
-                    </span>
-                  ) : (
-                    word.text
-                  )}
-                </span>
-              </Fragment>
-            ))}
+            <span>Vikas</span> <span>Jaiswal</span>
           </h1>
-
-          <p className="hero-sub">{profile.subHeadline}</p>
+          <p className="hero-role">{profile.role} in Mumbai. This is my portfolio.</p>
+          <p className="hero-sub">{profile.headline}</p>
 
           <div className="hero-actions">
             <a
@@ -61,24 +49,59 @@ export function HeroSection() {
               onClick={() => trackEvent("contact_channel_click", { channel: "email" })}
             >
               <Icon name="mail" size={18} />
-              <span>Email Me</span>
+              <span>Email me</span>
             </a>
             <a className="btn btn-secondary" href="/resume/">
-              <Icon name="download" size={18} />
-              <span>View &amp; Download Résumé</span>
+              <Icon name="fileText" size={18} />
+              <span>Read résumé</span>
             </a>
             <a className="btn btn-ghost" href="#case-studies">
-              <span>See Production Proof</span>
+              <span>See my work</span>
               <Icon name="arrowDown" size={18} />
             </a>
           </div>
         </div>
-
-        <div className="hero-visual">
-          <RouteMachine />
-        </div>
       </div>
 
+      <picture className="hero-portrait">
+        <source srcSet="/media/portrait-day-640.avif" type="image/avif" />
+        <img
+          src="/media/portrait-day-640.webp"
+          alt="Vikas Jaiswal, Java Spring Boot backend developer in Mumbai"
+          width={640}
+          height={785}
+          fetchPriority="high"
+        />
+      </picture>
+
+      <div
+        className="hero-lines"
+        role="img"
+        aria-label="Three railway lines carry money, data and messages past the platform."
+      >
+        {LINES.map((line) => (
+          <div
+            key={line.id}
+            className={`line line-${line.id}`}
+            onPointerEnter={(event) => setSpeed(event, 0)}
+            onPointerLeave={(event) => setSpeed(event, 1)}
+          >
+            <div className="line-depart">
+              <div className="train">
+                {[...line.cars, ...line.cars].map((car, index) => (
+                  <span className="car" key={index}>
+                    {car}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <span className="line-sign">
+              <span>{line.label}</span>
+              <span>Held</span>
+            </span>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

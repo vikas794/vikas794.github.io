@@ -55,7 +55,7 @@ export function PipelineSplitGraphic() {
       </div>
 
       <p className="split-title is-after">
-        After: parallel + batching<small>@Async · chunked · indexed</small>
+        After: parallel + batching<small>@Async, chunked, indexed</small>
       </p>
       <div className="split-after">
         <div className="split-end">

@@ -34,12 +34,12 @@ export function TickFanOutGraphic() {
         <title id="fanout-title">One-to-many market tick fan-out diagram</title>
         <desc id="fanout-desc">
           One upstream Kite Connect socket enters an in-memory STOMP broker, which fans ticks out across
-          many branches to live WebSocket sessions. A separate green lane shows orders and billing
+          many branches to live WebSocket sessions. A separate orange money lane shows orders and billing
           isolated from tick broadcast.
         </desc>
         <defs>
           <marker id="fanout-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 9 5 L 0 9 z" fill="#8fb4ff" />
+            <path d="M 0 1 L 9 5 L 0 9 z" style={{ fill: "var(--line-messages)" }} />
           </marker>
           <pattern id="fanout-dots" width="16" height="16" patternUnits="userSpaceOnUse">
             <circle cx="1.5" cy="1.5" r="1" fill="#334155" />
@@ -58,7 +58,7 @@ export function TickFanOutGraphic() {
         <path className="flow-dash flow-cyan" d="M120 137 H146" />
 
         <g>
-          <rect x="152" y="96" width="126" height="82" rx="14" fill="#0F172A" stroke="#8fb4ff" strokeOpacity="0.6" strokeWidth="1.5" />
+          <rect x="152" y="96" width="126" height="82" rx="14" fill="#0F172A" style={{ stroke: "var(--line-messages)" }} strokeOpacity="0.6" strokeWidth="1.5" />
           <text x="165" y="126" className="svg-title svg-title-sm">STOMP Broker</text>
           <text x="165" y="145" className="svg-sub">In-memory</text>
           <text x="165" y="160" className="svg-sub">fan-out</text>
@@ -81,10 +81,10 @@ export function TickFanOutGraphic() {
         ))}
 
         <g>
-          <rect x="8" y="248" width="424" height="40" rx="12" fill="#10B981" fillOpacity="0.09" stroke="#10B981" strokeOpacity="0.65" strokeWidth="1.5" />
-          <circle cx="26" cy="268" r="4" fill="#10B981" />
+          <rect x="8" y="248" width="424" height="40" rx="12" style={{ fill: "var(--line-money)", stroke: "var(--line-money)" }} fillOpacity="0.09" strokeOpacity="0.65" strokeWidth="1.5" />
+          <circle cx="26" cy="268" r="4" style={{ fill: "var(--line-money)" }} />
           <text x="40" y="273" className="svg-lane-text">
-            Orders &amp; Billing — separate lane
+            Money line: orders and billing, separate
           </text>
         </g>
       </svg>

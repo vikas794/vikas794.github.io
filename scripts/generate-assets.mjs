@@ -14,6 +14,7 @@ const MIME = {
   ".woff2": "font/woff2",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".ico": "image/x-icon",
 };
 
@@ -56,63 +57,22 @@ function fontFaces(port) {
 }
 
 function portfolioHtml(port) {
+  const train = (cars) => cars.map((car) => `<b>${car}</b>`).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
     ${fontFaces(port)}
     *{box-sizing:border-box;margin:0;padding:0}
-    html,body{width:1200px;height:630px;overflow:hidden}
-    body{font-family:"Overpass",system-ui,sans-serif;background:#11161f;color:#f5f6f3}
-    .card{position:relative;width:1200px;height:630px;padding:54px 64px 50px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
-      background:radial-gradient(760px 440px at 88% 0%, rgba(143,180,255,.17), transparent 62%),radial-gradient(620px 420px at 0% 100%, rgba(138,174,255,.13), transparent 65%),linear-gradient(160deg,#161c27 0%,#131c2e 100%);}
-    .card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.08) 1px,transparent 1px);background-size:48px 48px;
-      -webkit-mask-image:radial-gradient(ellipse 75% 85% at 78% 22%, #000, transparent 78%);mask-image:radial-gradient(ellipse 75% 85% at 78% 22%, #000, transparent 78%);}
-    .content{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:100%}
-    .top{display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:16px}
-    .mark{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:13px;background:#11161f;border:1px solid #334155;font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:700;letter-spacing:-.04em}
-    .mark span{color:#a9c4ff}
-    .brand-name{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-    .brand-role{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#94a3b8;margin-top:3px}
-    .pill{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;border:1px solid #334155;background:rgba(15,23,42,.55);font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:#cbd5e1}
-    .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
-    .mid{max-width:740px}
-    .eyebrow{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;color:#a9c4ff;margin-bottom:18px}
-    h1{font-size:66px;line-height:1.06;font-weight:770;letter-spacing:-.038em;text-wrap:balance}
-    h1 .m,h1 .d,h1 .g{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.12em} h1 .m{color:#ff8a5c} h1 .d{color:#8fb4ff} h1 .g{color:#3fd39b}
-    .bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-    .meta{font-size:17px;color:#cbd5e1;line-height:1.5}
-    .meta strong{color:#f5f6f3;font-weight:600}
-    .url{font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600;color:#94a3b8;white-space:nowrap}
-    .art{position:absolute;right:64px;top:120px;opacity:.85}
+    body{position:relative;width:1200px;height:630px;overflow:hidden;font-family:"Overpass",system-ui,sans-serif;background:#ffc917;color:#11161f}
+    h1{position:absolute;left:44px;top:56px;font-size:200px;font-weight:900;line-height:.82;letter-spacing:-.045em}
+    p{position:absolute;left:56px;top:402px;font-size:35px;font-weight:800;line-height:1.25;letter-spacing:-.015em}
+    img{position:absolute;right:-12px;bottom:40px;height:570px}
+    .line{position:absolute;left:0;right:0;height:40px;display:flex;gap:4px;padding:5px 0 0;background:#11161f;border-bottom:3px solid var(--c)}
+    .line b{display:flex;align-items:center;padding:3px 24px 0;border-radius:5px 5px 0 0;background:var(--c);font-size:17px;font-weight:800;white-space:nowrap}
   </style></head><body>
-    <div class="card"><div class="content">
-      <div class="top">
-        <div class="brand">
-          <div class="mark"><span>{</span>VJ<span>}</span></div>
-          <div><div class="brand-name">Vikas Jaiswal</div><div class="brand-role">JAVA SPRING BOOT BACKEND DEVELOPER</div></div>
-        </div>
-        <div class="pill">Available for backend roles</div>
-      </div>
-      <svg class="art" width="310" height="200" viewBox="0 0 310 200" fill="none" aria-hidden="true">
-        <path d="M36 100 H108 M108 100 C150 100 150 34 196 34 H262 M108 100 H262 M108 100 C150 100 150 166 196 166 H262" stroke="#334155" stroke-width="1.6"/>
-        <path d="M108 100 C150 100 150 34 196 34" stroke="#a9c4ff" stroke-width="2.2" stroke-dasharray="8 10" stroke-linecap="round"/>
-        <path d="M108 100 H190" stroke="#8aaeff" stroke-width="2.2" stroke-dasharray="8 12" stroke-linecap="round"/>
-        <rect x="14" y="82" width="36" height="36" rx="9" fill="#11161f" stroke="#a9c4ff" stroke-opacity=".55"/>
-        <circle cx="32" cy="100" r="5" fill="#a9c4ff"/>
-        <rect x="238" y="18" width="58" height="32" rx="8" fill="#11161f" stroke="#334155"/>
-        <rect x="238" y="84" width="58" height="32" rx="8" fill="#11161f" stroke="#334155"/>
-        <rect x="238" y="150" width="58" height="32" rx="8" fill="#11161f" stroke="#334155"/>
-        <circle cx="252" cy="34" r="3.5" fill="#a9c4ff"/><circle cx="252" cy="100" r="3.5" fill="#8aaeff"/><circle cx="252" cy="166" r="3.5" fill="#34d399"/>
-        <path d="M263 34 H284 M263 100 H284 M263 166 H284" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <div class="mid">
-        <div class="eyebrow">Backend engineer in Mumbai, India</div>
-        <h1>I build the backends that move <span class="m">money,</span> <span class="d">data,</span> and <span class="g">messages.</span></h1>
-      </div>
-      <div class="bottom">
-        <div class="meta"><strong>5+ years</strong> in FinTech, healthcare, EdTech and logistics</div>
-        <div class="url">vikas794.github.io</div>
-      </div>
-    </div></div>
+    <h1>VIKAS<br>JAISWAL</h1>
+    <p>Java Spring Boot<br>backend developer, Mumbai</p>
+    <div class="line" style="--c:#ff6b35;bottom:40px;padding-left:56px">${train(["order placed", "wallet top-up", "GST invoice", "payout PDF", "stop-loss hit"])}</div>
+    <img src="${fontBase(port)}/media/portrait-day-640.webp" alt="">
+    <div class="line" style="--c:#8fb4ff;bottom:0;padding-left:150px">${train(["market tick", "health record", "CSV import", "report ready", "order book", "market tick", "health record"])}</div>
   </body></html>`;
 }
 
@@ -127,8 +87,7 @@ function resumeHtml(port) {
     .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(180deg,#a9c4ff 0%,#8aaeff 55%,#ff5c28 100%)}
     .top{display:flex;align-items:center;justify-content:space-between}
     .brand{display:flex;align-items:center;gap:16px}
-    .mark{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:13px;background:#11161f;border:1px solid #334155;color:#f5f6f3;font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:700;letter-spacing:-.04em}
-    .mark span{color:#a9c4ff}
+    .mark{display:flex;align-items:center;justify-content:center;width:56px;height:56px;padding-top:4px;background:#ffc917;box-shadow:inset 0 0 0 3px #ffc917,inset 0 0 0 6px #11161f;color:#11161f;font-size:22px;font-weight:900}
     .doc-label{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;color:#475569}
     .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:#334155}
     .mid h1{font-size:68px;line-height:1.02;font-weight:780;letter-spacing:-.04em}
@@ -148,7 +107,7 @@ function resumeHtml(port) {
     <div class="card">
       <div class="top">
         <div class="brand">
-          <div class="mark"><span>{</span>VJ<span>}</span></div>
+          <div class="mark">VJ</div>
           <div class="doc-label">Java backend résumé</div>
         </div>
         <div class="pill">vikas794.github.io/resume/</div>
@@ -191,8 +150,7 @@ function architectureHtml(port) {
     .content{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:100%}
     .top{display:flex;align-items:center;justify-content:space-between}
     .brand{display:flex;align-items:center;gap:16px}
-    .mark{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:13px;background:#11161f;border:1px solid #334155;font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:700;letter-spacing:-.04em}
-    .mark span{color:#a9c4ff}
+    .mark{display:flex;align-items:center;justify-content:center;width:56px;height:56px;padding-top:4px;background:#ffc917;box-shadow:inset 0 0 0 3px #ffc917,inset 0 0 0 6px #11161f;color:#11161f;font-size:22px;font-weight:900}
     .brand-name{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
     .brand-role{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#94a3b8;margin-top:3px}
     .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid #334155;background:rgba(15,23,42,.55);font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:#cbd5e1}
@@ -210,7 +168,7 @@ function architectureHtml(port) {
     <div class="card"><div class="content">
       <div class="top">
         <div class="brand">
-          <div class="mark"><span>{</span>VJ<span>}</span></div>
+          <div class="mark">VJ</div>
           <div><div class="brand-name">Vikas Jaiswal</div><div class="brand-role">JAVA SPRING BOOT BACKEND DEVELOPER</div></div>
         </div>
         <div class="pill">Code &amp; System Architecture</div>

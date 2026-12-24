@@ -12,14 +12,14 @@ export const opinions: Opinion[] = [
     label: "API Design",
     title: "The contract is the product",
     text: "Design request and response shapes before writing logic, because every field is a promise to every future integrator. Versioning is a last resort, not a plan. Get the contract right once rather than maintain three generations of it.",
-    short: "Design request and response shapes before writing logic — versioning is a last resort.",
+    short: "Design request and response shapes before writing logic. Versioning is a last resort.",
   },
   {
     number: "02",
     label: "Security",
     title: "Deny by default, verify at the method",
     text: "URL rules alone never survived a real multi-tenant codebase. @PreAuthorize goes on methods across 30+ modules, and every concatenated HQL query was replaced with parameters. Permissions should read like a sentence on the code they protect.",
-    short: "@PreAuthorize on methods, parameterized queries everywhere — deny by default.",
+    short: "@PreAuthorize on methods, parameterized queries everywhere, access denied by default.",
   },
   {
     number: "03",

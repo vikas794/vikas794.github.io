@@ -1,0 +1,650 @@
+/* ------------------------------------------------------------------
+   Station board: yellow name boards, three lines, trains of payloads.
+   See DESIGN.md. Motion verb: arrive and depart.
+   ------------------------------------------------------------------ */
+:root {
+  --board: #ffc917;
+  --board-ink: #11161f;
+  --board-error: #8a1212;
+  --line-money: #ff6b35;
+  --line-data: #8fb4ff;
+  --line-messages: #3fd39b;
+  /* Boards are cut square, and so is everything that sits beside them. */
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --shadow-card: none;
+  --shadow-slate: none;
+  --ease-train: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Boards stay yellow in both themes, so their ink does too. */
+.hero,
+.contact-form-section {
+  --text-primary-light: var(--board-ink);
+  --text-secondary-light: #2b3140;
+  --bg-surface-light: #ffffff;
+  --border-light-strong: var(--board-ink);
+  --ink-blue: var(--board-ink);
+  --focus-ring: var(--board-ink);
+  color-scheme: light;
+  color: var(--board-ink);
+  background: var(--board);
+}
+
+/* ---- Hero ---- */
+.hero {
+  --track: clamp(46px, 6.6svh, 62px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(calc(100svh - var(--header-h)), 1000px);
+  overflow: clip;
+}
+
+.hero-board {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4svh, 3rem) clamp(1rem, 4vw, 4rem);
+}
+
+.hero-title {
+  margin: 0.05em 0 -0.03em -0.045em;
+  font-size: min(15.8vw, 28svh, 256px);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.hero-title > span {
+  display: block;
+}
+
+.hero-role {
+  max-width: 34ch;
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.hero-sub {
+  margin-top: 0.4rem;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+/* He stands on the platform: in front of the first line, behind the other two. */
+.hero-portrait {
+  position: absolute;
+  z-index: 2;
+  right: max(1vw, calc((100vw - 1600px) / 2));
+  bottom: calc(var(--track) * 2);
+  pointer-events: none;
+}
+
+.hero-portrait img {
+  display: block;
+  width: auto;
+  height: min(74svh, 47vw, 760px);
+}
+
+/* ---- Lines and trains ---- */
+.hero-lines {
+  color: var(--board-ink);
+}
+
+.line {
+  --line: var(--line-money);
+  position: relative;
+  height: var(--track);
+  overflow: clip;
+  background:
+    linear-gradient(var(--line), var(--line)) 0 100% / 100% 4px no-repeat,
+    var(--board-ink);
+}
+
+.line-data { --line: var(--line-data); }
+.line-messages { --line: var(--line-messages); }
+.line:not(:first-child) { z-index: 3; }
+
+.train {
+  display: flex;
+  gap: 5px;
+  width: max-content;
+  height: calc(var(--track) - 4px);
+  padding-top: 7px;
+}
+
+.car {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15em 1.5em 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--line);
+  font-size: var(--fs-small);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Cab at the front, whichever way the train runs. */
+.car:first-child { border-top-left-radius: 28px; }
+.line-data .car:first-child { border-top-left-radius: 6px; }
+.line-data .car:last-child { border-top-right-radius: 28px; }
+
+.line-sign {
+  position: absolute;
+  inset: 0 auto 4px 0;
+  display: grid;
+  min-width: 8.5rem;
+  overflow: clip;
+  padding-left: clamp(1rem, 4vw, 4rem);
+  background: var(--board-ink);
+  color: var(--line);
+  font-size: var(--fs-small);
+  font-weight: 800;
+}
+
+.line-sign > span {
+  grid-area: 1 / 1;
+  align-self: center;
+  padding-right: 1.25rem;
+  transition: translate 0.45s var(--ease-train), visibility 0.45s;
+}
+
+.line-sign > span:last-child { visibility: hidden; translate: 0 var(--track); }
+.line:hover .line-sign > span:first-child { translate: 0 calc(var(--track) * -1); }
+.line:hover .line-sign > span:last-child { visibility: visible; translate: 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .train { animation: train-left 34s linear -12s infinite; }
+  .line-data .train { animation: train-right 38s linear -15s infinite; }
+  .line-messages .train { animation-duration: 27s; animation-delay: -8s; }
+
+  .js .hero-title > span {
+    animation: board-arrive 0.8s var(--ease-train) backwards;
+  }
+  .js .hero-title > span:last-child { animation-delay: 0.07s; }
+
+  /* Scrolling away sends every train out early. */
+  @supports (animation-timeline: scroll()) {
+    .line-depart {
+      --leave: -45vw;
+      animation: train-depart linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
+    .line-data .line-depart { --leave: 45vw; }
+  }
+}
+
+@keyframes train-left {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes train-right {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100vw); }
+}
+
+@keyframes train-depart {
+  to { transform: translateX(var(--leave)); }
+}
+
+/* No opacity here: the name is the largest paint and must count from frame one. */
+@keyframes board-arrive {
+  from { transform: translateX(9vw); }
+}
+
+/* Short laptops: keep all three lines on the first screen. */
+@media (max-height: 760px) and (min-width: 961px) {
+  .hero-title { font-size: min(15.8vw, 23svh); }
+  .hero-board { padding-block: 1rem; }
+}
+
+@media (max-width: 960px) {
+  .hero { --track: 46px; min-height: 0; }
+  .hero-board { padding-block: 1.25rem 0; }
+  .hero-title { margin-bottom: 0.08em; font-size: 21.5vw; }
+  .hero-actions .btn { flex: 1 1 auto; }
+  .hero-actions .btn-ghost { display: none; }
+  .hero-portrait {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    display: flex;
+    justify-content: center;
+  }
+  .hero-portrait img { height: min(76vw, 35svh); }
+  .line-sign { min-width: 6.75rem; }
+}
+
+/* ---- Name board: header mark, page titles, 404 ---- */
+.header-inner {
+  max-width: 1600px;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+}
+
+.brand {
+  width: auto;
+  min-width: 44px;
+  padding: 0.2rem 0.75rem 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 2px var(--board), inset 0 0 0 4px var(--board-ink);
+  color: var(--board-ink);
+  font-size: var(--fs-small);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand {
+  background: linear-gradient(var(--board-ink), var(--board-ink)) 0 0 / 0% 100% no-repeat var(--board);
+  transition: background-size 0.35s var(--ease-train), color 0.2s ease;
+}
+.brand:hover { background-size: 100% 100%; color: var(--board); }
+
+.brand-short { display: none; }
+
+@media (max-width: 760px) {
+  /* Still read out: only the eye gets the short form. */
+  .brand-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .brand-short { display: inline; }
+}
+
+.section-head h1.section-title,
+.arch-hero .arch-title,
+.not-found-code {
+  width: fit-content;
+  max-width: min(100%, 11.2em);
+  padding: 0.5em 0.7em 0.38em;
+  background: var(--board);
+  box-shadow: inset 0 0 0 5px var(--board), inset 0 0 0 9px var(--board-ink);
+  color: var(--board-ink);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.section-head h1.section-title { font-size: clamp(2.1rem, 6vw, 4.5rem); }
+.section-head:has(h1) { max-width: 900px; }
+.not-found-code { margin-bottom: 1.5rem; font-family: var(--font-sans); opacity: 1; }
+
+/* ---- Hover: a fill arrives along the button ---- */
+.btn {
+  --fill: var(--board);
+  --fill-ink: var(--board-ink);
+  background-image: linear-gradient(var(--fill), var(--fill));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition:
+    background-size 0.25s var(--ease-train),
+    color 0.08s linear 0.06s,
+    border-color 0.2s ease,
+    transform 0.18s var(--ease-out);
+}
+
+.btn .icon { transition: translate 0.35s var(--ease-train); }
+
+.btn-primary { --fill: var(--board-ink); --fill-ink: #ffffff; box-shadow: none; }
+
+.hero .btn-primary,
+.contact-form-section .btn-primary {
+  --fill: var(--line-money);
+  --fill-ink: var(--board-ink);
+  border-color: var(--board-ink);
+  background-color: var(--board-ink);
+  color: #ffffff;
+}
+
+.hero .btn-secondary { --fill: var(--board-ink); --fill-ink: #ffffff; }
+.hero .btn-ghost { --fill: var(--board-ink); --fill-ink: #ffffff; }
+
+.btn:hover {
+  background-image: linear-gradient(var(--fill), var(--fill));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-color: var(--board-ink);
+  color: var(--fill-ink);
+}
+
+.hero .btn:hover,
+.contact-form-section .btn:hover { color: var(--fill-ink); }
+.btn:hover .icon { translate: 3px 0; }
+
+/* Header links: a line runs in under the label and stays on the current page. */
+.nav-link,
+.nav-link:hover,
+.nav-link.is-active { background: none; }
+html.dark .nav-link:hover,
+html.dark .nav-link.is-active { background: none; }
+
+.nav-link { position: relative; }
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.7rem 0.2rem;
+  height: 3px;
+  background: var(--route-money);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s var(--ease-train);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link.is-active::after { transform: scaleX(1); }
+
+.palette-trigger {
+  background: linear-gradient(var(--board), var(--board)) 0 0 / 0% 100% no-repeat;
+  transition: background-size 0.35s var(--ease-train), color 0.2s ease, border-color 0.2s ease;
+}
+.palette-trigger:hover {
+  background-size: 100% 100%;
+  border-color: var(--board-ink);
+  color: var(--board-ink);
+}
+
+/* ---- One left edge on the architecture page ---- */
+.arch-hero .arch-hero-inner { max-width: calc(var(--container) + 2 * var(--gutter)); }
+
+@media (max-width: 640px) {
+  .query-code { white-space: pre-wrap; }
+}
+
+/* ---- Lines on the page ---- */
+.case-study {
+  --line: var(--line-messages);
+  position: relative;
+}
+
+.case-study-data { --line: var(--line-data); }
+.case-study-all { --line: var(--text-primary-dark); }
+
+/* Security work runs under every line, so its stop is an interchange. */
+.case-study.case-study-all::before {
+  height: 18px;
+  background: linear-gradient(
+    var(--line-money) 0 6px,
+    var(--line-data) 0 12px,
+    var(--line-messages) 0
+  );
+}
+.case-study.case-study-all::after { top: -3px; }
+
+.line-chip {
+  padding: 0.35rem 0.8rem 0.25rem;
+  background: var(--line);
+  color: var(--board-ink);
+  font-size: var(--fs-small);
+  font-weight: 800;
+}
+
+.case-more { margin-top: 0.5rem; background-color: var(--board); color: var(--board-ink); --fill: #ffffff; }
+
+.logo-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(6rem, 100% / 8), 1fr));
+  gap: 1.75rem 0.5rem;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+.logo-board .logo-tile { width: auto; }
+
+.case-study::before,
+.case-study::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.case-study::before {
+  width: 100%;
+  height: 6px;
+  background: var(--line);
+  transform-origin: 0 50%;
+}
+
+.case-study::after {
+  top: -9px;
+  width: 24px;
+  height: 24px;
+  border: 6px solid var(--line);
+  border-radius: 50%;
+  background: var(--band-ink);
+}
+
+.timeline {
+  position: relative;
+  padding-left: clamp(1.9rem, 4vw, 3rem);
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  inset: 2rem auto 2rem 9px;
+  width: 6px;
+  background: var(--text-primary-light);
+  transform-origin: 50% 0;
+}
+
+.role-card { position: relative; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline details { interpolate-size: allow-keywords; }
+  .timeline details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.6s var(--ease-train), content-visibility 0.6s allow-discrete;
+  }
+  .timeline details[open]::details-content { height: auto; }
+}
+
+.role-card::before {
+  content: "";
+  position: absolute;
+  top: 1.75rem;
+  left: calc(clamp(1.9rem, 4vw, 3rem) * -1);
+  width: 24px;
+  height: 24px;
+  border: 6px solid var(--text-primary-light);
+  border-radius: 50%;
+  background: var(--bg-surface-light);
+}
+
+.role-card:first-child::before { background: var(--board); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .case-study::before {
+      animation: line-run linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* The cards must not slide off their stops. */
+    .role-card { animation: none; }
+
+    .timeline::before {
+      animation: line-drop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 0%;
+    }
+  }
+}
+
+@keyframes line-run { from { transform: scaleX(0.04); } }
+@keyframes line-drop { from { transform: scaleY(0.04); } }
+
+/* One ink for every dark surface. */
+.conversion,
+.profile-card,
+.atlas-card,
+.arch-case,
+.arch-hero,
+.hero-sim-card,
+.sim-stage,
+.scrolly-diagram,
+.fanout-svg { background: var(--band-ink); }
+.hero-sim-card::before { display: none; }
+.arch-hero { border-bottom: 0; }
+.arch-capabilities { background: var(--bg-surface-light); }
+
+/* A diagram and its figures wear the colour of the line they belong to. */
+.case-study .metric-value { color: var(--line); }
+.fanout-graphic {
+  --accent-cyan: var(--line-messages);
+  --on-dark-cyan: var(--line-messages);
+}
+.fanout-graphic :is(.flow-dash, .fan-branch-flow) { stroke: var(--line-messages); }
+.fanout-graphic .fan-node { fill: var(--line-messages); }
+.fanout-graphic .svg-lane-text { fill: var(--line-money); font-family: var(--font-sans); font-weight: 700; }
+.fanout-svg > rect { display: none; }
+.pipeline-graphic .is-after { color: var(--line-data); }
+.pipeline-graphic .is-joined { background: #ffffff; }
+
+/* ---- Lists of small things: stops on a line, not cards ---- */
+.opinions-grid { column-gap: 0; row-gap: clamp(2rem, 4vw, 3.25rem); }
+
+.opinion-card,
+.opinion-card:hover {
+  position: relative;
+  padding: 1.75rem 2rem 0 0;
+  border: 0;
+  border-top: 6px solid var(--text-primary-light);
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.opinion-card::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border: 6px solid var(--text-primary-light);
+  border-radius: 50%;
+  background: var(--bg-surface-light);
+  transition: background-color 0.2s ease;
+}
+.opinion-card:hover::before { background: var(--board); }
+
+.opinion-label {
+  padding: 0;
+  border: 0;
+  background: none !important;
+}
+
+.shipped-card,
+.shipped-card:hover,
+.cap-card,
+.cap-card:hover {
+  padding: 1.25rem 0 0.5rem;
+  border: 0;
+  border-top: 3px solid var(--text-primary-light);
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+/* A certificate is a small name board. */
+.cert-card,
+.cert-card:hover {
+  --text-primary-light: var(--board-ink);
+  --text-muted-light: #2b3140;
+  --ink-blue: var(--board-ink);
+  --focus-ring: var(--board-ink);
+  padding: 1.6rem 1.6rem 1rem;
+  border: 0;
+  background: var(--board);
+  box-shadow: inset 0 0 0 4px var(--board), inset 0 0 0 7px var(--board-ink);
+  color: var(--board-ink);
+}
+.cert-name { font-size: var(--fs-lead); font-weight: 800; }
+.cert-icon { border-radius: 0; background: var(--board-ink); color: #ffffff; }
+
+/* ---- Contact: the last stop is a board too ---- */
+.contact-steps li:not(:last-child)::before { background: var(--board-ink); }
+.contact-steps li:last-child .contact-step-icon { background: var(--board-ink); }
+.contact-step-icon { border-color: var(--board-ink); }
+.contact-form-section .contact-error { color: var(--board-error); }
+.contact-form-section .contact-field input,
+.contact-form-section .contact-field textarea {
+  border: 2px solid var(--board-ink);
+  color: var(--board-ink);
+}
+.contact-form-section .text-link:hover { text-decoration-thickness: 3px; }
+
+/* ---- Page change: the board travels, the page follows ---- */
+.hero-board,
+.section-head h1.section-title,
+.arch-hero .arch-title { view-transition-name: board; }
+.site-header { view-transition-name: header; }
+
+/* The theme reveal is one circle over the whole page, so nothing is lifted out of it. */
+html.vt-theme :is(.hero-board, h1.section-title, .arch-title, .site-header) {
+  view-transition-name: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.vt-theme)::view-transition-group(board) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--ease-train);
+  }
+
+  /* The board leaves with the new wording at once, so nothing ghosts. */
+  html:not(.vt-theme)::view-transition-old(board) { display: none; }
+  html:not(.vt-theme)::view-transition-new(board) { animation: none; }
+
+  html:not(.vt-theme)::view-transition-old(root) {
+    animation: page-depart 0.5s var(--ease-train) both;
+  }
+
+  html:not(.vt-theme)::view-transition-new(root) {
+    box-shadow: -16px 0 0 var(--board);
+    mix-blend-mode: normal;
+    animation: page-arrive 0.5s var(--ease-train) both;
+  }
+}
+
+/* The next page pulls in like a train: solid, with its yellow front first. */
+@keyframes page-depart {
+  to { transform: translateX(-30vw); }
+}
+
+@keyframes page-arrive {
+  from { transform: translateX(calc(100vw + 16px)); }
+}
+
+@media (max-width: 760px) {
+  /* Two sticky bars are too many on a phone. */
+  .resume-toolbar { position: static; }
+}
+
+@media print {
+  .hero { display: block; min-height: 0 !important; }
+  .hero-portrait,
+  .hero-lines { display: none !important; }
+  .case-study::before,
+  .case-study::after,
+  .timeline::before,
+  .role-card::before { display: none !important; }
+  .timeline { padding-left: 0; }
+}

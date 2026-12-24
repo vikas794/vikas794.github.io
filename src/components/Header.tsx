@@ -48,10 +48,10 @@ export function Header({ route }: { route: RouteId }) {
       <div className="scroll-progress" aria-hidden="true" />
       <header className="site-header">
         <div className="container header-inner">
-        <a className="brand" href="/" aria-label="{VJ} — Vikas Jaiswal, home">
-          <span className="brand-mark" aria-hidden="true">
-            <span className="brand-brace">{"{"}</span>VJ<span className="brand-brace">{"}"}</span>
-          </span>
+        <a className="brand" href="/">
+          <span className="brand-full">Vikas Jaiswal</span>
+          <span className="brand-short" aria-hidden="true">VJ</span>
+          <span className="sr-only">, home</span>
         </a>
 
         <nav className="primary-nav" aria-label="Primary">

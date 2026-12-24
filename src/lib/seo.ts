@@ -18,9 +18,9 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
   home: {
     id: "home",
     path: "/",
-    title: "Vikas Jaiswal — Java Spring Boot Backend Developer",
+    title: "Vikas Jaiswal Portfolio | Java Spring Boot Developer, Mumbai",
     description:
-      "5+ years building secure, scalable Java & Spring Boot backend systems across FinTech, Healthcare, EdTech, and Logistics. Azure-certified (AZ-900, DP-900).",
+      "Portfolio of Vikas Jaiswal, Java Spring Boot backend developer in Mumbai, India. Case studies in trading, healthcare and secure APIs, plus résumé and contact.",
     ogImage: `${SITE_URL}/assets/og-portfolio-preview.png`,
     ogImageAlt:
       "Vikas Jaiswal — Java Spring Boot Backend Developer. I build the backends that move money, data, and messages.",
@@ -29,7 +29,7 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
   resume: {
     id: "resume",
     path: "/resume/",
-    title: "Résumé — Vikas Jaiswal | Java Spring Boot Backend Developer",
+    title: "Vikas Jaiswal Résumé | Java Spring Boot Backend Developer",
     description:
       "ATS-friendly résumé of Vikas Jaiswal, Java Backend Developer in Mumbai (5+ years). Experience at WEQ Technologies, Medify Nexus, and Wipro.",
     ogImage: `${SITE_URL}/assets/og-resume-preview.png`,
@@ -40,7 +40,7 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
   "code-architecture": {
     id: "code-architecture",
     path: "/code-architecture/",
-    title: "Code & System Architecture — Vikas Jaiswal",
+    title: "Backend Code & System Architecture | Vikas Jaiswal",
     description:
       "Backend architecture deep dives: WebSocket market-tick fan-out, async healthcare batching, parameterized HQL & method-level RBAC, and core capabilities.",
     ogImage: `${SITE_URL}/assets/og-architecture-preview.png`,
@@ -51,9 +51,9 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
   projects: {
     id: "projects",
     path: "/projects/",
-    title: "Projects — Vikas Jaiswal | Java Backend Developer",
+    title: "Vikas Jaiswal Projects | Java Backend Case Studies",
     description:
-      "Backend case studies: live market-tick fan-out, healthcare API performance, SQL injection hardening, and the Atlas personal project.",
+      "Backend projects by Vikas Jaiswal: live market-tick fan-out, healthcare API performance, SQL injection hardening, and the Atlas personal project.",
     ogImage: `${SITE_URL}/assets/og-portfolio-preview.png`,
     ogImageAlt: "Vikas Jaiswal — Java Spring Boot Backend Developer.",
     robots: "index, follow",
@@ -61,9 +61,9 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
   experience: {
     id: "experience",
     path: "/experience/",
-    title: "Experience — Vikas Jaiswal | Java Backend Developer",
+    title: "Vikas Jaiswal Experience | WEQ, Medify Nexus, Wipro",
     description:
-      "5+ years of Java backend work at WEQ Technologies, Medify Nexus and Wipro, with certifications.",
+      "Work history of Vikas Jaiswal: Java backend development at WEQ Technologies, Medify Nexus and Wipro since 2022, with Azure certifications.",
     ogImage: `${SITE_URL}/assets/og-resume-preview.png`,
     ogImageAlt: "Vikas Jaiswal — Java Spring Boot Backend Developer.",
     robots: "index, follow",
@@ -71,9 +71,9 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
   about: {
     id: "about",
     path: "/about/",
-    title: "About — Vikas Jaiswal | How I Work and Skills",
+    title: "About Vikas Jaiswal | Java Backend Developer in Mumbai",
     description:
-      "How Vikas Jaiswal works, the full backend skill set, and answers to common hiring questions.",
+      "Who Vikas Jaiswal is: a Java Spring Boot backend developer in Mumbai. How he works, his full skill set, and answers to common hiring questions.",
     ogImage: `${SITE_URL}/assets/og-portfolio-preview.png`,
     ogImageAlt: "Vikas Jaiswal — Java Spring Boot Backend Developer.",
     robots: "index, follow",
@@ -81,9 +81,9 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
   contact: {
     id: "contact",
     path: "/contact/",
-    title: "Contact — Vikas Jaiswal | Java Backend Developer",
+    title: "Contact Vikas Jaiswal | Java Backend Developer, Mumbai",
     description:
-      "Send a message about a Java backend role. Open to remote, hybrid and on-site work from Mumbai.",
+      "Send Vikas Jaiswal a message about a Java backend role. Open to remote, hybrid and on-site work from Mumbai.",
     ogImage: `${SITE_URL}/assets/og-portfolio-preview.png`,
     ogImageAlt: "Vikas Jaiswal — Java Spring Boot Backend Developer.",
     robots: "index, follow",
@@ -91,7 +91,7 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
   "not-found": {
     id: "not-found",
     path: "/404.html",
-    title: "Page not found — Vikas Jaiswal",
+    title: "Page not found | Vikas Jaiswal",
     description: "The requested page could not be found. Return to Vikas Jaiswal's portfolio.",
     ogImage: `${SITE_URL}/assets/og-portfolio-preview.png`,
     ogImageAlt: "Vikas Jaiswal — Java Spring Boot Backend Developer.",
@@ -110,13 +110,43 @@ export const routeCanonical: Record<RouteId, string> = {
   "not-found": `${SITE_URL}/404.html`,
 };
 
-export const SITE_NAME = "Vikas Jaiswal — Java Spring Boot Backend Developer";
+// Google shows this next to the result; without it the result says "GitHub".
+export const SITE_NAME = "Vikas Jaiswal";
+
+// One id for the person, so every page describes the same Vikas Jaiswal.
+const PERSON_ID = `${SITE_URL}/#person`;
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    alternateName: ["Vikas Jaiswal Portfolio", "Vikas Portfolio", "vikas794.github.io"],
+    url: `${SITE_URL}/`,
+    inLanguage: "en",
+    publisher: { "@id": PERSON_ID },
+  };
+}
+
+export function profilePageSchema(route: "home" | "about") {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    name: routeMeta[route].title,
+    url: routeCanonical[route],
+    mainEntity: { "@type": "Person", "@id": PERSON_ID, name: profile.name, url: `${SITE_URL}/` },
+  };
+}
 
 export function personSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": PERSON_ID,
     name: profile.name,
+    givenName: "Vikas",
+    familyName: "Jaiswal",
+    image: `${SITE_URL}/media/portrait-day-640.webp`,
     alternateName: [
       "Vikas Jaiswal Java Developer",
       "Vikas Java Developer",
@@ -125,6 +155,7 @@ export function personSchema() {
     url: `${SITE_URL}/`,
     email: `mailto:${profile.email}`,
     jobTitle: profile.role,
+    worksFor: { "@type": "Organization", name: "WEQ Technologies" },
     description:
       "Java Spring Boot Backend Developer with 5+ years building secure, scalable backend systems across FinTech, Healthcare, EdTech, and Logistics.",
     address: {
@@ -194,7 +225,7 @@ export function breadcrumbSchema(items: Array<{ name: string; url: string }>) {
 export function jsonLdForRoute(route: RouteId): string[] {
   const blocks: unknown[] = [];
   if (route === "home") {
-    blocks.push(personSchema());
+    blocks.push(websiteSchema(), profilePageSchema("home"), personSchema());
   }
   if (route === "projects") {
     blocks.push(
@@ -213,7 +244,7 @@ export function jsonLdForRoute(route: RouteId): string[] {
     );
   }
   if (route === "about") {
-    blocks.push(faqSchema());
+    blocks.push(profilePageSchema("about"), faqSchema());
     blocks.push(
       breadcrumbSchema([
         { name: "Home", url: `${SITE_URL}/` },
@@ -236,7 +267,7 @@ export function jsonLdForRoute(route: RouteId): string[] {
       name: routeMeta.resume.title,
       url: routeCanonical.resume,
       description: routeMeta.resume.description,
-      about: { "@type": "Person", name: profile.name },
+      about: { "@type": "Person", "@id": PERSON_ID, name: profile.name },
     });
     blocks.push(
       breadcrumbSchema([

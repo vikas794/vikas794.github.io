@@ -339,19 +339,6 @@
   border-bottom: 1px solid var(--c-334155);
 }
 
-.arch-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--c-94a3b8-a9) 1px, transparent 1px),
-    linear-gradient(90deg, var(--c-94a3b8-a9) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 90% at 70% 10%, var(--c-000000) 0%, transparent 78%);
-  mask-image: radial-gradient(ellipse 70% 90% at 70% 10%, var(--c-000000) 0%, transparent 78%);
-  pointer-events: none;
-}
-
 .arch-hero-inner {
   position: relative;
   max-width: 880px;

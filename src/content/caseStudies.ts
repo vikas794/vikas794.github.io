@@ -6,8 +6,7 @@ export interface Metric {
 
 export interface Decision {
   decision: string;
-  optionA: string;
-  optionB: string;
+  rejected: string[];
   chosen: string;
 }
 
@@ -19,6 +18,8 @@ export interface CaseStudy {
   company: string;
   stack: string;
   visual: "fanout" | "pipeline" | "query";
+  // The hero line this work belongs to; its colour follows.
+  line: "messages" | "data" | "all";
   metrics: Metric[];
   problem: string;
   constraints: string[];
@@ -40,6 +41,7 @@ export const caseStudies: CaseStudy[] = [
     company: "WEQ Technologies",
     stack: "Kite Connect, WebSocket (STOMP), Spring Scheduler, Razorpay, iText7, AWS S3",
     visual: "fanout",
+    line: "messages",
     metrics: [
       {
         value: "1 → Thousands",
@@ -63,14 +65,12 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         decision: "Fan-out",
-        optionA: "Per-user upstream socket",
-        optionB: "Naive broadcast loop",
+        rejected: ["Per-user upstream socket", "Naive broadcast loop"],
         chosen: "Single upstream socket + in-memory pub/sub fan-out (Spring STOMP simple broker)",
       },
       {
         decision: "Auth",
-        optionA: "Long-lived shared token",
-        optionB: "Per-user upstream OAuth sessions",
+        rejected: ["Long-lived shared token", "Per-user upstream OAuth sessions"],
         chosen: "Kite OAuth upstream, per-session / per-room JWT downstream",
       },
     ],
@@ -92,6 +92,7 @@ void onTick(Tick tick) {
     company: "Medify Nexus",
     stack: "Java, Spring Security, JWT, Python ETL, Multithreading, @Async, MS SQL Server",
     visual: "pipeline",
+    line: "data",
     metrics: [
       { value: "+30%", label: "API Throughput", note: "measured by the owner on the project" },
       { value: "−150ms", label: "Response Latency", note: "measured by the owner on the project" },
@@ -109,20 +110,17 @@ void onTick(Tick tick) {
     decisions: [
       {
         decision: "Parallel processing & batching",
-        optionA: "Sequential one-at-a-time processing",
-        optionB: "Unbounded parallel fan-out",
-        chosen: "Async @Async workers with batch chunk processing, feeding DDD-redesigned MS SQL Server tables with composite indexes",
+        rejected: ["Sequential one-at-a-time processing", "Unbounded parallel fan-out"],
+        chosen: "@Async workers with batch chunk processing, feeding DDD-redesigned MS SQL Server tables with composite indexes",
       },
       {
         decision: "Ingestion",
-        optionA: "Manual CSV handling",
-        optionB: "Automated Python ETL pipelines with data cleansing",
+        rejected: ["Manual CSV handling"],
         chosen: "Automated Python ETL pipelines with data cleansing",
       },
       {
         decision: "Security",
-        optionA: "Ad-hoc per-endpoint token checks",
-        optionB: "Standardized Spring Security + JWT header-based auth with externalized runtime configuration",
+        rejected: ["Ad-hoc per-endpoint token checks"],
         chosen: "Standardized Spring Security + JWT header-based auth with externalized runtime configuration",
       },
     ],
@@ -149,6 +147,7 @@ CompletableFuture.allOf(jobs.toArray(CompletableFuture[]::new)).join();`,
     company: "WEQ Technologies",
     stack: "Spring Security, RBAC, @PreAuthorize, Parameterized HQL/SQL",
     visual: "query",
+    line: "all",
     metrics: [
       {
         value: "0",
@@ -172,14 +171,12 @@ CompletableFuture.allOf(jobs.toArray(CompletableFuture[]::new)).join();`,
     decisions: [
       {
         decision: "Query style",
-        optionA: "String-concatenated HQL",
-        optionB: "Parameterized queries",
+        rejected: ["String-concatenated HQL"],
         chosen: "Parameterized queries everywhere, with dynamic filter structure preserved",
       },
       {
         decision: "Authorization",
-        optionA: "URL-only rules",
-        optionB: "Method-level RBAC",
+        rejected: ["URL-only rules"],
         chosen: "@PreAuthorize on service methods across 30+ modules",
       },
     ],

@@ -19,10 +19,7 @@ export function AlsoShippedSection() {
               </span>
               <div>
                 <h3>{item.title}</h3>
-                <details className="more">
-                  <summary>Details</summary>
-                  <p>{item.description}</p>
-                </details>
+                <p>{item.description}</p>
               </div>
             </li>
           ))}

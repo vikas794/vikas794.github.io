@@ -32,8 +32,6 @@
   .conversion,
   .resume-toolbar,
   .mobile-menu-panel,
-  .hero-backdrop,
-  .hero-visual,
   .hero-actions,
   .hero-drawer,
   .profile-portrait,
@@ -81,13 +79,9 @@
   }
 
   .hero-title {
+    margin-left: 0 !important;
     font-size: 21pt !important;
     line-height: 1.15 !important;
-  }
-
-  .hero-credential {
-    font-size: 8pt !important;
-    break-inside: avoid;
   }
 
   /* Force every collapsible drawer and FAQ item open */
@@ -137,7 +131,6 @@
 
   .case-study,
   .arch-case .arch-case-grid,
-  .hero-grid,
   .experience-layout,
   .atlas-card,
   .case-study-list,

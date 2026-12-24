@@ -1,8 +1,9 @@
 import { caseStudies } from "../content/caseStudies";
 import { CaseStudyCard } from "./CaseStudyCard";
+import { Icon } from "./Icon";
 import { SectionHeader } from "./SectionHeader";
 
-export function CaseStudiesSection({ level }: { level?: 1 | 2 }) {
+export function CaseStudiesSection({ level, brief }: { level?: 1 | 2; brief?: boolean }) {
   return (
     <section id="case-studies" className="section case-studies" aria-labelledby="case-studies-title">
       <div className="container">
@@ -14,9 +15,15 @@ export function CaseStudiesSection({ level }: { level?: 1 | 2 }) {
 
         <div className="case-study-list">
           {caseStudies.map((study, index) => (
-            <CaseStudyCard study={study} index={index} key={study.id} />
+            <CaseStudyCard study={study} index={index} brief={brief} key={study.id} />
           ))}
         </div>
+        {brief ? (
+          <a className="btn case-more" href="/projects/">
+            <span>All projects, with the full decisions</span>
+            <Icon name="arrowUpRight" size={18} />
+          </a>
+        ) : null}
       </div>
     </section>
   );

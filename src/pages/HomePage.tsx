@@ -13,9 +13,9 @@ export function HomePage() {
       <HeroSection />
       <StatementSection />
 
-      <CaseStudiesSection />
+      <CaseStudiesSection brief />
 
-      <CapabilityMatrix />
+      <CapabilityMatrix brief />
       <ExperienceSection />
       <AtlasSection />
       <CertificationsSection />

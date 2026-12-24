@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { App } from "./App";
-import { jsonLdForRoute, routeCanonical, routeMeta, type RouteId } from "./lib/seo";
+import { jsonLdForRoute, routeCanonical, routeMeta, SITE_NAME, type RouteId } from "./lib/seo";
 
 export const ROUTES: Array<{ id: RouteId; outFile: string }> = [
   { id: "home", outFile: "index.html" },
@@ -18,6 +18,7 @@ export function routeHead(route: RouteId) {
   const meta = routeMeta[route];
   return {
     ...meta,
+    siteName: SITE_NAME,
     canonical: routeCanonical[route],
     jsonLd: jsonLdForRoute(route),
   };

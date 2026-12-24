@@ -17,6 +17,7 @@ export const profile = {
   email: "vikasjaiswal794@gmail.com",
   phone: "+91 82915 19911",
   phoneHref: "tel:+918291519911",
+  whatsapp: "https://wa.me/918291519911",
   linkedin: "https://www.linkedin.com/in/vikasjaiswall/",
   linkedinDisplay: "linkedin.com/in/vikasjaiswall",
   github: "https://github.com/vikas794",

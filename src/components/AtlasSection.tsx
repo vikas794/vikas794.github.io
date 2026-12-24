@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { atlas } from "../content/atlas";
 import type { IconName } from "../content/types";
 import { Icon } from "./Icon";
@@ -22,7 +23,6 @@ export function AtlasCard() {
             <Icon name="users" size={14} />
             {atlas.badge}
           </span>
-          <span className="atlas-note mono">Solo build, no performance metrics claimed</span>
         </div>
 
         <h3 className="atlas-title" id="atlas-title">
@@ -74,7 +74,15 @@ export function AtlasCard() {
                 <span className={`method method-${endpoint.method.toLowerCase()} mono`}>
                   {endpoint.method}
                 </span>
-                <code className="endpoint-path">{endpoint.path}</code>
+                <code className="endpoint-path">
+                  {/* long paths may only break after a slash */}
+                  {endpoint.path.split(/(?<=\/)/).map((part, index) => (
+                    <Fragment key={index}>
+                      {part}
+                      <wbr />
+                    </Fragment>
+                  ))}
+                </code>
               </li>
             ))}
           </ul>

@@ -16,6 +16,14 @@ interface ChannelLink {
 
 const CHANNELS: ChannelLink[] = [
   {
+    label: "WhatsApp",
+    value: profile.phone,
+    href: profile.whatsapp,
+    icon: "whatsapp",
+    channel: "whatsapp",
+    external: true,
+  },
+  {
     label: "LinkedIn",
     value: profile.linkedinDisplay,
     href: profile.linkedin,
@@ -119,7 +127,7 @@ export function Footer({ route }: { route: RouteId }) {
 
         <div className="footer-bottom">
           <p>
-            © 2026 {profile.name}, {profile.role}, Mumbai
+            © 2026 {profile.name}. Portfolio of a {profile.role} in Mumbai.
           </p>
           <p className="footer-links">
             <a href="/">Home</a>

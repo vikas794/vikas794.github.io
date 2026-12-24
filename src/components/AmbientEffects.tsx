@@ -1,16 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
-const INTRO_KEY = "vj-intro-seen";
-const INTRO_MS = 1100;
 
-// Client-only polish: tactile buttons, off-screen animation pausing, a
-// skippable once-per-session intro and a console greeting. Renders nothing on
-// the server and under reduced motion every effect is skipped.
+// Client-only polish: tactile buttons, off-screen animation pausing and a
+// console greeting. Renders nothing, and under reduced motion every effect is
+// skipped.
 export function AmbientEffects() {
-  const [intro, setIntro] = useState(false);
-
   useEffect(() => {
     if (window.matchMedia(REDUCED).matches) return;
 
@@ -45,46 +41,16 @@ export function AmbientEffects() {
         for (const entry of entries) entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
       });
       document
-        .querySelectorAll(".case-study-visual, .hero-visual, .scrolly-diagram-wrap")
+        .querySelectorAll(".case-study-visual, .hero-lines, .scrolly-diagram-wrap")
         .forEach((node) => observer.observe(node));
       cleanups.push(() => observer.disconnect());
     }
 
-    // 3. Intro: once per session, only on the home route, on top of real content.
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(INTRO_KEY) === "1";
-      sessionStorage.setItem(INTRO_KEY, "1");
-    } catch {
-      seen = true;
-    }
-    if (!seen && !navigator.webdriver && document.documentElement.dataset.route !== "resume" && location.pathname === "/") {
-      setIntro(true);
-      const end = () => setIntro(false);
-      const timer = window.setTimeout(end, INTRO_MS);
-      window.addEventListener("keydown", end, { once: true });
-      window.addEventListener("wheel", end, { once: true, passive: true });
-      window.addEventListener("touchstart", end, { once: true, passive: true });
-      cleanups.push(() => {
-        window.clearTimeout(timer);
-        window.removeEventListener("keydown", end);
-        window.removeEventListener("wheel", end);
-        window.removeEventListener("touchstart", end);
-      });
-    }
-
-    // 4. Easter egg for anyone who opens the console.
+    // 3. Easter egg for anyone who opens the console.
     console.info("HTTP/1.1 200 OK\nX-Hiring: open\nPress Ctrl/Cmd+K to navigate.");
 
     return () => cleanups.forEach((fn) => fn());
   }, []);
 
-  if (!intro) return null;
-  return (
-    <div className="intro" aria-hidden="true">
-      <span className="intro-mark">
-        <span className="intro-brace">{"{"}</span>VJ<span className="intro-brace">{"}"}</span>
-      </span>
-    </div>
-  );
+  return null;
 }

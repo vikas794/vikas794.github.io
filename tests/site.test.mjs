@@ -172,6 +172,13 @@ test("guardrail phrases never appear in shipped source or public text", () => {
   }
 });
 
+test("the website is English only", () => {
+  const files = [...walk("src", [".ts", ".tsx", ".css"]), ...walk("public", [".html", ".txt", ".xml", ".svg"])];
+  for (const file of files) {
+    assert.doesNotMatch(readFileSync(file, "utf8"), /\p{Script=Devanagari}/u, `${path.relative(root, file)} has Hindi text`);
+  }
+});
+
 test("identity and positioning stay inside verified bounds", () => {
   const profile = read("src/content/profile.ts");
   assert.match(profile, /role: "Java Spring Boot Backend Developer"/);
@@ -208,6 +215,20 @@ test("verified metrics and claim limits are respected", () => {
   assert.equal(caseStudies.includes("1,000"), false);
 });
 
+test("no case study lists its chosen option as rejected", () => {
+  const source = read("src/content/caseStudies.ts");
+  const decisions = [...source.matchAll(/rejected: (\[.*\]),\s*chosen: "(.+)"/g)];
+  assert.equal(decisions.length, 7);
+  for (const [, rejected, chosen] of decisions) {
+    for (const option of JSON.parse(rejected)) assert.ok(!chosen.includes(option), option);
+  }
+});
+
+test("the footer offers WhatsApp", () => {
+  assert.match(read("src/content/profile.ts"), /whatsapp: "https:\/\/wa\.me\/918291519911"/);
+  assert.match(read("src/components/Footer.tsx"), /href: profile\.whatsapp/);
+});
+
 test("canonical FAQ has 14 verbatim questions and answers", () => {
   const faq = read("src/content/faq.ts");
   const questions = [...faq.matchAll(/^\s*question:\s*"(.+)",\s*$/gm)].map((match) => match[1]);
@@ -237,8 +258,8 @@ test("home page keeps the required section order", () => {
   const home = read("src/pages/HomePage.tsx");
   const markers = [
     "<HeroSection />",
-    "<CaseStudiesSection />",
-    "<CapabilityMatrix />",
+    "<CaseStudiesSection brief />",
+    "<CapabilityMatrix brief />",
     "<ExperienceSection />",
     "<AtlasSection />",
     "<CertificationsSection />",

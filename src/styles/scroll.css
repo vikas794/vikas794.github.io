@@ -350,16 +350,13 @@ html.dark .statement-close {
       animation-range: entry 0% entry 62%;
     }
 
-    .statement-main {
-      animation: statementRise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 38%;
-    }
+    .statement-quote { view-timeline: --statement block; }
 
-    .statement-close {
-      animation: statementRise linear both;
-      animation-timeline: view();
-      animation-range: entry 8% cover 46%;
+    .statement-word {
+      display: inline-block;
+      animation: word-arrive linear both;
+      animation-timeline: --statement;
+      animation-range: cover calc(18% + var(--i) * 1.4%) cover calc(26% + var(--i) * 1.4%);
     }
   }
 }
@@ -373,12 +370,10 @@ html.dark .statement-close {
   }
 }
 
-@keyframes statementRise {
+@keyframes word-arrive {
   from {
-    transform: translateY(34px);
-  }
-  to {
-    transform: none;
+    opacity: 0.12;
+    transform: translateY(0.3em);
   }
 }
 
@@ -414,6 +409,10 @@ html.dark .statement-close {
   .statement-band {
     padding-block: 8pt !important;
     border-top: 1px solid var(--c-999999) !important;
+  }
+
+  .statement-word {
+    animation: none !important;
   }
 
   .statement-main,

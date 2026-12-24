@@ -56,21 +56,6 @@
   color: var(--text-secondary-light);
 }
 
-.opinion-short {
-  margin-top: 0.25rem;
-  padding-top: 0.65rem;
-  border-top: 1px dashed var(--border-light);
-  font-size: var(--fs-label);
-  line-height: 1.55;
-  color: var(--text-muted-light);
-}
-
-.opinion-short .mono {
-  font-size: var(--fs-label);
-  font-weight: 700;
-  color: var(--ink-cyan);
-}
-
 /* ------------------------------------------------------------------
    Capability matrix
    ------------------------------------------------------------------ */
@@ -565,11 +550,6 @@
   font-weight: 700;
 }
 
-.atlas-note {
-  font-size: var(--fs-label);
-  color: var(--text-muted-dark);
-}
-
 .atlas-title {
   font-size: clamp(1.5rem, 2.4vw, 1.95rem);
   font-weight: 700;
@@ -750,7 +730,8 @@
 .endpoint-path {
   font-size: var(--fs-label);
   color: var(--c-e2e8f0);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .endpoint-foot {
@@ -999,11 +980,6 @@
    Responsive
    ------------------------------------------------------------------ */
 @media (max-width: 1023px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 2rem;
-  }
-
   .matrix-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1030,14 +1006,6 @@
 }
 
 @media (max-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-visual {
-    max-width: 560px;
-  }
-
   .case-study {
     grid-template-columns: 1fr;
   }
@@ -1112,18 +1080,6 @@
 }
 
 @media (max-width: 520px) {
-  .hero-actions {
-    align-items: stretch;
-  }
-
-  .hero-actions .btn {
-    flex: 1 1 100%;
-  }
-
-  .hero-actions .btn-ghost {
-    flex-basis: auto;
-  }
-
   .metric-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

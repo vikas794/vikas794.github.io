@@ -48,10 +48,6 @@ html.dark .mobile-menu-panel { background: var(--c-0b1120-a98); }
 html.dark .resume-toolbar { background: var(--c-0b1120-a93); }
 html.dark .resume-head { border-bottom-color: var(--text-primary-light); }
 html.dark .hero-drawer { background: var(--c-131c2e-a80); }
-html.dark .hero-hl-orange { --token-color: var(--c-fdba74); }
-html.dark .hero-hl-blue { --token-color: var(--c-8aaeff); }
-html.dark .hero-hl-emerald { --token-color: var(--c-34d399); }
-html.dark .hero-token-rail { background: var(--c-f8fafc-a16); }
 html.dark .opinion-label,
 html.dark .tier-supporting,
 html.dark .resume-role { background: var(--c-263041); }
@@ -59,11 +55,6 @@ html.dark .resume-role,
 html.dark .shipped-icon,
 html.dark .resume-section-title { color: var(--text-primary-light); }
 
-html.dark .hero-backdrop::after {
-  background-image:
-    linear-gradient(var(--c-f8fafc-a4) 1px, transparent 1px),
-    linear-gradient(90deg, var(--c-f8fafc-a4) 1px, transparent 1px);
-}
 html.dark .skill-chip .icon,
 html.dark .tech-chip .icon,
 html.dark .role-group-label,

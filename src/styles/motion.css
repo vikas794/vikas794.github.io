@@ -102,24 +102,12 @@
   }
 
   /* Hero: settle straight to the final frame, no packets or tilt */
-  .hero-word {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
   .hero-sim-card {
     transform: none !important;
   }
 
-  .hero-token-rail::after,
   .sim-packet {
     display: none !important;
-  }
-
-  .hero-token-rail {
-    background: var(--token-color);
-    opacity: 0.6;
   }
 
   .sim-packet,

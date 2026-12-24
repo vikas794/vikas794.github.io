@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { experiences, type ExperienceRole } from "../content/experience";
 import { profile } from "../content/profile";
 import { iconForTechnology } from "../content/skills";
@@ -31,6 +32,24 @@ function RoleDetails({ role }: { role: ExperienceRole }) {
 }
 
 export function ExperienceSection({ level }: { level?: 1 | 2 }) {
+  const timelineRef = useRef<HTMLOListElement>(null);
+
+  // Each earlier job opens once as it scrolls into view; after that the visitor decides.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          (target as HTMLDetailsElement).open = true;
+          observer.unobserve(target);
+        }
+      },
+      { rootMargin: "0px 0px -20% 0px" },
+    );
+    timelineRef.current?.querySelectorAll("details").forEach((details) => observer.observe(details));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="experience" className="section experience" aria-labelledby="experience-title">
       <div className="container">
@@ -43,6 +62,8 @@ export function ExperienceSection({ level }: { level?: 1 | 2 }) {
 
         <div className="experience-layout">
           <aside className="profile-card" aria-label="Profile summary">
+            {/* On the home page he already stands in the hero. */}
+            {level === 1 ? (
             <div className="profile-portrait">
               <picture>
                 <source srcSet="/media/portrait-day-640.avif" type="image/avif" />
@@ -56,6 +77,7 @@ export function ExperienceSection({ level }: { level?: 1 | 2 }) {
                 />
               </picture>
             </div>
+            ) : null}
 
             <div className="profile-body">
               <p className="profile-name">{profile.name}</p>
@@ -94,7 +116,7 @@ export function ExperienceSection({ level }: { level?: 1 | 2 }) {
             </div>
           </aside>
 
-          <ol className="timeline">
+          <ol className="timeline" ref={timelineRef}>
             {experiences.map((role) => (
               <li className="role-card" key={role.company}>
                 <article aria-labelledby={`role-${role.company}`}>

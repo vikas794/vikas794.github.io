@@ -2,7 +2,9 @@ import { skillDomains } from "../content/skills";
 import { Icon } from "./Icon";
 import { SectionHeader } from "./SectionHeader";
 
-export function CapabilityMatrix() {
+const keySkills = skillDomains.flatMap((domain) => domain.core.filter((skill) => skill.key));
+
+export function CapabilityMatrix({ brief = false }: { brief?: boolean }) {
   return (
     <section id="capabilities" className="section capabilities" aria-labelledby="capabilities-title">
       <div className="container">
@@ -11,6 +13,25 @@ export function CapabilityMatrix() {
           title="What I work with"
         />
 
+        {brief ? (
+          <>
+            <ul className="logo-list logo-board" aria-label="Main skills">
+              {keySkills.map((skill) => (
+                <li className="logo-tile" key={skill.label}>
+                  <span className="logo-cube" aria-hidden="true">
+                    <Icon name={skill.icon} size={30} />
+                  </span>
+                  <span>{skill.label}</span>
+                </li>
+              ))}
+            </ul>
+            <a className="btn btn-secondary" href="/about/#capabilities">
+              <span>Every skill, by area</span>
+              <Icon name="arrowUpRight" size={18} />
+            </a>
+          </>
+        ) : (
+          <>
         <div className="matrix-grid">
           {skillDomains.map((domain) => (
             <article className="domain-card" key={domain.id} aria-labelledby={`domain-${domain.id}`}>
@@ -54,6 +75,8 @@ export function CapabilityMatrix() {
             appears only in the personal Atlas project stack.
           </span>
         </p>
+          </>
+        )}
       </div>
     </section>
   );
