@@ -10,30 +10,16 @@ export function CertificationsSection() {
       aria-labelledby="certifications-title"
     >
       <div className="container">
-        <SectionHeader
-          id="certifications-title"
-          title="Certifications"
-        />
+        <SectionHeader id="certifications-title" title="Certifications" />
 
-        <ul className="cert-grid">
+        <ul className="cert-list">
           {certifications.map((cert) => (
-            <li className="cert-card" key={cert.name}>
-              <div className="cert-top">
-                <span className="cert-icon" aria-hidden="true">
-                  <Icon name={cert.icon} size={20} />
-                </span>
-                <span className="cert-issuer">{cert.issuer}</span>
-              </div>
+            <li key={cert.name}>
               <h3 className="cert-name">{cert.name}</h3>
-              <a
-                className="cert-link"
-                href={cert.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="badgeCheck" size={16} />
+              <span className="cert-issuer">{cert.issuer}</span>
+              <a className="text-link" href={cert.url} target="_blank" rel="noopener noreferrer">
                 <span>Verify credential</span>
-                <Icon name="arrowUpRight" size={15} />
+                <Icon name="arrowUpRight" size={16} />
                 <span className="sr-only">for {cert.shortName} (opens in a new tab)</span>
               </a>
             </li>

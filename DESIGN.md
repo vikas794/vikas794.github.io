@@ -35,8 +35,12 @@ Screenshot:  the yellow board, the portrait on the platform, trains passing behi
 
 - **Palette:** board `#ffc917`, ink `#11161f`, paper `#f5f6f3`, money `#ff6b35`, data `#8fb4ff`,
   messages `#3fd39b`. Yellow belongs to boards only: hero, page titles, contact, 404, brand mark.
+- **Buttons:** one main button: ink on light ground, white on dark ground. Never a line colour.
+- **Width:** one container, 1280px, for the header, the hero and every section.
+- **Header:** Projects, Experience, About, Résumé, Contact, theme. No search.
 - **Type:** Overpass (drawn from highway signs) for everything, weight 900 on boards.
   Instrument Serif italic is kept for the one closing line of the statement.
+  Prose is 16px or more. 13px is for captions, small labels and code.
 - **Shape:** boards have square corners and an ink frame. Cards keep 16px.
 - **Motion:** `cubic-bezier(0.16, 1, 0.3, 1)`. Trains 26 to 38 s per loop, hovers 0.35 s, page change 0.45 s.
 - **Idle:** the trains keep running. They pause off screen and stop under reduced motion.
@@ -50,13 +54,14 @@ hero        [VIKAS             portrait]   yellow board
             [role, line, actions       ]
             ===train===train===train====   ink track bed, 3 lines
 statement   large type on paper
-cases       ink band, each case hangs from its own line and says which: messages, data, or
-            all three (security is an interchange). A line colour never means anything else.
-            Home shows problem, diagram and figures; decisions wait in the drawer.
-skills      home: two rows of flat signs. About: rows by area
+cases       ink band, AI assistant first. Each case hangs from a coloured line and is named by
+            its topic: AI assistant, Trading, Healthcare, Security. The diagram runs the full
+            width, then the problem beside the figures. No figures: the constraints instead.
+            On Home the decisions wait in the drawer.
+skills      each skill next to the work that used it. About: the same, by area
 experience  one vertical line, one stop per job
 atlas       card
-certs       row
+certs       plain list
 contact     yellow board, three stops, form
 footer      ink
 ```

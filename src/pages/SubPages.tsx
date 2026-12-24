@@ -1,3 +1,4 @@
+import { AboutSection } from "../components/AboutSection";
 import { AlsoShippedSection } from "../components/AlsoShippedSection";
 import { AtlasSection } from "../components/AtlasSection";
 import { CapabilityMatrix } from "../components/CapabilityMatrix";
@@ -30,7 +31,8 @@ export function ExperiencePage() {
 export function AboutPage() {
   return (
     <main id="main" tabIndex={-1}>
-      <HowIWorkSection level={1} />
+      <AboutSection />
+      <HowIWorkSection />
       <CapabilityMatrix />
       <FaqSection />
     </main>

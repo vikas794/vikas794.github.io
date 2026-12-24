@@ -15,8 +15,7 @@ export type AnalyticsEventName =
   | "hero_request_sent"
   | "hero_failure_toggle"
   | "case_visual_control"
-  | "nav_rail_click"
-  | "palette_open";
+  | "nav_rail_click";
 
 function ensureGtag(): (...args: GtagArgs) => void {
   if (typeof window === "undefined") {

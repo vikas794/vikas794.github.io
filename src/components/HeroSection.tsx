@@ -34,13 +34,15 @@ function setSpeed(event: PointerEvent<HTMLElement>, target: number) {
 export function HeroSection() {
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
-      <div className="hero-board">
+      <div className="hero-board container">
         <div className="hero-copy">
           <h1 id="hero-title" className="hero-title">
             <span>Vikas</span> <span>Jaiswal</span>
           </h1>
-          <p className="hero-role">{profile.role} in Mumbai. This is my portfolio.</p>
-          <p className="hero-sub">{profile.headline}</p>
+          <p className="hero-role">{profile.role} in Mumbai, {profile.experienceYears} years.</p>
+          <p className="hero-sub">
+            {profile.headline} {profile.now}
+          </p>
 
           <div className="hero-actions">
             <a

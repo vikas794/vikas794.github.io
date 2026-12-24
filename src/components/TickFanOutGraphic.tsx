@@ -34,7 +34,7 @@ export function TickFanOutGraphic() {
         <title id="fanout-title">One-to-many market tick fan-out diagram</title>
         <desc id="fanout-desc">
           One upstream Kite Connect socket enters an in-memory STOMP broker, which fans ticks out across
-          many branches to live WebSocket sessions. A separate orange money lane shows orders and billing
+          many branches to live WebSocket sessions. A separate orange lane shows orders and billing
           isolated from tick broadcast.
         </desc>
         <defs>
@@ -84,11 +84,12 @@ export function TickFanOutGraphic() {
           <rect x="8" y="248" width="424" height="40" rx="12" style={{ fill: "var(--line-money)", stroke: "var(--line-money)" }} fillOpacity="0.09" strokeOpacity="0.65" strokeWidth="1.5" />
           <circle cx="26" cy="268" r="4" style={{ fill: "var(--line-money)" }} />
           <text x="40" y="273" className="svg-lane-text">
-            Money line: orders and billing, separate
+            Orders and billing: separate path
           </text>
         </g>
       </svg>
 
+      <div className="fanout-side">
       <div className="case-sim-control">
         <label className="case-sim-label" htmlFor="fanout-load">
           <span>Simulated tick load</span>
@@ -126,6 +127,7 @@ export function TickFanOutGraphic() {
         <span className="caption-dot" aria-hidden="true" />
         Thousands of concurrent WebSocket sessions fan out from one socket.
       </p>
+      </div>
     </div>
   );
 }

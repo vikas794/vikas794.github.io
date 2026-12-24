@@ -31,10 +31,10 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
     path: "/resume/",
     title: "Vikas Jaiswal Résumé | Java Spring Boot Backend Developer",
     description:
-      "ATS-friendly résumé of Vikas Jaiswal, Java Backend Developer in Mumbai (5+ years). Experience at WEQ Technologies, Medify Nexus, and Wipro.",
+      "ATS-friendly résumé of Vikas Jaiswal, Java Backend Developer in Mumbai (4+ years). Experience at WEQ Technologies, Medify Nexus, and Wipro.",
     ogImage: `${SITE_URL}/assets/og-resume-preview.png`,
     ogImageAlt:
-      "Vikas Jaiswal — Résumé. 5+ years, Java 8–25, Spring Boot, Azure certified (AZ-900, DP-900).",
+      "Vikas Jaiswal — Résumé. 4+ years, Java 8–25, Spring Boot, Azure certified (AZ-900, DP-900).",
     robots: "index, follow",
   },
   "code-architecture": {
@@ -53,7 +53,7 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
     path: "/projects/",
     title: "Vikas Jaiswal Projects | Java Backend Case Studies",
     description:
-      "Backend projects by Vikas Jaiswal: live market-tick fan-out, healthcare API performance, SQL injection hardening, and the Atlas personal project.",
+      "Backend projects by Vikas Jaiswal: an AI assistant, live market-tick fan-out, healthcare API performance, SQL injection hardening, and the Atlas personal project.",
     ogImage: `${SITE_URL}/assets/og-portfolio-preview.png`,
     ogImageAlt: "Vikas Jaiswal — Java Spring Boot Backend Developer.",
     robots: "index, follow",
@@ -157,7 +157,7 @@ export function personSchema() {
     jobTitle: profile.role,
     worksFor: { "@type": "Organization", name: "WEQ Technologies" },
     description:
-      "Java Spring Boot Backend Developer with 5+ years building secure, scalable backend systems across FinTech, Healthcare, EdTech, and Logistics.",
+      "Java Spring Boot Backend Developer with 4+ years building secure, scalable backend systems across FinTech, Healthcare, EdTech, and Logistics.",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Mumbai",

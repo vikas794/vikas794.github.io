@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { RouteId } from "../lib/seo";
 import { useTheme } from "../hooks/useTheme";
-import { OPEN_PALETTE_EVENT } from "./CommandPalette";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -10,6 +9,7 @@ const NAV_LINKS = [
   { route: "projects", href: "/projects/", label: "Projects" },
   { route: "experience", href: "/experience/", label: "Experience" },
   { route: "about", href: "/about/", label: "About" },
+  { route: "resume", href: "/resume/", label: "Résumé" },
   { route: "contact", href: "/contact/", label: "Contact" },
 ];
 
@@ -68,30 +68,6 @@ export function Header({ route }: { route: RouteId }) {
               </a>
             );
           })}
-          <span className="nav-divider" aria-hidden="true" />
-          <a
-            className={`route-pill${route === "resume" ? " is-active" : ""}`}
-            href="/resume/"
-            aria-current={route === "resume" ? "page" : undefined}
-          >
-            Résumé
-          </a>
-          <a
-            className={`nav-link${route === "code-architecture" ? " is-active" : ""}`}
-            href="/code-architecture/"
-            aria-current={route === "code-architecture" ? "page" : undefined}
-            aria-label="Code & System Architecture"
-          >
-            Architecture
-          </a>
-          <button
-            type="button"
-            className="palette-trigger"
-            aria-keyshortcuts="Control+K Meta+K"
-            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
-          >
-            Search <kbd>Ctrl K</kbd>
-          </button>
           <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
         </nav>
 
@@ -119,14 +95,6 @@ export function Header({ route }: { route: RouteId }) {
                     {link.label}
                   </a>
                 ))}
-                <div className="mobile-menu-routes">
-                  <a href="/resume/" onClick={closeMenu}>
-                    Résumé
-                  </a>
-                  <a href="/code-architecture/" onClick={closeMenu}>
-                    Code &amp; Architecture
-                  </a>
-                </div>
               </nav>
             </div>
           </details>

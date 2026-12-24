@@ -99,7 +99,7 @@ export function ExperienceSection({ level }: { level?: 1 | 2 }) {
               </ul>
 
               <div className="profile-actions">
-                <a className="btn btn-cyan" href="/resume/">
+                <a className="btn btn-primary" href="/resume/">
                   <Icon name="fileText" size={18} />
                   <span>View Résumé</span>
                 </a>

@@ -549,7 +549,7 @@ button.sim-node:active {
   margin: 0.8rem 0 0;
   min-height: 3em;
   padding-inline: 0.1rem;
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--text-secondary-dark);
 }
@@ -724,10 +724,9 @@ html:not(.js) button.sim-node {
 }
 
 .case-study {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: clamp(1.25rem, 3vw, 2.6rem);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.4vw, 2rem);
   padding: clamp(1.1rem, 2.6vw, 2.25rem);
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-slate);
@@ -739,16 +738,7 @@ html:not(.js) button.sim-node {
   scroll-margin-top: calc(var(--header-h) + 20px);
 }
 
-.case-study--flip .case-study-visual {
-  order: 2;
-}
-
-.case-study--flip .case-study-body {
-  order: 1;
-}
-
-.case-study-visual,
-.case-study-body {
+.case-study-visual {
   min-width: 0;
 }
 
@@ -756,14 +746,6 @@ html:not(.js) button.sim-node {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-}
-
-.case-kicker {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  flex-wrap: wrap;
 }
 
 .case-number {
@@ -786,14 +768,8 @@ html:not(.js) button.sim-node {
   white-space: nowrap;
 }
 
-.case-study-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
 .case-title {
-  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
   line-height: 1.2;
   letter-spacing: -0.025em;
   font-weight: 700;
@@ -802,9 +778,34 @@ html:not(.js) button.sim-node {
 
 .case-stack {
   font-family: var(--font-sans);
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   line-height: 1.65;
   color: var(--text-muted-dark);
+}
+
+.case-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.case-below {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.25rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.case-below .case-stack {
+  margin-top: 0.75rem;
 }
 
 .case-problem {
@@ -821,7 +822,7 @@ html:not(.js) button.sim-node {
 
 .case-block-label {
   font-family: var(--font-sans);
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   font-weight: 700;
   color: var(--text-muted-dark);
 }
@@ -840,7 +841,7 @@ html:not(.js) button.sim-node {
   border-radius: var(--radius-sm);
   border: 1px solid var(--c-334155);
   background: var(--c-334155-a42);
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   line-height: 1.45;
   color: var(--c-e2e8f0);
 }
@@ -849,20 +850,15 @@ html:not(.js) button.sim-node {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.decision {
-  padding-left: 0.75rem;
-  border-left: 2px solid var(--c-475569);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem 2rem;
 }
 
 .decision-label {
   display: block;
   font-family: var(--font-sans);
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   font-weight: 700;
   color: var(--on-dark-orange);
 }
@@ -870,7 +866,7 @@ html:not(.js) button.sim-node {
 .decision-chosen {
   display: block;
   margin-top: 0.12rem;
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   font-weight: 600;
   line-height: 1.5;
   color: var(--text-primary-dark);
@@ -879,7 +875,7 @@ html:not(.js) button.sim-node {
 .decision-alts {
   display: block;
   margin-top: 0.15rem;
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--text-muted-dark);
 }
@@ -1063,7 +1059,7 @@ html:not(.js) .case-sim-control {
 .flow-steps li {
   display: flex;
   gap: 0.6rem;
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--text-secondary-dark);
   counter-increment: flowstep;
@@ -1093,7 +1089,7 @@ html:not(.js) .case-sim-control {
   gap: 0.4rem;
   margin-top: 0.7rem;
   font-family: var(--font-sans);
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--c-6ee7b7);
 }
@@ -1121,7 +1117,7 @@ html:not(.js) .case-sim-control {
 }
 
 .next-text {
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--text-secondary-dark);
 }
@@ -1157,7 +1153,7 @@ html:not(.js) .case-sim-control {
 .metric-label {
   display: block;
   margin-top: 0.35rem;
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   line-height: 1.4;
   color: var(--text-secondary-dark);
 }
@@ -1172,11 +1168,114 @@ html:not(.js) .case-sim-control {
 }
 
 /* ------------------------------------------------------------------
+   Assistant graphic: two questions, two paths to the reply
+   ------------------------------------------------------------------ */
+.assistant-graphic {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.ask-title {
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  color: var(--line, var(--line-money));
+}
+
+.ask-steps {
+  --ask-gap: 0.75rem;
+  display: grid;
+  gap: var(--ask-gap);
+  margin: 0;
+  list-style: none;
+}
+
+.ask-step {
+  position: relative;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--c-475569);
+  color: var(--text-secondary-dark);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.ask-step strong {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-primary-dark);
+  font-size: var(--fs-body);
+}
+
+.ask-step.is-gate {
+  border: 2px solid var(--line, var(--line-money));
+}
+
+/* The link to the next step: down on a phone, across on a wide card. */
+.ask-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 1.5rem;
+  width: 3px;
+  height: var(--ask-gap);
+  background: var(--line, var(--line-money));
+}
+
+.ask-repair {
+  margin-top: 0.75rem;
+  color: var(--text-secondary-dark);
+  font-size: var(--fs-small);
+}
+
+@container (min-width: 760px) {
+  .ask-steps {
+    --ask-gap: 2.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ask-step:not(:last-child)::after {
+    top: calc(50% - 1px);
+    left: 100%;
+    width: var(--ask-gap);
+    height: 3px;
+  }
+
+  /* From the validator back to the model. */
+  .ask-repair {
+    width: calc(50% - 1.25rem);
+    margin-top: 0;
+    margin-left: 1.5rem;
+    max-width: calc(37.5% - 0.5rem);
+    padding: 0.6rem 0.75rem 0.5rem;
+    border: 2px dashed var(--c-475569);
+    border-top: 0;
+    text-align: center;
+  }
+}
+
+/* ------------------------------------------------------------------
    Fan-out graphic
    ------------------------------------------------------------------ */
 .fanout-graphic {
   display: flex;
   flex-direction: column;
+  gap: 0.65rem;
+}
+
+.case-study-visual { container-type: inline-size; }
+
+@container (min-width: 760px) {
+  .fanout-graphic {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4cqi, 3.5rem);
+  }
+}
+
+.fanout-side {
+  display: grid;
+  align-content: center;
   gap: 0.65rem;
 }
 
@@ -1224,7 +1323,7 @@ html:not(.js) .case-sim-control {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--text-secondary-dark);
 }
@@ -1355,6 +1454,7 @@ html:not(.js) .case-sim-control {
    Query sanitization visual
    ------------------------------------------------------------------ */
 .query-visual {
+  container-type: inline-size;
   position: relative;
   border-radius: var(--radius-lg);
   border: 1px solid var(--c-1f2937);
@@ -1430,6 +1530,29 @@ html:not(.js) .case-sim-control {
 
 .query-panel {
   padding: 0.95rem 1.05rem 1.05rem;
+}
+
+/* Room for both: show the change side by side, no tabs. */
+@container (min-width: 760px) {
+  .query-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .js .query-panels .query-panel {
+    display: block;
+    animation: none;
+  }
+
+  .query-radio,
+  .js .query-head .query-tabs {
+    display: none;
+  }
+
+  .query-panels .query-panel + .query-panel {
+    border-top: 0;
+    border-left: 1px solid var(--c-1f2937);
+  }
 }
 
 .query-panel + .query-panel {

@@ -2,14 +2,13 @@ import type { IconName } from "./types";
 
 export interface Skill {
   label: string;
-  icon: IconName;
-  key?: boolean;
+  // The work that used it. Skills with an answer are listed first.
+  usedFor?: string;
 }
 
 export interface SkillDomain {
   id: string;
   title: string;
-  icon: IconName;
   core: Skill[];
   supporting: Skill[];
 }
@@ -21,93 +20,89 @@ export const skillDomains: SkillDomain[] = [
   {
     id: "core-backend",
     title: "Core Backend",
-    icon: "server",
     core: [
-      { label: "Java (8, 17, 21, 25)", key: true, icon: "java" },
-      { label: "Spring Boot (3 & 4)", key: true, icon: "springboot" },
-      { label: "Spring MVC", icon: "spring" },
-      { label: "Spring Data JPA", icon: "spring" },
-      { label: "Hibernate", icon: "hibernate" },
-      { label: "REST APIs", key: true, icon: "rest" },
-      { label: "WebSockets (STOMP)", key: true, icon: "websocket" },
-      { label: "Webhooks", icon: "webhook" },
+      { label: "Java (8, 17, 21, 25)", usedFor: "Every job since 2022; Java 21 on the trading platform" },
+      { label: "Spring Boot (3 & 4)", usedFor: "Trading platform, and backend services at Wipro" },
+      { label: "Spring MVC" },
+      { label: "Spring Data JPA" },
+      { label: "Hibernate" },
+      { label: "REST APIs", usedFor: "Healthcare partner APIs, and 15+ APIs at Wipro" },
+      { label: "WebSockets (STOMP)", usedFor: "Live market ticks on the trading platform" },
+      { label: "Webhooks" },
     ],
-    supporting: [{ label: "Thymeleaf", icon: "thymeleaf" }],
+    supporting: [{ label: "Thymeleaf" }],
   },
   {
     id: "security-auth",
     title: "Security & Auth",
-    icon: "shield",
     core: [
-      { label: "Spring Security", key: true, icon: "springsecurity" },
-      { label: "JWT", key: true, icon: "jwt" },
-      { label: "OAuth2", icon: "oauth" },
-      { label: "RBAC (@PreAuthorize)", key: true, icon: "shield" },
-      { label: "Parameterized HQL/SQL", icon: "parameterized" },
+      { label: "Spring Security", usedFor: "Trading platform and healthcare APIs" },
+      { label: "JWT", usedFor: "Healthcare partner APIs and live video rooms" },
+      { label: "OAuth2" },
+      { label: "RBAC (@PreAuthorize)", usedFor: "30+ multi-tenant modules at WEQ Technologies" },
+      { label: "Parameterized HQL/SQL" },
     ],
     supporting: [
-      { label: "AWS Parameter Store", icon: "aws" },
-      { label: "Field Encryption (AES-256-GCM)", icon: "encryption" },
+      { label: "AWS Parameter Store" },
+      { label: "Field Encryption (AES-256-GCM)" },
     ],
   },
   {
     id: "database-query-tuning",
     title: "Database & Query Tuning",
-    icon: "database",
     core: [
-      { label: "MS SQL Server", key: true, icon: "sqlserver" },
-      { label: "MySQL", icon: "mysql" },
-      { label: "JPA/JPQL", icon: "spring" },
-      { label: "Query Optimization", key: true, icon: "query" },
-      { label: "Composite Indexing", key: true, icon: "index" },
-      { label: "DDD Schema Design", icon: "ddd" },
+      { label: "MS SQL Server", usedFor: "Healthcare records and reporting" },
+      { label: "MySQL" },
+      { label: "JPA/JPQL" },
+      { label: "Query Optimization", usedFor: "Healthcare reports, made 2x faster" },
+      { label: "Composite Indexing", usedFor: "Healthcare reporting tables" },
+      { label: "DDD Schema Design" },
     ],
     supporting: [
-      { label: "Stored Procedures", icon: "procedure" },
-      { label: "Flyway Migrations", icon: "flyway" },
+      { label: "Stored Procedures" },
+      { label: "Flyway Migrations" },
     ],
   },
   {
     id: "performance-integrations",
     title: "Performance & Integrations",
-    icon: "zap",
     core: [
-      { label: "Multithreading", key: true, icon: "threads" },
-      { label: "@Async", key: true, icon: "async" },
-      { label: "Streams API", icon: "streams" },
-      { label: "Spring Scheduler", icon: "scheduler" },
-      { label: "Kite Connect", icon: "kite" },
-      { label: "100MS SDK", icon: "video" },
-      { label: "Razorpay", icon: "razorpay" },
+      { label: "Spring AI (Ollama)", usedFor: "AI assistant over PDFs and SQL" },
+      { label: "Multithreading", usedFor: "Healthcare batch processing" },
+      { label: "@Async", usedFor: "Healthcare batches and trading notifications" },
+      { label: "Streams API" },
+      { label: "Spring Scheduler" },
+      { label: "Kite Connect" },
+      { label: "100MS SDK" },
+      { label: "Razorpay" },
     ],
     supporting: [
-      { label: "Python ETL", icon: "python" },
-      { label: "Bash", icon: "bash" },
-      { label: "FCM V1", icon: "firebase" },
-      { label: "WhatsApp API", icon: "whatsapp" },
-      { label: "iText7", icon: "itext" },
-      { label: "YouTube Data API", icon: "youtube" },
+      { label: "Python ETL" },
+      { label: "Bash" },
+      { label: "FCM V1" },
+      { label: "WhatsApp API" },
+      { label: "iText7" },
+      { label: "YouTube Data API" },
     ],
   },
   {
     id: "cloud-devops-ui",
     title: "Cloud, DevOps & UI Basics",
-    icon: "cloud",
     core: [
-      { label: "AWS S3", key: true, icon: "amazons3" },
-      { label: "CI/CD Pipelines", key: true, icon: "cicd" },
-      { label: "Git & GitHub", icon: "git" },
-      { label: "Maven", icon: "maven" },
-      { label: "Linux CLI", icon: "linux" },
+      { label: "AWS S3", usedFor: "PDF invoices on the trading platform" },
+      { label: "CI/CD Pipelines" },
+      { label: "Git & GitHub" },
+      { label: "Maven" },
+      { label: "Linux CLI" },
     ],
     supporting: [
-      { label: "Swagger/OpenAPI", icon: "openapi" },
-      { label: "Postman", icon: "postman" },
-      { label: "Angular", icon: "angular" },
-      { label: "TypeScript", icon: "typescript" },
-      { label: "PrimeNG", icon: "primeng" },
-      { label: "HTML5", icon: "html5" },
-      { label: "SCSS", icon: "sass" },
+      { label: "Swagger/OpenAPI" },
+      { label: "Postman" },
+      { label: "Angular" },
+      { label: "TypeScript" },
+      { label: "PrimeNG" },
+      { label: "HTML5" },
+      { label: "SCSS" },
     ],
   },
 ];

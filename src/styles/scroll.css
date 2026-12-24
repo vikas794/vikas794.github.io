@@ -338,11 +338,9 @@ html.dark .statement-close {
   @media (prefers-reduced-motion: no-preference) {
     .section-head,
     .opinion-card,
-    .domain-card,
     .role-card,
     .atlas-card,
     .shipped-card,
-    .cert-card,
     .faq-item,
     .arch-case {
       animation: revealRise linear both;
@@ -372,7 +370,7 @@ html.dark .statement-close {
 
 @keyframes word-arrive {
   from {
-    opacity: 0.12;
+    opacity: 0.7;
     transform: translateY(0.3em);
   }
 }

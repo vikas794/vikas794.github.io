@@ -6,7 +6,7 @@ export interface Metric {
 
 export interface Decision {
   decision: string;
-  rejected: string[];
+  rejected?: string[];
   chosen: string;
 }
 
@@ -17,9 +17,10 @@ export interface CaseStudy {
   title: string;
   company: string;
   stack: string;
-  visual: "fanout" | "pipeline" | "query";
-  // The hero line this work belongs to; its colour follows.
-  line: "messages" | "data" | "all";
+  visual: "assistant" | "fanout" | "pipeline" | "query";
+  // What the work is about, in a word a recruiter knows.
+  topic: string;
+  tone: "orange" | "green" | "blue" | "white";
   metrics: Metric[];
   problem: string;
   constraints: string[];
@@ -29,29 +30,65 @@ export interface CaseStudy {
   codeNote: string;
   approach?: string[];
   verification?: string;
-  whatIdChange: string;
+  whatIdChange?: string;
 }
 
 export const caseStudies: CaseStudy[] = [
   {
+    id: "ask-your-data-assistant",
+    slug: "ask-your-data-assistant",
+    number: "01",
+    title: "An AI Assistant That Answers From PDFs and SQL",
+    company: "Client work",
+    stack: "Spring AI, Ollama, document search (RAG), Text-to-SQL, SSE",
+    visual: "assistant",
+    topic: "AI assistant",
+    tone: "orange",
+    metrics: [],
+    problem:
+      "The assistant answers plain-language questions from two sources: PDF documents and a SQL database. Letting a model write SQL is the risky part, so every query it writes must pass a validator before it reaches the database.",
+    constraints: [
+      "The model runs locally, through Ollama",
+      "Generated SQL may read data, never change it",
+      "The PDF index has to stay current",
+      "Replies appear while they are being written",
+    ],
+    decisions: [
+      { decision: "Model", chosen: "Spring AI with a model that runs locally on Ollama" },
+      { decision: "Documents", chosen: "PDFs indexed every night, with a hash check on each file" },
+      { decision: "SQL safety", chosen: "SELECT-only allow-list validator, with a repair loop for rejected queries" },
+      { decision: "Delivery", chosen: "Replies streamed to the browser over SSE" },
+    ],
+    code: `// The model writes the SQL; the validator decides whether it may run.
+String sql = assistant.writeSql(question);
+for (int attempt = 0; !validator.isAllowedSelect(sql); attempt++) {
+  if (attempt == MAX_REPAIRS) throw new QueryRejectedException();
+  sql = assistant.repairSql(question, sql);
+}
+return jdbcTemplate.queryForList(sql);`,
+    codeLanguage: "java",
+    codeNote: "Simplified illustration of the pattern; class and method names are generic.",
+  },
+  {
     id: "market-ticks-fanout",
     slug: "market-ticks-fanout",
-    number: "01",
+    number: "02",
     title: "Fanning Out Live Market Ticks From One Socket",
     company: "WEQ Technologies",
     stack: "Kite Connect, WebSocket (STOMP), Spring Scheduler, Razorpay, iText7, AWS S3",
     visual: "fanout",
-    line: "messages",
+    topic: "Trading",
+    tone: "green",
     metrics: [
       {
-        value: "1 → Thousands",
-        label: "Upstream socket → concurrent WebSocket sessions",
-        note: "Session count observed in production",
+        value: "1",
+        label: "Upstream Kite Connect socket",
+        note: "Orders and billing run on a separate path",
       },
       {
-        value: "STOMP",
-        label: "In-memory broker fan-out",
-        note: "Orders & billing sit on a separate lane",
+        value: "Thousands",
+        label: "Concurrent WebSocket sessions it feeds",
+        note: "Session count observed in production",
       },
     ],
     problem:
@@ -87,12 +124,13 @@ void onTick(Tick tick) {
   {
     id: "healthcare-backend-trust",
     slug: "healthcare-backend-trust",
-    number: "02",
+    number: "03",
     title: "Making a Healthcare Backend Fast Enough to Trust",
     company: "Medify Nexus",
     stack: "Java, Spring Security, JWT, Python ETL, Multithreading, @Async, MS SQL Server",
     visual: "pipeline",
-    line: "data",
+    topic: "Healthcare",
+    tone: "blue",
     metrics: [
       { value: "+30%", label: "API Throughput", note: "measured by the owner on the project" },
       { value: "−150ms", label: "Response Latency", note: "measured by the owner on the project" },
@@ -142,12 +180,13 @@ CompletableFuture.allOf(jobs.toArray(CompletableFuture[]::new)).join();`,
   {
     id: "sql-injection-surface",
     slug: "sql-injection-surface",
-    number: "03",
+    number: "04",
     title: "Closing the SQL Injection Surface Across a Live Codebase",
     company: "WEQ Technologies",
     stack: "Spring Security, RBAC, @PreAuthorize, Parameterized HQL/SQL",
     visual: "query",
-    line: "all",
+    topic: "Security",
+    tone: "white",
     metrics: [
       {
         value: "0",

@@ -72,15 +72,6 @@
   box-shadow: none;
 }
 
-/* Title comes first in the DOM; wide screens alternate the sides. */
-.case-study-body { order: 0; }
-
-@media (min-width: 961px) {
-  .case-study-visual { order: 1; }
-  .case-study-body { order: 2; }
-  .case-study--flip .case-study-body { order: 1; }
-  .case-study--flip .case-study-visual { order: 2; }
-}
 
 /* No boxes inside boxes: figures and constraints are type, not cards. */
 .case-study .metric {
@@ -103,33 +94,94 @@
   background: none;
 }
 
-/* Skills: rows, not a wall of chips. */
-.matrix-grid {
-  display: block;
-}
-
-.domain-card,
-.domain-card:nth-child(n) {
+/* Skills: each one next to the work that used it. */
+.skill-rows {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 4rem);
+  margin: 0;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.25rem 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border-light-strong);
+}
+
+.skill-row dt { font-weight: 800; }
+.skill-row dd { color: var(--text-secondary-light); font-size: var(--fs-small); line-height: 1.5; }
+.skills-more { margin-top: 1.75rem; }
+
+.skill-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
   gap: 0.75rem 2rem;
-  padding: 1.5rem 0;
-  border: 0;
-  border-top: 1px solid var(--border-light);
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
+  padding: 1.5rem 0 2rem;
+  border-top: 3px solid var(--text-primary-light);
 }
 
-.domain-head {
-  grid-row: span 2;
-  align-self: start;
-  padding: 0;
-  border: 0;
+.skill-area h3 { font-size: var(--fs-lead); }
+.skill-area .skill-row:first-child { border-top: 0; padding-top: 0; }
+.skill-area .skill-rows { grid-template-columns: minmax(0, 1fr); }
+.skill-also { margin-top: 0.75rem; color: var(--text-secondary-light); font-size: var(--fs-small); line-height: 1.6; }
+
+@media (max-width: 720px) {
+  .skill-area { grid-template-columns: minmax(0, 1fr); }
 }
 
-.domain-rest {
-  color: var(--text-secondary-light);
+/* Certificates: a plain list. */
+.cert-list { margin: 0; list-style: none; }
+
+.cert-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border-light-strong);
+}
+
+.cert-name { font-size: var(--fs-body); }
+.cert-issuer { color: var(--text-secondary-light); font-size: var(--fs-small); }
+
+@media (max-width: 640px) {
+  .cert-list li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* About: the person first. */
+.about { background: var(--bg-surface-light); }
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.about-text { max-width: 62ch; margin-bottom: 1rem; line-height: 1.65; }
+
+.about-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem 1.5rem;
+  max-width: 62ch;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--text-primary-light);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.about-facts dt { font-weight: 800; }
+
+.about-portrait { background: var(--board); }
+.about-portrait img { display: block; width: 100%; }
+
+@media (max-width: 760px) {
+  .about-layout { grid-template-columns: minmax(0, 1fr); }
+  .about-portrait { max-width: 20rem; }
 }
 
 .matrix-note {
@@ -214,14 +266,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .opinion-card,
   .shipped-card,
-  .cert-card,
   .role-card {
     transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
   }
 
   .opinion-card:hover,
   .shipped-card:hover,
-  .cert-card:hover,
   .role-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 22px 40px -24px var(--c-11161f-a35);
@@ -230,9 +280,7 @@
   @supports (animation-timeline: view()) {
     .section-head,
     .opinion-card,
-    .shipped-card,
-    .cert-card,
-    .domain-card {
+    .shipped-card {
       animation: station-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
@@ -242,17 +290,6 @@
   @keyframes station-in {
     from { translate: 0 28px; scale: 0.98; }
     to { translate: 0 0; scale: 1; }
-  }
-}
-
-@media (max-width: 720px) {
-  .domain-card,
-  .domain-card:nth-child(n) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .domain-head {
-    grid-row: auto;
   }
 }
 
@@ -294,35 +331,6 @@
   padding: 0.9rem;
   border-radius: 50%;
   border: 3px solid var(--on-dark-emerald);
-  color: var(--text-primary-dark);
-}
-
-/* Skill logos as flat platform signs. */
-.logo-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.logo-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  width: 7.5rem;
-  list-style: none;
-  text-align: center;
-  font-size: var(--fs-label);
-  font-weight: 700;
-}
-
-.logo-cube {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 68px;
-  height: 68px;
-  background: var(--band-ink);
   color: var(--text-primary-dark);
 }
 

@@ -14,7 +14,6 @@
   cursor: pointer;
 }
 .theme-toggle:hover { color: var(--text-primary-light); background: var(--c-0f172a-a6); }
-.nav-divider ~ .theme-toggle { margin-left: 0.35rem; }
 
 html.dark {
   color-scheme: dark;
@@ -39,8 +38,6 @@ html.dark .site-header { background: var(--c-0b1120-a88); border-bottom-color: v
 html.dark .theme-toggle:hover,
 html.dark .nav-link:hover { background: var(--c-f8fafc-a8); }
 html.dark .nav-link.is-active { background: var(--c-f8fafc-a12); }
-html.dark .route-pill:hover { background: var(--c-263041); border-color: var(--c-475569); }
-html.dark .route-pill.is-active,
 html.dark .mobile-pill.is-active,
 html.dark .mobile-pill-email,
 html.dark .mobile-menu[open] .menu-toggle { background: var(--c-e2e8f0); border-color: var(--c-e2e8f0); color: var(--c-0f172a); }
@@ -49,13 +46,11 @@ html.dark .resume-toolbar { background: var(--c-0b1120-a93); }
 html.dark .resume-head { border-bottom-color: var(--text-primary-light); }
 html.dark .hero-drawer { background: var(--c-131c2e-a80); }
 html.dark .opinion-label,
-html.dark .tier-supporting,
 html.dark .resume-role { background: var(--c-263041); }
 html.dark .resume-role,
 html.dark .shipped-icon,
 html.dark .resume-section-title { color: var(--text-primary-light); }
 
-html.dark .skill-chip .icon,
 html.dark .tech-chip .icon,
 html.dark .role-group-label,
 html.dark .resume-group-label { color: var(--text-secondary-light); }

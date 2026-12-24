@@ -10,7 +10,7 @@ export function FaqSection() {
           <SectionHeader
             id="faq-title"
             title="FAQ"
-            lede="The questions recruiters and hiring managers ask most, answered without marketing padding."
+            lede="Five things people ask before they hire me."
           />
           <div className="faq-intro-card">
             <p className="faq-intro-title">Still have a question?</p>

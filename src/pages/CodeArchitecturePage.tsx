@@ -19,7 +19,7 @@ export function CodeArchitecturePage() {
             The architecture behind the outcomes.
           </h1>
           <p className="arch-lede">
-            Expanded engineering notes for the three production case studies: full constraints,
+            Expanded engineering notes for the four case studies: full constraints,
             alternatives considered, chosen patterns, simplified code illustrations, the eight
             confirmed capabilities behind the platform work, and the personal project Atlas.
           </p>
@@ -64,7 +64,7 @@ export function CodeArchitecturePage() {
                   </div>
                 </header>
 
-                <MetricStrip title={study.title} metrics={study.metrics} />
+                {study.metrics.length > 0 ? <MetricStrip title={study.title} metrics={study.metrics} /> : null}
 
                 <div className="arch-case-grid">
                   <div className="arch-col">
@@ -78,17 +78,19 @@ export function CodeArchitecturePage() {
                       ))}
                     </ul>
 
-                    <h4 className="arch-label">Alternatives considered → chosen</h4>
+                    <h4 className="arch-label">Decisions</h4>
                     <div className="arch-decisions">
                       {study.decisions.map((decision) => (
                         <div className="arch-decision" key={decision.decision}>
                           <span className="decision-label">{decision.decision}</span>
                           <p className="arch-decision-chosen">{decision.chosen}</p>
-                          <ul className="arch-rejected">
-                            {decision.rejected.map((option) => (
-                              <li key={option}>Rejected: {option}</li>
-                            ))}
-                          </ul>
+                          {decision.rejected ? (
+                            <ul className="arch-rejected">
+                              {decision.rejected.map((option) => (
+                                <li key={option}>Rejected: {option}</li>
+                              ))}
+                            </ul>
+                          ) : null}
                         </div>
                       ))}
                     </div>
@@ -128,13 +130,15 @@ export function CodeArchitecturePage() {
                   <p className="code-note">{study.codeNote}</p>
                 </div>
 
-                <div className="next-block">
-                  <h5 className="next-label">
-                    <Icon name="spark" size={14} />
-                    What I&apos;d change next
-                  </h5>
-                  <p className="next-text">{study.whatIdChange}</p>
-                </div>
+                {study.whatIdChange ? (
+                  <div className="next-block">
+                    <h5 className="next-label">
+                      <Icon name="spark" size={14} />
+                      What I&apos;d change next
+                    </h5>
+                    <p className="next-text">{study.whatIdChange}</p>
+                  </div>
+                ) : null}
               </article>
             ))}
           </div>

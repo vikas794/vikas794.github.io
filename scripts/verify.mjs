@@ -409,7 +409,12 @@ async function testInteractions(browser, base) {
     `keyboard: visible focus ring on copy button (${JSON.stringify(focusRing)})`,
   );
 
-  // Query before/after tabs (CSS-only radio tabs).
+  // Query before/after: side by side on a wide card, CSS-only radio tabs on a narrow one.
+  check(
+    (await page.locator(".query-before").isVisible()) && (await page.locator(".query-after").isVisible()),
+    "query: both panels shown side by side at 1440",
+  );
+  await page.setViewportSize({ width: 700, height: 900 });
   const beforeVisible = await page.locator(".query-before").isVisible();
   const afterHidden = await page.locator(".query-after").isHidden();
   check(beforeVisible && afterHidden, "query tabs: Before shown, After hidden by default");
@@ -424,6 +429,7 @@ async function testInteractions(browser, base) {
   await page.waitForTimeout(120);
   check(await page.locator(".query-before").isVisible(), "query tabs: Before panel restored");
   check(await page.locator(".query-after").isHidden(), "query tabs: After panel hidden again");
+  await page.setViewportSize({ width: 1440, height: 900 });
 
   // Case study drawer opens and tracks its id.
   const firstDetails = page.locator("#case-studies details.case-drawer").first();
@@ -505,9 +511,9 @@ async function testInteractions(browser, base) {
   check((await page.locator("h1").textContent())?.includes("Vikas Jaiswal") === true, "navigation: résumé h1 rendered");
   await Promise.all([
     page.waitForNavigation({ waitUntil: "networkidle" }),
-    page.locator('.primary-nav a[href="/code-architecture/"]').click(),
+    page.locator('.footer-links a[href="/code-architecture/"]').click(),
   ]);
-  check(page.url().endsWith("/code-architecture/"), `navigation: header Architecture link loads /code-architecture/ (${page.url()})`);
+  check(page.url().endsWith("/code-architecture/"), `navigation: footer Architecture link loads /code-architecture/ (${page.url()})`);
   await page.goto(base + "/", { waitUntil: "networkidle" });
   await Promise.all([
     page.waitForNavigation({ waitUntil: "networkidle" }),
@@ -642,13 +648,13 @@ async function testPrintAndNoJs(browser, base) {
   check(noJsInfo.sections.length === 7, `no-JS: all home sections present (${noJsInfo.sections.length}/7)`);
   check(noJsInfo.before && noJsInfo.after, "no-JS: both query panels visible");
   check(noJsInfo.tabs === "none", "no-JS: query tabs hidden when JS is off");
-  check(noJsInfo.caseCount === 3, `no-JS: case studies (${noJsInfo.caseCount}) present`);
+  check(noJsInfo.caseCount === 4, `no-JS: case studies (${noJsInfo.caseCount}) present`);
   await noJsPage.goto(base + "/about/", { waitUntil: "load" });
   const noJsFaq = await noJsPage.evaluate(() => ({
     count: document.querySelectorAll("#faq details").length,
     text: document.querySelector("#faq details")?.textContent?.length ?? 0,
   }));
-  check(noJsFaq.count >= 14 && noJsFaq.text > 50, `no-JS: FAQ present on /about/ (${noJsFaq.count})`);
+  check(noJsFaq.count === 5 && noJsFaq.text > 50, `no-JS: FAQ present on /about/ (${noJsFaq.count})`);
   await noJsPage.goto(base + "/resume/", { waitUntil: "load" });
   const noJsResume = await noJsPage.evaluate(() => ({
     h1: document.querySelector("h1")?.textContent?.trim() ?? "",

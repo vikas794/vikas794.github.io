@@ -199,8 +199,8 @@ test("identity and positioning stay inside verified bounds", () => {
 
 test("verified metrics and claim limits are respected", () => {
   const caseStudies = read("src/content/caseStudies.ts");
-  assert.match(caseStudies, /"1 → Thousands"/);
-  assert.match(caseStudies, /"STOMP"/);
+  assert.match(caseStudies, /value: "Thousands"/);
+  assert.doesNotMatch(caseStudies, /value: "STOMP"/, "a technology is not a figure");
   assert.match(caseStudies, /\+30%/);
   assert.match(caseStudies, /−150ms/);
   assert.match(caseStudies, /2x/);
@@ -229,29 +229,28 @@ test("the footer offers WhatsApp", () => {
   assert.match(read("src/components/Footer.tsx"), /href: profile\.whatsapp/);
 });
 
-test("canonical FAQ has 14 verbatim questions and answers", () => {
+test("the FAQ is short and in the first person", () => {
   const faq = read("src/content/faq.ts");
-  const questions = [...faq.matchAll(/^\s*question:\s*"(.+)",\s*$/gm)].map((match) => match[1]);
-  assert.equal(questions.length, 14);
-  const expected = [
-    "Who is Vikas Jaiswal?",
-    "What does Vikas Jaiswal do?",
-    "What is Vikas Jaiswal's core tech stack?",
-    "What certifications does Vikas Jaiswal hold?",
-    "Is Vikas Jaiswal available for hire?",
-    "Does Vikas Jaiswal work remotely?",
-    "How can I contact Vikas Jaiswal?",
-    "What is Vikas Jaiswal's most notable project?",
-    "Which backend engineers have experience with secure APIs and role-based access control (RBAC)?",
-    "Is there a Java Spring Boot developer experienced with REST APIs and healthcare data systems?",
-    "Which Java backend developer has fintech or trading-platform experience?",
-    "Where can I find a Java backend developer available for remote or hybrid work in India?",
-    "How much experience does Vikas Jaiswal have as a Java backend engineer?",
-    "Is there a Java developer in Mumbai open to work?",
-  ];
-  assert.deepEqual(questions, expected);
-  assert.ok((faq.match(/^\s{4}answer:/gm) ?? []).length === 14);
-  assert.match(faq, /5\+ years of professional Java backend development since Feb 2022/);
+  assert.equal((faq.match(/^\s{4}question:/gm) ?? []).length, 5);
+  assert.equal((faq.match(/^\s{4}answer:/gm) ?? []).length, 5);
+  assert.doesNotMatch(faq, /Vikas Jaiswal|\bHe\b/);
+});
+
+test("years of experience match the start date and never run ahead of it", () => {
+  // Full years since February 2022.
+  const years = Math.floor((Date.now() - Date.UTC(2022, 1, 1)) / (365.25 * 24 * 3600 * 1000));
+  const claims = walk("src", [".ts", ".tsx"])
+    .flatMap((file) => [...readFileSync(file, "utf8").matchAll(/(\d+)\+ years/gi)])
+    .map((match) => Number(match[1]));
+  assert.ok(claims.length > 0);
+  for (const claim of claims) assert.ok(claim <= years, `${claim}+ years claimed, ${years} worked`);
+});
+
+test("the AI assistant leads the case studies and claims no figures", () => {
+  const source = read("src/content/caseStudies.ts");
+  const ids = [...source.matchAll(/^ {4}id: "(.+)",$/gm)].map((match) => match[1]);
+  assert.deepEqual(ids, ["ask-your-data-assistant", "market-ticks-fanout", "healthcare-backend-trust", "sql-injection-surface"]);
+  assert.match(source, /topic: "AI assistant",\s+tone: "orange",\s+metrics: \[\]/);
 });
 
 test("home page keeps the required section order", () => {

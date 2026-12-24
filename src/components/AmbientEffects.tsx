@@ -47,7 +47,7 @@ export function AmbientEffects() {
     }
 
     // 3. Easter egg for anyone who opens the console.
-    console.info("HTTP/1.1 200 OK\nX-Hiring: open\nPress Ctrl/Cmd+K to navigate.");
+    console.info("HTTP/1.1 200 OK\nX-Hiring: open");
 
     return () => cleanups.forEach((fn) => fn());
   }, []);

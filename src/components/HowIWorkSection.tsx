@@ -27,15 +27,13 @@ export function OpinionCards({ detailed = false }: { detailed?: boolean }) {
   );
 }
 
-export function HowIWorkSection({ level }: { level?: 1 | 2 }) {
+export function HowIWorkSection() {
   return (
     <section id="how-i-work" className="section how-i-work" aria-labelledby="how-i-work-title">
       <div className="container">
         <SectionHeader
           id="how-i-work-title"
-          level={level}
-          title="About Vikas Jaiswal"
-          lede="I am a Java Spring Boot backend developer in Mumbai. This page covers how I work, what I use, and the questions people ask before they hire me."
+          title="How I work"
         />
         <OpinionCards />
       </div>

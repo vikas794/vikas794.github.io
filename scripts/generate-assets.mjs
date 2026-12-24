@@ -116,7 +116,7 @@ function resumeHtml(port) {
         <h1>Vikas Jaiswal</h1>
         <div class="role">Java Spring Boot Backend Developer</div>
         <div class="chips">
-          <span class="chip accent">5+ Years</span>
+          <span class="chip accent">4+ Years</span>
           <span class="chip">Java 8–25</span>
           <span class="chip">Spring Boot</span>
           <span class="chip">Azure Certified (AZ-900, DP-900)</span>

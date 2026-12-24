@@ -115,9 +115,7 @@
   .profile-card,
   .role-card,
   .opinion-card,
-  .domain-card,
   .shipped-card,
-  .cert-card,
   .cap-card,
   .faq-item,
   .resume-sheet {
@@ -139,7 +137,6 @@
   }
 
   .case-study-visual,
-  .case-study-body,
   .arch-col {
     margin-bottom: 6pt;
   }
@@ -161,9 +158,7 @@
   }
 
   .opinions-grid,
-  .matrix-grid,
   .shipped-grid,
-  .cert-grid,
   .cap-grid,
   .faq-layout {
     display: block !important;

@@ -1,3 +1,4 @@
+import { capabilities } from "./capabilities";
 import type { IconName } from "./types";
 
 export interface ShippedItem {
@@ -6,7 +7,11 @@ export interface ShippedItem {
   icon: IconName;
 }
 
+// The other capabilities already have a case study of their own.
+const WITHOUT_CASE_STUDY = ["field-encryption", "rate-limiting", "location-check-in", "custom-fields", "reports-migrations"];
+
 export const alsoShipped: ShippedItem[] = [
+  ...capabilities.filter((capability) => WITHOUT_CASE_STUDY.includes(capability.id)),
   {
     title: "Multi-channel notifications",
     description: "FCM V1, WhatsApp Business (Aisensy), and SMTP behind an @Async hub.",
@@ -23,18 +28,8 @@ export const alsoShipped: ShippedItem[] = [
     icon: "youtube",
   },
   {
-    title: "GPS geofencing",
-    description: "Location-based attendance with boundary checks.",
-    icon: "mapPin",
-  },
-  {
     title: "iText7 to S3 invoicing",
     description: "Templated PDF payouts with GST stored on AWS S3.",
     icon: "itext",
-  },
-  {
-    title: "Java Time migration",
-    description: "30+ modules migrated to LocalDate / LocalDateTime with standardized IST handling.",
-    icon: "java",
   },
 ];

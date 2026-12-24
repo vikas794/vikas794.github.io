@@ -45,15 +45,12 @@
   flex: 1;
   display: flex;
   align-items: center;
-  width: 100%;
-  max-width: 1600px;
-  margin-inline: auto;
-  padding: clamp(1.5rem, 4svh, 3rem) clamp(1rem, 4vw, 4rem);
+  padding-block: clamp(1.5rem, 4svh, 3rem);
 }
 
 .hero-title {
   margin: 0.05em 0 -0.03em -0.045em;
-  font-size: min(15.8vw, 28svh, 256px);
+  font-size: min(15.4vw, 27svh, 220px);
   font-weight: 900;
   line-height: 0.82;
   letter-spacing: -0.045em;
@@ -66,6 +63,7 @@
 
 .hero-role {
   max-width: 34ch;
+  text-wrap: balance;
   font-size: clamp(1.25rem, 1.9vw, 1.65rem);
   font-weight: 800;
   line-height: 1.25;
@@ -73,6 +71,7 @@
 }
 
 .hero-sub {
+  max-width: 34rem;
   margin-top: 0.4rem;
   font-size: var(--fs-body);
   line-height: 1.5;
@@ -89,7 +88,7 @@
 .hero-portrait {
   position: absolute;
   z-index: 2;
-  right: max(1vw, calc((100vw - 1600px) / 2));
+  right: max(1vw, calc((100vw - var(--container)) / 2));
   bottom: calc(var(--track) * 2);
   pointer-events: none;
 }
@@ -97,7 +96,7 @@
 .hero-portrait img {
   display: block;
   width: auto;
-  height: min(74svh, 47vw, 760px);
+  height: min(74svh, 47vw, 660px);
 }
 
 /* ---- Lines and trains ---- */
@@ -147,9 +146,10 @@
   position: absolute;
   inset: 0 auto 4px 0;
   display: grid;
-  min-width: 8.5rem;
+  width: calc(max(var(--gutter), 50% - var(--container) / 2) + 7rem);
   overflow: clip;
-  padding-left: clamp(1rem, 4vw, 4rem);
+  /* Same left edge as every section. */
+  padding-left: max(var(--gutter), calc(50% - var(--container) / 2));
   background: var(--board-ink);
   color: var(--line);
   font-size: var(--fs-small);
@@ -228,15 +228,10 @@
     justify-content: center;
   }
   .hero-portrait img { height: min(76vw, 35svh); }
-  .line-sign { min-width: 6.75rem; }
+  .line-sign { width: 6.75rem; }
 }
 
 /* ---- Name board: header mark, page titles, 404 ---- */
-.header-inner {
-  max-width: 1600px;
-  padding-inline: clamp(1rem, 4vw, 4rem);
-}
-
 .brand {
   width: auto;
   min-width: 44px;
@@ -299,16 +294,17 @@
 
 .btn .icon { transition: translate 0.35s var(--ease-train); }
 
-.btn-primary { --fill: var(--board-ink); --fill-ink: #ffffff; box-shadow: none; }
-
-.hero .btn-primary,
-.contact-form-section .btn-primary {
-  --fill: var(--line-money);
-  --fill-ink: var(--board-ink);
-  border-color: var(--board-ink);
-  background-color: var(--board-ink);
-  color: #ffffff;
+/* Always-dark ground, whatever the theme. */
+.case-studies,
+.profile-card,
+.conversion {
+  --btn-main: var(--text-primary-dark);
+  --btn-main-ink: var(--board-ink);
 }
+
+/* Yellow on a yellow board would not show. */
+.hero .btn-primary,
+.contact-form-section .btn-primary { --fill: #ffffff; border-color: var(--board-ink); }
 
 .hero .btn-secondary { --fill: var(--board-ink); --fill-ink: #ffffff; }
 .hero .btn-ghost { --fill: var(--board-ink); --fill-ink: #ffffff; }
@@ -349,16 +345,6 @@ html.dark .nav-link.is-active { background: none; }
 .nav-link:focus-visible::after,
 .nav-link.is-active::after { transform: scaleX(1); }
 
-.palette-trigger {
-  background: linear-gradient(var(--board), var(--board)) 0 0 / 0% 100% no-repeat;
-  transition: background-size 0.35s var(--ease-train), color 0.2s ease, border-color 0.2s ease;
-}
-.palette-trigger:hover {
-  background-size: 100% 100%;
-  border-color: var(--board-ink);
-  color: var(--board-ink);
-}
-
 /* ---- One left edge on the architecture page ---- */
 .arch-hero .arch-hero-inner { max-width: calc(var(--container) + 2 * var(--gutter)); }
 
@@ -368,42 +354,21 @@ html.dark .nav-link.is-active { background: none; }
 
 /* ---- Lines on the page ---- */
 .case-study {
-  --line: var(--line-messages);
+  --line: var(--text-primary-dark);
   position: relative;
 }
 
-.case-study-data { --line: var(--line-data); }
-.case-study-all { --line: var(--text-primary-dark); }
+.case-study-orange { --line: var(--line-money); }
+.case-study-green { --line: var(--line-messages); }
+.case-study-blue { --line: var(--line-data); }
 
-/* Security work runs under every line, so its stop is an interchange. */
-.case-study.case-study-all::before {
-  height: 18px;
-  background: linear-gradient(
-    var(--line-money) 0 6px,
-    var(--line-data) 0 12px,
-    var(--line-messages) 0
-  );
-}
-.case-study.case-study-all::after { top: -3px; }
-
-.line-chip {
+.topic-chip {
   padding: 0.35rem 0.8rem 0.25rem;
   background: var(--line);
   color: var(--board-ink);
   font-size: var(--fs-small);
   font-weight: 800;
 }
-
-.case-more { margin-top: 0.5rem; background-color: var(--board); color: var(--board-ink); --fill: #ffffff; }
-
-.logo-board {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(6rem, 100% / 8), 1fr));
-  gap: 1.75rem 0.5rem;
-  margin: 0 0 2rem;
-  padding: 0;
-}
-.logo-board .logo-tile { width: auto; }
 
 .case-study::before,
 .case-study::after {
@@ -563,22 +528,6 @@ html.dark .nav-link.is-active { background: none; }
   box-shadow: none;
   transform: none;
 }
-
-/* A certificate is a small name board. */
-.cert-card,
-.cert-card:hover {
-  --text-primary-light: var(--board-ink);
-  --text-muted-light: #2b3140;
-  --ink-blue: var(--board-ink);
-  --focus-ring: var(--board-ink);
-  padding: 1.6rem 1.6rem 1rem;
-  border: 0;
-  background: var(--board);
-  box-shadow: inset 0 0 0 4px var(--board), inset 0 0 0 7px var(--board-ink);
-  color: var(--board-ink);
-}
-.cert-name { font-size: var(--fs-lead); font-weight: 800; }
-.cert-icon { border-radius: 0; background: var(--board-ink); color: #ffffff; }
 
 /* ---- Contact: the last stop is a board too ---- */
 .contact-steps li:not(:last-child)::before { background: var(--board-ink); }

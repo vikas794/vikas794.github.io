@@ -71,15 +71,15 @@
 
   --font-accent: "Instrument Serif", Georgia, serif;
 
-  /* Type scale: nothing on screen goes under 13px. */
+  /* Type scale: prose is 16px or more; 13px is for captions, labels and code. */
   --fs-label: 0.8125rem;
-  --fs-small: 0.9375rem;
+  --fs-small: 1rem;
   --fs-body: 1.0625rem;
   --fs-lead: 1.25rem;
   --fs-title: 1.75rem;
 
   /* Layout */
-  --container: 1160px;
+  --container: 1280px;
   --gutter: clamp(1rem, 4vw, 2rem);
   --header-h: 56px;
 
@@ -503,14 +503,9 @@ samp {
 }
 
 .btn-primary {
-  background: var(--accent-orange);
-  color: var(--c-1c0a03);
-  border-color: var(--c-d94a1a);
-  box-shadow: 0 8px 22px -12px var(--c-ff5c28-a75);
-}
-
-.btn-primary:hover {
-  background: var(--c-ff7447);
+  /* The one main button: ink on light ground, light on dark ground. */
+  background-color: var(--btn-main, var(--text-primary-light));
+  color: var(--btn-main-ink, var(--bg-surface-light));
 }
 
 .btn-secondary {
@@ -522,16 +517,6 @@ samp {
 .btn-secondary:hover {
   border-color: var(--c-94a3b8);
   background: var(--c-f1f5f9);
-}
-
-.btn-cyan {
-  background: var(--accent-cyan);
-  color: var(--c-062a2d);
-  border-color: var(--c-8fb4ff);
-}
-
-.btn-cyan:hover {
-  background: var(--c-8fb4ff);
 }
 
 .btn-ghost {
@@ -663,10 +648,9 @@ samp {
 
 .code-note {
   margin-top: 0.55rem;
-  font-size: var(--fs-label);
+  font-size: var(--fs-small);
   line-height: 1.5;
-  color: var(--on-dark-rose);
-  font-family: var(--font-mono);
+  color: var(--text-muted-dark);
 }
 
 /* Keyboard / code block */
