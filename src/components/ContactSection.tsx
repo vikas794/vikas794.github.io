@@ -12,6 +12,7 @@ import {
   type ContactErrors,
   type ContactValues,
 } from "../lib/contactForm";
+import { Icon } from "./Icon";
 import { SectionHeader } from "./SectionHeader";
 
 const ENDPOINT = "https://formspree.io/f/xaeeqrjg";
@@ -20,6 +21,13 @@ const FIELDS: Array<{ name: keyof ContactValues; label: string; type: string; au
   { name: "email", label: "Email", type: "email", autoComplete: "email" },
   { name: "message", label: "Message", type: "textarea", autoComplete: "off" },
 ];
+
+// What the visitor does, then what happens: the empty half beside the form.
+const STEPS = [
+  { icon: "fileText", title: "Describe the role", note: "Company, stack, remote or on-site" },
+  { icon: "mail", title: "Leave your email", note: "So the answer reaches you" },
+  { icon: "message", title: "I reply", note: "To every message" },
+] as const;
 
 export function ContactSection({ level }: { level?: 1 | 2 }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
@@ -84,12 +92,20 @@ export function ContactSection({ level }: { level?: 1 | 2 }) {
   return (
     <section id="message" className="section contact-form-section" aria-labelledby="message-title">
       <div className="container">
-        <SectionHeader
-          id="message-title"
-          level={level}
-          title="Send me a message"
-          lede={`Tell me about the role. ${profile.replyNote}`}
-        />
+        <div>
+          <SectionHeader id="message-title" level={level} title="Send me a message" lede="Hiring? Three fields, one minute." />
+          <ol className="contact-steps">
+            {STEPS.map((step) => (
+              <li key={step.title}>
+                <span className="contact-step-icon">
+                  <Icon name={step.icon} size={22} />
+                </span>
+                <strong>{step.title}</strong>
+                <span>{step.note}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
         {status === "sent" ? (
           <p className="contact-form" role="status">
             Thank you, your message was sent. You can also write to{" "}
@@ -113,7 +129,7 @@ export function ContactSection({ level }: { level?: 1 | 2 }) {
               return (
                 <div className="contact-field" key={name}>
                   <label htmlFor={props.id}>{label}</label>
-                  {type === "textarea" ? <textarea rows={6} {...props} /> : <input type={type} {...props} />}
+                  {type === "textarea" ? <textarea rows={6} placeholder="Role, company, remote or on-site, and when to talk" {...props} /> : <input type={type} {...props} />}
                   {fieldErrors[name] ? (
                     <p className="contact-error" id={`contact-${name}-error`}>
                       {fieldErrors[name]}
