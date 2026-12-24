@@ -84,7 +84,7 @@ jobs:
           done
           test -f dist/media/portrait-day-640.avif
           test -f dist/media/portrait-day-640.webp
-          test -f dist/fonts/inter-latin-wght-normal.woff2
+          test -f dist/fonts/overpass-latin-wght-normal.woff2
           test -f dist/fonts/jetbrains-mono-400_700-normal.woff2
           test ! -e dist/fonts/archivo-100_900-normal.woff2
           test ! -e dist/media/footer-fan-dark.svg
