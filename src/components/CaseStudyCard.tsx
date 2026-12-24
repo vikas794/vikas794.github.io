@@ -4,7 +4,6 @@ import { trackEvent } from "../lib/analytics";
 import { CaseStudyVisual } from "./CaseStudyVisual";
 import { CodeBlock } from "./CodeBlock";
 import { Icon } from "./Icon";
-import { MetricValue } from "./MetricValue";
 
 export function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
   const flip = index % 2 === 1;
@@ -26,24 +25,7 @@ export function CaseStudyCard({ study, index }: { study: CaseStudy; index: numbe
           {study.title}
         </h3>
         <p className="case-stack">{study.stack}</p>
-        <details className="drawer case-drawer" onToggle={handleToggle}>
-          <summary className="drawer-summary">
-            <span>
-              Problem, decisions and code
-            </span>
-            <Icon name="chevronDown" size={18} />
-          </summary>
-          <div className="drawer-body case-drawer-body">
         <p className="case-problem">{study.problem}</p>
-
-        <div className="case-block">
-          <h4 className="case-block-label">Constraints</h4>
-          <ul className="case-constraints">
-            {study.constraints.map((constraint) => (
-              <li key={constraint}>{constraint}</li>
-            ))}
-          </ul>
-        </div>
 
         <div className="case-block">
           <h4 className="case-block-label">Architectural decisions</h4>
@@ -56,6 +38,23 @@ export function CaseStudyCard({ study, index }: { study: CaseStudy; index: numbe
                   Over: {decision.optionA}; {decision.optionB}
                 </span>
               </li>
+            ))}
+          </ul>
+        </div>
+
+        <details className="drawer case-drawer" onToggle={handleToggle}>
+          <summary className="drawer-summary">
+            <span>
+              Constraints, code and next steps
+            </span>
+            <Icon name="chevronDown" size={18} />
+          </summary>
+          <div className="drawer-body case-drawer-body">
+        <div className="case-block">
+          <h4 className="case-block-label">Constraints</h4>
+          <ul className="case-constraints">
+            {study.constraints.map((constraint) => (
+              <li key={constraint}>{constraint}</li>
             ))}
           </ul>
         </div>
@@ -104,7 +103,7 @@ export function CaseStudyCard({ study, index }: { study: CaseStudy; index: numbe
         <ul className="metric-strip" aria-label={`Verified outcomes for ${study.title}`}>
           {study.metrics.slice(0, 3).map((metric) => (
             <li className="metric" key={metric.label}>
-              <MetricValue className="metric-value" value={metric.value} />
+              <span className="metric-value">{metric.value}</span>
               <span className="metric-label">{metric.label}</span>
               <span className="metric-note">{metric.note}</span>
             </li>

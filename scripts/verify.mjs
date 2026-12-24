@@ -485,14 +485,14 @@ async function testInteractions(browser, base) {
     "analytics: email_copy fired with copied=true",
   );
 
-  await page.locator('#contact a[href^="https://wa.me"]').click();
+  await page.locator('#contact a[href^="https://www.linkedin.com"]').click();
   await page.waitForTimeout(120);
   const eventsAfterChannel = await pushEvents(page);
   check(
     eventsAfterChannel.some(
-      (event) => event.name === "event" && event.params === "contact_channel_click" && event.data?.channel === "whatsapp",
+      (event) => event.name === "event" && event.params === "contact_channel_click" && event.data?.channel === "linkedin",
     ),
-    "analytics: contact_channel_click fired with whatsapp",
+    "analytics: contact_channel_click fired with linkedin",
   );
 
   // Route navigation by real link click.
@@ -629,7 +629,7 @@ async function testPrintAndNoJs(browser, base) {
       before: visible(before),
       after: visible(after),
       tabs: getComputedStyle(document.querySelector(".query-tabs")).display,
-      sections: ["case-studies", "how-i-work", "capabilities", "experience", "atlas", "also-shipped", "certifications", "message", "contact"].filter(
+      sections: ["case-studies", "capabilities", "experience", "atlas", "certifications", "message", "contact"].filter(
         (id) => document.getElementById(id) !== null,
       ),
       caseCount: document.querySelectorAll("#case-studies article.case-study").length,
@@ -639,7 +639,7 @@ async function testPrintAndNoJs(browser, base) {
   check(noJsInfo.h1.length > 10, `no-JS: hero heading readable (${noJsInfo.h1})`);
   check(/Overpass/i.test(noJsInfo.bodyFont), "no-JS: stylesheet applied");
   check(noJsInfo.bodyText > 4000, `no-JS: substantial prerendered copy (${noJsInfo.bodyText} chars)`);
-  check(noJsInfo.sections.length === 9, `no-JS: all home sections present (${noJsInfo.sections.length}/9)`);
+  check(noJsInfo.sections.length === 7, `no-JS: all home sections present (${noJsInfo.sections.length}/7)`);
   check(noJsInfo.before && noJsInfo.after, "no-JS: both query panels visible");
   check(noJsInfo.tabs === "none", "no-JS: query tabs hidden when JS is off");
   check(noJsInfo.caseCount === 3, `no-JS: case studies (${noJsInfo.caseCount}) present`);

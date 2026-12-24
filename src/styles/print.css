@@ -90,22 +90,6 @@
     break-inside: avoid;
   }
 
-  .hero-foot {
-    display: block !important;
-    margin-top: 8pt !important;
-    padding-top: 6pt !important;
-  }
-
-  .hero-foot-meta {
-    margin-top: 6pt !important;
-  }
-
-  .hero-stats {
-    border-top: 1px solid var(--c-999999) !important;
-    margin-top: 8pt !important;
-    padding-top: 6pt !important;
-  }
-
   /* Force every collapsible drawer and FAQ item open */
   details::details-content {
     content-visibility: visible !important;

@@ -44,7 +44,6 @@ export function CommandPalette() {
   const items = useMemo<PaletteItem[]>(() => {
     const sections: Array<[string, string]> = [
       ["case-studies", "Case studies"],
-      ["how-i-work", "How I work"],
       ["capabilities", "Capabilities"],
       ["experience", "Experience"],
       ["atlas", "Atlas"],
@@ -66,6 +65,8 @@ export function CommandPalette() {
         preview: study.metrics.map((metric) => `${metric.value} ${metric.label}`),
         run: () => goSection(study.id),
       })),
+      // Not on the home page: lives on /about/.
+      { id: "s-how-i-work", group: "Sections", label: "How I work", run: () => go("/about/#how-i-work") },
       ...["Projects", "Experience", "About", "Contact"].map((label) => ({
         id: `p-${label.toLowerCase()}`,
         group: "Pages",

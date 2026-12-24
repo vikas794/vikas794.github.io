@@ -73,6 +73,6 @@ export const faqs: FaqItem[] = [
   {
     question: "Is there a Java developer in Mumbai open to work?",
     answer:
-      "Yes. Vikas Jaiswal is a Java Spring Boot backend developer based in Mumbai (Santacruz), with 5+ years of experience. He is open to backend engineering roles, remote, hybrid or on-site. Email: vikasjaiswal794@gmail.com.",
+      "Yes. Vikas Jaiswal is a Java Spring Boot backend developer based in Mumbai, with 5+ years of experience. He is open to backend engineering roles, remote, hybrid or on-site. Email: vikasjaiswal794@gmail.com.",
   },
 ];

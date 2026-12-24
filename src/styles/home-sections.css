@@ -33,12 +33,6 @@
   margin-bottom: 0.15rem;
 }
 
-.opinion-number {
-  font-size: var(--fs-label);
-  font-weight: 700;
-  color: var(--ink-orange);
-}
-
 .opinion-label {
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
@@ -1044,10 +1038,6 @@
     max-width: 560px;
   }
 
-  .hero-foot-meta {
-    grid-template-columns: 1fr;
-  }
-
   .case-study {
     grid-template-columns: 1fr;
   }
@@ -1091,18 +1081,6 @@
 }
 
 @media (max-width: 680px) {
-  .hero-stats {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-  }
-
-  .hero-stats div {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
   .opinions-grid,
   .matrix-grid,
   .shipped-grid,

@@ -7,7 +7,7 @@ export function OpinionCards({ detailed = false }: { detailed?: boolean }) {
       {opinions.map((opinion) => (
         <article className="opinion-card" key={opinion.number}>
           <div className="opinion-top">
-            <span className="opinion-number mono">{opinion.number}</span>
+            
             <span className="opinion-label">{opinion.label}</span>
           </div>
           <h3 className="opinion-title">{opinion.title}</h3>

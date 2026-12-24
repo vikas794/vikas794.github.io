@@ -28,7 +28,7 @@
 .hero-grid {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
@@ -171,54 +171,6 @@
 }
 
 /* Below-the-fold verified highlights and the How I Work drawer */
-.hero-foot {
-  position: relative;
-  margin-top: clamp(2.5rem, 6vw, 4.25rem);
-  padding-top: clamp(1.5rem, 3vw, 2.25rem);
-  border-top: 1px solid var(--border-light);
-}
-
-.hero-foot-meta {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  align-items: start;
-}
-
-.hero-stats {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0;
-  border-top: none;
-}
-
-.hero-stats div {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.hero-stats dt {
-  font-size: var(--fs-label);
-  line-height: 1.45;
-  color: var(--text-muted-light);
-}
-
-.hero-stats dd {
-  font-size: var(--fs-small);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary-light);
-  white-space: nowrap;
-}
-
 .hero-drawer {
   margin-top: 0;
   max-width: none;

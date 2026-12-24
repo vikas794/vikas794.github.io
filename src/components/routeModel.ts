@@ -1,4 +1,4 @@
-// One layout for both hero pictures, so the SVG fallback and the 3D scene match.
+// Layout of the hero drawing.
 // Units are world units: x runs along the routes, z across them.
 export const ROUTES = [
   { id: "money", label: "Money", color: "#ff6b35", z: -2.2 },

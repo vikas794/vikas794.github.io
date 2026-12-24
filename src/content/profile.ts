@@ -12,12 +12,11 @@ export const profile = {
     "My work lives where nobody looks until it breaks: transaction boundaries, auth checks, query plans, retry behaviour. I like it there.",
   summary:
     "Java Spring Boot Backend Developer with 5+ years (since Feb 2022) building secure, scalable backend systems in Java and Spring Boot across FinTech, Healthcare, EdTech, and Logistics.",
-  location: "Santacruz, Mumbai 400055, Maharashtra, India",
+  location: "Mumbai, Maharashtra, India",
   locationShort: "Mumbai, India",
   email: "vikasjaiswal794@gmail.com",
   phone: "+91 82915 19911",
   phoneHref: "tel:+918291519911",
-  whatsapp: "https://wa.me/918291519911",
   linkedin: "https://www.linkedin.com/in/vikasjaiswall/",
   linkedinDisplay: "linkedin.com/in/vikasjaiswall",
   github: "https://github.com/vikas794",

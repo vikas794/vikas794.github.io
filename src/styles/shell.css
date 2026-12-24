@@ -152,6 +152,34 @@
   color: var(--c-f8fafc);
 }
 
+@media (max-width: 22em) {
+  .header-inner,
+  .header-mobile-actions {
+    gap: 0.2rem;
+  }
+
+  .mobile-pill {
+    padding: 0 0.4rem;
+  }
+
+  .atlas-link {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-pill-email {
+    min-width: 44px;
+  }
+
+  .mobile-pill-email span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 .mobile-menu {
   position: relative;
 }

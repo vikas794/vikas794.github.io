@@ -138,7 +138,7 @@ test("old media and font assets are removed", () => {
 test("stack constraints: React + Vite + vanilla CSS only", () => {
   const pkg = JSON.parse(read("package.json"));
   const deps = Object.keys(pkg.dependencies ?? {}).sort();
-  assert.deepEqual(deps, ["lucide-react", "react", "react-dom", "three"]);
+  assert.deepEqual(deps, ["lucide-react", "react", "react-dom"]);
   const devDeps = Object.keys(pkg.devDependencies ?? {});
   for (const blocked of ["astro", "next", "tailwindcss", "simple-icons", "@astrojs/react"]) {
     assert.equal(devDeps.includes(blocked), false, `${blocked} must not be a dependency`);
@@ -238,11 +238,9 @@ test("home page keeps the required section order", () => {
   const markers = [
     "<HeroSection />",
     "<CaseStudiesSection />",
-    "<HowIWorkSection />",
     "<CapabilityMatrix />",
     "<ExperienceSection />",
     "<AtlasSection />",
-    "<AlsoShippedSection />",
     "<CertificationsSection />",
     "<ContactSection />",
   ];

@@ -1,20 +1,4 @@
-import { useEffect, useRef, useState } from "react";
 import { GATE_X, ROUTES, TOKENS_PER_ROUTE, TRACK_FROM, TRACK_TO } from "./routeModel";
-
-interface NetworkHints {
-  connection?: { saveData?: boolean; effectiveType?: string };
-  deviceMemory?: number;
-}
-
-// The 3D scene is an extra download, so it is skipped on data saver, slow
-// networks, weak devices and reduced motion. The SVG below stays in that case.
-function canAfford3D(): boolean {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  const { connection, deviceMemory } = navigator as Navigator & NetworkHints;
-  if (connection?.saveData || /(^|-)(2g|3g)$/.test(connection?.effectiveType ?? "")) return false;
-  if ((deviceMemory ?? 8) < 4) return false;
-  return Boolean(document.createElement("canvas").getContext("webgl2"));
-}
 
 const iso = (x: number, z: number, y = 0): [number, number] => [240 + (x - z) * 25, 150 + (x + z) * 12.5 - y * 28];
 const path = (points: Array<[number, number]>) => `M${points.map((p) => p.join(" ")).join("L")}`;
@@ -38,39 +22,10 @@ function StaticMachine() {
 }
 
 export function RouteMachine() {
-  const host = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState<"static" | "live">("static");
-
-  useEffect(() => {
-    const element = host.current;
-    if (!element || !canAfford3D()) return;
-    let cancelled = false;
-    let dispose: (() => void) | undefined;
-    // After first paint, so the page is readable before the scene downloads.
-    const timer = window.setTimeout(() => {
-      import("./heroThree")
-        .then(({ mountHero }) => {
-          if (cancelled) return;
-          dispose = mountHero(element);
-          setView("live");
-        })
-        .catch(() => {
-          // No WebGL or the chunk failed to load: the SVG is already showing.
-        });
-    }, 300);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-      dispose?.();
-      setView("static");
-    };
-  }, []);
-
   return (
-    <figure className="route-machine" data-view={view}>
+    <figure className="route-machine">
       <div
         className="route-stage"
-        ref={host}
         role="img"
         aria-label="Three routes, money, data and messages, passing through one security gate."
       >

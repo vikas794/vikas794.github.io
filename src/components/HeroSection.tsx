@@ -30,7 +30,7 @@ export function HeroSection() {
         <div className="hero-copy">
           <p className="hero-credential">
             <span>
-              Azure-Certified Java Backend Developer, open to Remote, Hybrid &amp; On-site Roles (Mumbai)
+              Azure-certified, based in Mumbai, open to remote or on-site
             </span>
           </p>
 
@@ -79,24 +79,6 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="container hero-foot">
-        <div className="hero-foot-meta">
-          <dl className="hero-stats" aria-label="Verified highlights">
-            <div>
-              <dt>Production Java since</dt>
-              <dd className="mono">Feb 2022, 5+ yrs</dd>
-            </div>
-            <div>
-              <dt>Multi-tenant modules hardened</dt>
-              <dd className="mono">30+</dd>
-            </div>
-            <div>
-              <dt>Concurrent live sessions fanned out</dt>
-              <dd className="mono">1 socket → 1000s</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
     </section>
   );
 }

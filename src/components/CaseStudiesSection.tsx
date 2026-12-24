@@ -9,7 +9,7 @@ export function CaseStudiesSection({ level }: { level?: 1 | 2 }) {
         <SectionHeader
           id="case-studies-title"
           level={level}
-          title="Three systems where the bottleneck lost."
+          title="Three production problems I fixed"
         />
 
         <div className="case-study-list">

@@ -16,14 +16,6 @@ interface ChannelLink {
 
 const CHANNELS: ChannelLink[] = [
   {
-    label: "WhatsApp / Phone",
-    value: profile.phone,
-    href: profile.whatsapp,
-    icon: "whatsapp",
-    channel: "whatsapp",
-    external: true,
-  },
-  {
     label: "LinkedIn",
     value: profile.linkedinDisplay,
     href: profile.linkedin,
@@ -63,8 +55,8 @@ export function Footer({ route }: { route: RouteId }) {
       <div className="container conversion-inner">
         <div className="conversion-top">
           {route === "home" || route === "contact" ? (
-            <h2 id="contact-title" className="conversion-short">
-              Or reach me directly
+            <h2 id="contact-title" className="sr-only">
+              Direct contact
             </h2>
           ) : (
           <div className="conversion-copy">

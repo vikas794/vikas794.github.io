@@ -131,7 +131,6 @@ export function personSchema() {
       "@type": "PostalAddress",
       addressLocality: "Mumbai",
       addressRegion: "Maharashtra",
-      postalCode: "400055",
       addressCountry: "IN",
     },
     sameAs: [profile.github, profile.linkedin, profile.x, profile.telegram],
