@@ -250,7 +250,7 @@ test("home page keeps the required section order", () => {
 test("workflows are rewritten for the new routes and checks", () => {
   const deploy = read(".github/workflows/deploy.yml");
   assert.match(deploy, /node-version: 24/);
-  assert.match(deploy, /version: 9/);
+  assert.match(read("package.json"), /"packageManager": "pnpm@9\./);
   assert.match(deploy, /pnpm run build/);
   assert.match(deploy, /pnpm run lint/);
   assert.match(deploy, /pnpm run test/);
