@@ -30,7 +30,7 @@ export const profile = {
   resumePath: "/assets/Vikas_Jaiswal_JavaBackendDeveloper.pdf",
   resumeFilename: "Vikas_Jaiswal_JavaBackendDeveloper.pdf",
   availability: "Open to Java backend engineering roles (remote, hybrid, or on-site; based in Mumbai)",
-  availabilityShort: "Available for Java Backend Roles (Remote / Hybrid / On-site • Mumbai)",
+  availabilityShort: "Available for Java Backend Roles (Remote / Hybrid / On-site, Mumbai)",
   replyNote: "I reply to every message.",
   languages: "English, Hindi",
   experienceYears: "5+",

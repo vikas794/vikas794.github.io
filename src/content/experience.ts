@@ -18,7 +18,7 @@ export const experiences: ExperienceRole[] = [
   {
     period: "Jul 2025 – Present",
     role: "Software Developer",
-    company: "WEQ Technologies · Mumbai",
+    company: "WEQ Technologies, Mumbai",
     current: true,
     context:
       "Live algo-trading platform for retail traders featuring Zerodha Kite Connect market data and order execution, real-time WebSocket ticks, wallet billing, and payout invoicing.",
@@ -64,7 +64,7 @@ export const experiences: ExperienceRole[] = [
   {
     period: "Jan 2024 – Jul 2025",
     role: "Database Engineer & Backend Developer",
-    company: "Medify Nexus · Mumbai",
+    company: "Medify Nexus, Mumbai",
     current: false,
     context:
       "Healthcare data platform handling sensitive health records with JWT-secured REST APIs for partner integrations, Python ETL ingestion, and MS SQL Server reporting.",
@@ -105,7 +105,7 @@ export const experiences: ExperienceRole[] = [
   {
     period: "Feb 2022 – Jan 2024",
     role: "Associate Software Engineer",
-    company: "Wipro Pvt Ltd · Mumbai",
+    company: "Wipro Pvt Ltd, Mumbai",
     current: false,
     context:
       "Enterprise backend services delivered across the full SDLC in Agile sprints, with REST APIs backed by Hibernate and tuned SQL.",

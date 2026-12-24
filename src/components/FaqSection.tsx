@@ -9,7 +9,6 @@ export function FaqSection() {
         <div className="faq-intro">
           <SectionHeader
             id="faq-title"
-            eyebrow="09 — Straight answers"
             title="FAQ"
             lede="The questions recruiters and hiring managers ask most, answered without marketing padding."
           />

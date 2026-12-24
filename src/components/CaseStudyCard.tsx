@@ -21,30 +21,19 @@ export function CaseStudyCard({ study, index }: { study: CaseStudy; index: numbe
       className={`case-study${flip ? " case-study--flip" : ""}`}
       aria-labelledby={`${study.id}-title`}
     >
-      <div className="case-study-visual">
-        <div className="case-kicker">
-          <span className="case-number">Case Study {study.number}</span>
-          <span className="company-chip">{study.company}</span>
-        </div>
-
-        <CaseStudyVisual study={study} />
-
-        <ul className="metric-strip" aria-label={`Verified outcomes for ${study.title}`}>
-          {study.metrics.map((metric) => (
-            <li className="metric" key={metric.label}>
-              <MetricValue className="metric-value" value={metric.value} />
-              <span className="metric-label">{metric.label}</span>
-              <span className="metric-note">{metric.note}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
       <div className="case-study-body">
         <h3 id={`${study.id}-title`} className="case-title">
           {study.title}
         </h3>
         <p className="case-stack">{study.stack}</p>
+        <details className="drawer case-drawer" onToggle={handleToggle}>
+          <summary className="drawer-summary">
+            <span>
+              Problem, decisions and code
+            </span>
+            <Icon name="chevronDown" size={18} />
+          </summary>
+          <div className="drawer-body case-drawer-body">
         <p className="case-problem">{study.problem}</p>
 
         <div className="case-block">
@@ -64,22 +53,13 @@ export function CaseStudyCard({ study, index }: { study: CaseStudy; index: numbe
                 <span className="decision-label">{decision.decision}</span>
                 <span className="decision-chosen">{decision.chosen}</span>
                 <span className="decision-alts">
-                  Over: {decision.optionA} · {decision.optionB}
+                  Over: {decision.optionA}; {decision.optionB}
                 </span>
               </li>
             ))}
           </ul>
         </div>
 
-        <details className="drawer case-drawer" onToggle={handleToggle}>
-          <summary className="drawer-summary">
-            <span>
-              <span className="drawer-summary-kicker">Architecture drawer</span>
-              Code, execution flow &amp; what I&apos;d change
-            </span>
-            <Icon name="chevronDown" size={18} />
-          </summary>
-          <div className="drawer-body case-drawer-body">
             {study.approach ? (
               <div>
                 <h5 className="drawer-heading">5-step execution flow</h5>
@@ -112,6 +92,24 @@ export function CaseStudyCard({ study, index }: { study: CaseStudy; index: numbe
             </div>
           </div>
         </details>
+      </div>
+
+      <div className="case-study-visual">
+        <div className="case-kicker">
+          <span className="company-chip">{study.company}</span>
+        </div>
+
+        <CaseStudyVisual study={study} />
+
+        <ul className="metric-strip" aria-label={`Verified outcomes for ${study.title}`}>
+          {study.metrics.slice(0, 3).map((metric) => (
+            <li className="metric" key={metric.label}>
+              <MetricValue className="metric-value" value={metric.value} />
+              <span className="metric-label">{metric.label}</span>
+              <span className="metric-note">{metric.note}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </article>
   );

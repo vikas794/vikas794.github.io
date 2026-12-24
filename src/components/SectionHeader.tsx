@@ -2,13 +2,11 @@ import type { ReactNode } from "react";
 
 export function SectionHeader({
   id,
-  eyebrow,
   title,
   lede,
   level = 2,
 }: {
   id?: string;
-  eyebrow: string;
   title: ReactNode;
   lede?: ReactNode;
   level?: 1 | 2;
@@ -16,7 +14,6 @@ export function SectionHeader({
   const Heading = level === 1 ? "h1" : "h2";
   return (
     <div className="section-head">
-      {level === 1 ? null : <p className="eyebrow">{eyebrow}</p>}
       <Heading id={id} className="section-title">
         {title}
       </Heading>

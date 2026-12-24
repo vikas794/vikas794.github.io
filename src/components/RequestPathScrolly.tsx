@@ -82,7 +82,6 @@ export function RequestPathScrolly() {
     >
       <div className="container">
         <div className="section-head">
-          <p className="eyebrow">Architecture map</p>
           <h2 id="arch-request-path-title" className="section-title">
             How a request moves through the system
           </h2>

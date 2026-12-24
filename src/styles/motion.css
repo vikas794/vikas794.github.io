@@ -88,7 +88,7 @@
 
   .pulse-dot,
   .live-dot {
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    box-shadow: 0 0 0 4px var(--c-10b981-a18);
   }
 
   .lane-rail {

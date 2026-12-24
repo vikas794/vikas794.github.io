@@ -12,9 +12,7 @@ export function CertificationsSection() {
       <div className="container">
         <SectionHeader
           id="certifications-title"
-          eyebrow="08 — Verified credentials"
           title="Certifications"
-          lede="Three credentials, each linked to its public verification page. Azure is the cloud I am certified on; AWS S3 and Parameter Store are tools I have used in production."
         />
 
         <ul className="cert-grid">

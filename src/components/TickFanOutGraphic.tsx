@@ -39,7 +39,7 @@ export function TickFanOutGraphic() {
         </desc>
         <defs>
           <marker id="fanout-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 9 5 L 0 9 z" fill="#5CE1E6" />
+            <path d="M 0 1 L 9 5 L 0 9 z" fill="#8fb4ff" />
           </marker>
           <pattern id="fanout-dots" width="16" height="16" patternUnits="userSpaceOnUse">
             <circle cx="1.5" cy="1.5" r="1" fill="#334155" />
@@ -58,7 +58,7 @@ export function TickFanOutGraphic() {
         <path className="flow-dash flow-cyan" d="M120 137 H146" />
 
         <g>
-          <rect x="152" y="96" width="126" height="82" rx="14" fill="#0F172A" stroke="#5CE1E6" strokeOpacity="0.6" strokeWidth="1.5" />
+          <rect x="152" y="96" width="126" height="82" rx="14" fill="#0F172A" stroke="#8fb4ff" strokeOpacity="0.6" strokeWidth="1.5" />
           <text x="165" y="126" className="svg-title svg-title-sm">STOMP Broker</text>
           <text x="165" y="145" className="svg-sub">In-memory</text>
           <text x="165" y="160" className="svg-sub">fan-out</text>

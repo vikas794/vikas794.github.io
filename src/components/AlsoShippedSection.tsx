@@ -8,9 +8,7 @@ export function AlsoShippedSection() {
       <div className="container">
         <SectionHeader
           id="also-shipped-title"
-          eyebrow="07 — Also shipped"
           title="Other production work worth naming"
-          lede="Smaller deliveries that shipped alongside the three case studies — each one a real integration, migration, or hardening task."
         />
 
         <ul className="shipped-grid">
@@ -21,7 +19,10 @@ export function AlsoShippedSection() {
               </span>
               <div>
                 <h3>{item.title}</h3>
-                <p>{item.description}</p>
+                <details className="more">
+                  <summary>Details</summary>
+                  <p>{item.description}</p>
+                </details>
               </div>
             </li>
           ))}

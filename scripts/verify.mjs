@@ -227,8 +227,8 @@ async function testRoutes(browser, base) {
       check(image.loaded, `${route.name}: image ${image.src} loaded`);
     }
     check(info.fontsLoaded === "loaded", `${route.name}: document fonts loaded`);
-    check(/Inter/i.test(info.bodyFont), `${route.name}: Inter font applied (${info.bodyFont})`);
-    check(info.preloads.some((href) => href.includes("inter")), `${route.name}: Inter font preloaded`);
+    check(/Overpass/i.test(info.bodyFont), `${route.name}: Overpass font applied (${info.bodyFont})`);
+    check(info.preloads.some((href) => href.includes("overpass")), `${route.name}: Overpass font preloaded`);
 
     const external = requests.filter((url) => !url.startsWith(base) && !url.startsWith("data:") && !url.startsWith("blob:"));
     const allowedExternal = external.filter(
@@ -637,7 +637,7 @@ async function testPrintAndNoJs(browser, base) {
   });
   check(!/\bjs\b/.test(noJsInfo.htmlClass), `no-JS: html has no js class (${noJsInfo.htmlClass})`);
   check(noJsInfo.h1.length > 10, `no-JS: hero heading readable (${noJsInfo.h1})`);
-  check(/Inter/i.test(noJsInfo.bodyFont), "no-JS: stylesheet applied");
+  check(/Overpass/i.test(noJsInfo.bodyFont), "no-JS: stylesheet applied");
   check(noJsInfo.bodyText > 4000, `no-JS: substantial prerendered copy (${noJsInfo.bodyText} chars)`);
   check(noJsInfo.sections.length === 9, `no-JS: all home sections present (${noJsInfo.sections.length}/9)`);
   check(noJsInfo.before && noJsInfo.after, "no-JS: both query panels visible");
@@ -669,7 +669,7 @@ async function testPrintAndNoJs(browser, base) {
     };
     const flow = styleOf(".flow-dash");
     const branch = styleOf(".fan-branch-flow");
-    const rail = styleOf(".lane-rail");
+    const rail = styleOf(".sheets-done");
     const btn = styleOf(".btn");
     const panelBefore = styleOf(".query-before");
     const panelAfter = styleOf(".query-after");

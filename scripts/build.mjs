@@ -64,7 +64,7 @@ function buildHtml({ route, routeMeta, html, entry, cssFiles }) {
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-400_700-normal.woff2" as="font" type="font/woff2" crossorigin />
 ${cssLinks}
     <link rel="modulepreload" href="/${entryFile}" crossorigin />
@@ -151,7 +151,7 @@ async function main() {
     "assets/og-architecture-preview.png",
     "media/portrait-day-640.avif",
     "media/portrait-day-640.webp",
-    "fonts/inter-latin-wght-normal.woff2",
+    "fonts/overpass-latin-wght-normal.woff2",
     "fonts/jetbrains-mono-400_700-normal.woff2",
   ];
   for (const file of required) {

@@ -22,7 +22,7 @@ export function AtlasCard() {
             <Icon name="users" size={14} />
             {atlas.badge}
           </span>
-          <span className="atlas-note mono">Solo build · no performance metrics claimed</span>
+          <span className="atlas-note mono">Solo build, no performance metrics claimed</span>
         </div>
 
         <h3 className="atlas-title" id="atlas-title">
@@ -30,8 +30,11 @@ export function AtlasCard() {
           <span className="atlas-subtitle">AI content-analysis app for technical learning</span>
         </h3>
 
+        <details className="more">
+          <summary>What it does</summary>
         <p className="atlas-text">{atlas.overview}</p>
         <p className="atlas-text atlas-text-muted">{atlas.architecture}</p>
+        </details>
 
         <ul className="atlas-stack" aria-label="Atlas personal project stack">
           {atlas.stack.map((item) => (
@@ -63,12 +66,7 @@ export function AtlasCard() {
       <div className="atlas-side">
         <div className="endpoint-panel">
           <div className="endpoint-head">
-            <span className="endpoint-dots" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
-            <span className="endpoint-title mono">FastAPI · typed endpoints</span>
+            <span className="endpoint-title mono">Typed FastAPI endpoints</span>
           </div>
           <ul className="endpoint-list">
             {atlas.endpoints.map((endpoint) => (
@@ -96,9 +94,7 @@ export function AtlasSection() {
       <div className="container">
         <SectionHeader
           id="atlas-section-title"
-          eyebrow="06 — Personal work"
           title="Atlas: learning how AI systems fit together"
-          lede="A solo-built project, clearly separate from client work. It is where I practise typed API design beyond the day job."
         />
         <AtlasCard />
       </div>

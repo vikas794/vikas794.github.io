@@ -9,9 +9,7 @@ export function CaseStudiesSection({ level }: { level?: 1 | 2 }) {
         <SectionHeader
           id="case-studies-title"
           level={level}
-          eyebrow="02 — Production proof"
           title="Three systems where the bottleneck lost."
-          lede="Each case study pairs the visual flow with verified outcomes and the trade-offs behind them. Open a drawer for code, execution flow, and what I would change next."
         />
 
         <div className="case-study-list">

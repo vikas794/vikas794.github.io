@@ -11,7 +11,10 @@ export function OpinionCards({ detailed = false }: { detailed?: boolean }) {
             <span className="opinion-label">{opinion.label}</span>
           </div>
           <h3 className="opinion-title">{opinion.title}</h3>
-          <p className="opinion-text">{opinion.text}</p>
+          <details className="more">
+            <summary>Why</summary>
+            <p className="opinion-text">{opinion.text}</p>
+          </details>
           {detailed ? (
             <p className="opinion-short">
               <span className="mono">In one line:</span> {opinion.short}
@@ -30,9 +33,7 @@ export function HowIWorkSection({ level }: { level?: 1 | 2 }) {
         <SectionHeader
           id="how-i-work-title"
           level={level}
-          eyebrow="03 — Engineering judgment"
           title="How I work"
-          lede="Four opinions that decide how I write code, review pull requests, and choose what not to build."
         />
         <OpinionCards />
       </div>

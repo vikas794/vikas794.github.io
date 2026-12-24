@@ -1,3 +1,4 @@
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: custom (route map) · hero: stage · nav: edge links · footer: contact block */
 @import "./tokens.css";
 @import "./shell.css";
 @import "./home-hero.css";
@@ -7,4 +8,5 @@
 @import "./polish.css";
 @import "./motion.css";
 @import "./theme.css";
+@import "./redesign.css";
 @import "./print.css";

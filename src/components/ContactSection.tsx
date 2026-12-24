@@ -87,7 +87,6 @@ export function ContactSection({ level }: { level?: 1 | 2 }) {
         <SectionHeader
           id="message-title"
           level={level}
-          eyebrow="Contact"
           title="Send me a message"
           lede={`Tell me about the role. ${profile.replyNote}`}
         />

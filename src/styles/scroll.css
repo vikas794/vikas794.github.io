@@ -15,7 +15,7 @@
       inset: 0 0 auto 0;
       height: 2px;
       z-index: 120;
-      background: linear-gradient(90deg, #ff5c28 0%, #5ce1e6 52%, #8aaeff 100%);
+      background: var(--route-money);
       transform-origin: 0 50%;
       pointer-events: none;
       animation: scrollProgressGrow linear both;
@@ -54,7 +54,7 @@ html:not(.js) .section-rail {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 3px;
+    gap: 4px;
     transform: translateY(-50%);
   }
 
@@ -75,16 +75,20 @@ html:not(.js) .section-rail {
     border-radius: 999px;
     border: 1px solid var(--border-light);
     background: var(--bg-surface-light);
-    font-size: 0.68rem;
+    font-size: var(--fs-label);
     font-weight: 600;
     line-height: 1.4;
     white-space: nowrap;
-    opacity: 0;
-    transform: translateX(6px);
     transition:
       opacity 0.18s ease,
       transform 0.18s var(--ease-out);
     pointer-events: none;
+  }
+
+  /* Hidden until hover only where the script runs. */
+  .js .section-rail-label {
+    opacity: 0;
+    transform: translateX(6px);
   }
 
   .section-rail-dot {
@@ -100,9 +104,9 @@ html:not(.js) .section-rail {
       background-color 0.18s ease;
   }
 
-  .section-rail-link:hover .section-rail-label,
-  .section-rail-link:focus-visible .section-rail-label,
-  .section-rail-link.is-active .section-rail-label {
+  .js .section-rail-link:hover .section-rail-label,
+  .js .section-rail-link:focus-visible .section-rail-label,
+  .js .section-rail-link.is-active .section-rail-label {
     opacity: 1;
     transform: none;
   }
@@ -150,7 +154,7 @@ html:not(.js) .section-rail {
   font-size: clamp(2rem, 5.1vw, 4.5rem);
   line-height: 1.05;
   letter-spacing: -0.05em;
-  font-weight: 720;
+  font-weight: 700;
   color: var(--text-primary-light);
 }
 
@@ -159,7 +163,7 @@ html:not(.js) .section-rail {
   font-size: clamp(2rem, 5.1vw, 4.5rem);
   line-height: 1.05;
   letter-spacing: -0.05em;
-  font-weight: 720;
+  font-weight: 700;
   color: var(--ink-orange);
 }
 
@@ -195,8 +199,8 @@ html.dark .statement-close {
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-slate);
   background:
-    radial-gradient(420px 240px at 8% 0%, rgba(92, 225, 230, 0.12), transparent 65%),
-    linear-gradient(160deg, #1e293b 0%, #162033 100%);
+    radial-gradient(420px 240px at 8% 0%, var(--c-8fb4ff-a12), transparent 65%),
+    linear-gradient(160deg, var(--c-1e293b) 0%, var(--c-162033) 100%);
   color: var(--text-primary-dark);
   box-shadow: var(--shadow-slate);
 }
@@ -211,9 +215,9 @@ html.dark .statement-close {
   align-items: center;
   gap: 0.7rem;
   padding: 0.78rem 0.85rem;
-  border-radius: 13px;
-  border: 1px solid #334155;
-  background: rgba(15, 23, 42, 0.78);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--c-334155);
+  background: var(--c-0f172a-a78);
   transition:
     border-color 0.22s ease,
     background-color 0.22s ease,
@@ -221,13 +225,13 @@ html.dark .statement-close {
 }
 
 .scrolly-node[data-state="active"] {
-  border-color: rgba(92, 225, 230, 0.75);
-  background: rgba(30, 41, 59, 0.96);
-  box-shadow: 0 0 0 1px rgba(92, 225, 230, 0.18), 0 16px 36px -22px rgba(92, 225, 230, 0.55);
+  border-color: var(--c-8fb4ff-a75);
+  background: var(--c-1e293b-a96);
+  box-shadow: 0 0 0 1px var(--c-8fb4ff-a18), 0 16px 36px -22px var(--c-8fb4ff-a55);
 }
 
 .scrolly-node[data-state="passed"] {
-  border-color: rgba(52, 211, 153, 0.42);
+  border-color: var(--c-34d399-a42);
 }
 
 .scrolly-node-icon {
@@ -237,16 +241,16 @@ html.dark .statement-close {
   width: 36px;
   height: 36px;
   flex: none;
-  border-radius: 10px;
-  border: 1px solid rgba(92, 225, 230, 0.28);
-  background: rgba(92, 225, 230, 0.1);
-  color: #a5f3fc;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--c-8fb4ff-a28);
+  background: var(--c-8fb4ff-a10);
+  color: var(--c-a5f3fc);
 }
 
 .scrolly-node[data-state="passed"] .scrolly-node-icon {
-  border-color: rgba(52, 211, 153, 0.32);
-  background: rgba(16, 185, 129, 0.12);
-  color: #6ee7b7;
+  border-color: var(--c-34d399-a32);
+  background: var(--c-10b981-a12);
+  color: var(--c-6ee7b7);
 }
 
 .scrolly-node-copy {
@@ -257,17 +261,17 @@ html.dark .statement-close {
 }
 
 .scrolly-node-title {
-  font-size: 0.9rem;
-  font-weight: 650;
+  font-size: var(--fs-small);
+  font-weight: 600;
   line-height: 1.25;
-  color: #f8fafc;
+  color: var(--c-f8fafc);
 }
 
 .scrolly-node-sub {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
   line-height: 1.4;
-  color: #94a3b8;
+  color: var(--c-94a3b8);
 }
 
 .scrolly-node-dot {
@@ -276,17 +280,17 @@ html.dark .statement-close {
   margin-left: auto;
   flex: none;
   border-radius: 50%;
-  background: #475569;
+  background: var(--c-475569);
   transition: background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .scrolly-node[data-state="active"] .scrolly-node-dot {
-  background: #5ce1e6;
-  box-shadow: 0 0 0 5px rgba(92, 225, 230, 0.16);
+  background: var(--c-8fb4ff);
+  box-shadow: 0 0 0 5px var(--c-8fb4ff-a16);
 }
 
 .scrolly-node[data-state="passed"] .scrolly-node-dot {
-  background: #34d399;
+  background: var(--c-34d399);
 }
 
 .scrolly-connector {
@@ -295,13 +299,13 @@ html.dark .statement-close {
   width: 2px;
   height: 34px;
   margin-left: 1.45rem;
-  background: #334155;
+  background: var(--c-334155);
   overflow: hidden;
 }
 
 .scrolly-connector[data-state="active"],
 .scrolly-connector[data-state="passed"] {
-  background: rgba(92, 225, 230, 0.3);
+  background: var(--c-8fb4ff-a30);
 }
 
 .scrolly-packet {
@@ -311,7 +315,7 @@ html.dark .statement-close {
   width: 2px;
   height: 9px;
   border-radius: 999px;
-  background: #5ce1e6;
+  background: var(--c-8fb4ff);
   opacity: 0;
 }
 
@@ -347,7 +351,7 @@ html.dark .statement-close {
   min-height: 44vh;
   justify-content: center;
   padding: clamp(1.1rem, 2.4vw, 1.6rem);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
   background: var(--bg-surface-light);
   transition:
@@ -358,7 +362,7 @@ html.dark .statement-close {
 
 .scrolly-step.is-active {
   border-color: var(--border-light-strong);
-  box-shadow: 0 24px 55px -40px rgba(15, 23, 42, 0.55);
+  box-shadow: 0 24px 55px -40px var(--c-0f172a-a55);
 }
 
 .scrolly-step-title {
@@ -366,22 +370,21 @@ html.dark .statement-close {
   align-items: baseline;
   gap: 0.65rem;
   font-size: clamp(1.25rem, 2.1vw, 1.55rem);
-  font-weight: 720;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
   color: var(--text-primary-light);
 }
 
 .scrolly-step-index {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
   font-weight: 700;
-  letter-spacing: 0.06em;
   color: var(--ink-cyan);
 }
 
 .scrolly-step-text {
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
   line-height: 1.65;
   color: var(--text-secondary-light);
 }
@@ -400,8 +403,8 @@ html.dark .statement-close {
   border-radius: 999px;
   border: 1px solid var(--border-light);
   background: var(--bg-canvas);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
   line-height: 1.45;
   color: var(--text-secondary-light);
 }
@@ -506,14 +509,14 @@ html.dark .statement-close {
 
   .statement-band {
     padding-block: 8pt !important;
-    border-top: 1px solid #999999 !important;
+    border-top: 1px solid var(--c-999999) !important;
   }
 
   .statement-main,
   .statement-close {
     font-size: 16pt !important;
     line-height: 1.2 !important;
-    color: #000000 !important;
+    color: var(--ink-print) !important;
     transform: none !important;
   }
 }

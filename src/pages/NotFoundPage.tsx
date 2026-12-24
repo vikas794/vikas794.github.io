@@ -2,7 +2,6 @@ export function NotFoundPage() {
   return (
     <main id="main" tabIndex={-1} className="not-found">
       <div className="container not-found-inner">
-        <p className="eyebrow">404 — Not in the ledger</p>
         <p className="not-found-code mono" aria-hidden="true">
           404
         </p>

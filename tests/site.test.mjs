@@ -113,7 +113,7 @@ test("old media and font assets are removed", () => {
   for (const kept of [
     "public/media/portrait-day-640.avif",
     "public/media/portrait-day-640.webp",
-    "public/fonts/inter-latin-wght-normal.woff2",
+    "public/fonts/overpass-latin-wght-normal.woff2",
     "public/fonts/jetbrains-mono-400_700-normal.woff2",
     "public/favicon.svg",
     "public/favicon.ico",
@@ -138,7 +138,7 @@ test("old media and font assets are removed", () => {
 test("stack constraints: React + Vite + vanilla CSS only", () => {
   const pkg = JSON.parse(read("package.json"));
   const deps = Object.keys(pkg.dependencies ?? {}).sort();
-  assert.deepEqual(deps, ["lucide-react", "react", "react-dom"]);
+  assert.deepEqual(deps, ["lucide-react", "react", "react-dom", "three"]);
   const devDeps = Object.keys(pkg.devDependencies ?? {});
   for (const blocked of ["astro", "next", "tailwindcss", "simple-icons", "@astrojs/react"]) {
     assert.equal(devDeps.includes(blocked), false, `${blocked} must not be a dependency`);

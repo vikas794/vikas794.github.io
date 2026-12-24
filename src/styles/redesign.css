@@ -1,0 +1,518 @@
+/* Transit map redesign: hierarchy, rhythm and the three route colours.
+   Money = orange, data = blue, messages = green. Orange also means "act". */
+:root {
+  --route-money: #ff5a1f;
+  --route-data: #2f6bff;
+  --route-messages: #0f9d6c;
+  --band-ink: #11161f;
+}
+
+/* Accent voice: one italic serif, only on the headline words and the closer. */
+.hero-hl,
+.statement-close {
+  letter-spacing: 0;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero-hl {
+  padding-inline: 0.02em;
+  font-size: 1.1em;
+  line-height: 0.95;
+  background: none;
+  color: var(--token-color);
+}
+
+html.dark .hero-hl-orange { --token-color: var(--c-ff8a5c); }
+html.dark .hero-hl-blue { --token-color: var(--c-8fb4ff); }
+html.dark .hero-hl-emerald { --token-color: var(--c-3fd39b); }
+
+/* The rail becomes one thin line in each route colour. */
+.hero-token-rail {
+  height: 4px;
+  background: var(--token-color);
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+}
+
+.statement-close {
+  letter-spacing: 0;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  display: block;
+  margin-top: 0.3em;
+  color: var(--ink-orange);
+}
+
+/* Rhythm: no hairlines; sections separate by space and by changing ground. */
+.section + .section {
+  border-top: 0;
+}
+
+.section {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.how-i-work,
+.experience,
+.also-shipped {
+  background: var(--bg-surface-light);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+.section-head {
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/* Case studies: one full-width ink band, not dark slabs floating on white. */
+.case-studies {
+  background: var(--band-ink);
+}
+
+.case-studies .section-title {
+  color: var(--text-primary-dark);
+}
+
+.case-studies .section-lede {
+  color: var(--text-secondary-dark);
+}
+
+.case-study-list {
+  gap: 0;
+}
+
+.case-study {
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+  border: 0;
+  border-top: 2px solid var(--route-money);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.case-study:nth-child(2) { border-top-color: var(--route-data); }
+.case-study:nth-child(3) { border-top-color: var(--route-messages); }
+
+/* Title comes first in the DOM; wide screens alternate the sides. */
+.case-study-body { order: 0; }
+
+@media (min-width: 961px) {
+  .case-study-visual { order: 1; }
+  .case-study-body { order: 2; }
+  .case-study--flip .case-study-body { order: 1; }
+  .case-study--flip .case-study-visual { order: 2; }
+}
+
+/* No boxes inside boxes: figures and constraints are type, not cards. */
+.case-study .metric {
+  padding: 0.75rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--border-slate);
+  border-radius: 0;
+  background: none;
+}
+
+.case-study .case-constraints {
+  display: block;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.case-study .case-constraints li {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Skills: rows, not a wall of chips. */
+.matrix-grid {
+  display: block;
+}
+
+.domain-card,
+.domain-card:nth-child(n) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 0.75rem 2rem;
+  padding: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--border-light);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.domain-head {
+  grid-row: span 2;
+  align-self: start;
+  padding: 0;
+  border: 0;
+}
+
+.domain-rest {
+  color: var(--text-secondary-light);
+}
+
+.matrix-note {
+  margin-top: 1rem;
+}
+
+/* Contact: heading on the left, form on the right, then a short footer. */
+@media (min-width: 861px) {
+  .contact-form-section > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-form-section .contact-form {
+    max-width: none;
+  }
+}
+
+.conversion-short {
+  align-self: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+/* Architecture walkthrough: cards sized to their text. */
+.scrolly-step {
+  min-height: 30vh;
+}
+
+/* Page progress drawn as the three routes, and stations on the section rail. */
+.scroll-progress {
+  background: linear-gradient(90deg, var(--route-money), var(--route-data), var(--route-messages));
+  height: 4px;
+}
+
+@media (min-width: 1360px) {
+  .section-rail {
+    right: 22px;
+    gap: 12px;
+  }
+
+  .section-rail::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    right: 6px;
+    width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(var(--route-money), var(--route-data), var(--route-messages));
+  }
+
+  .section-rail-dot {
+    position: relative;
+    width: 11px;
+    height: 11px;
+    opacity: 1;
+    border: 3px solid var(--text-muted-light);
+    background: var(--bg-surface-light);
+  }
+}
+
+/* Cards lift on hover; content is never hidden while waiting for it. */
+@media (prefers-reduced-motion: no-preference) {
+  .opinion-card,
+  .shipped-card,
+  .cert-card,
+  .role-card {
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+  }
+
+  .opinion-card:hover,
+  .shipped-card:hover,
+  .cert-card:hover,
+  .role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 40px -24px var(--c-11161f-a35);
+  }
+
+  @supports (animation-timeline: view()) {
+    .section-head,
+    .opinion-card,
+    .shipped-card,
+    .cert-card,
+    .domain-card {
+      animation: station-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+
+  @keyframes station-in {
+    from { translate: 0 28px; scale: 0.98; }
+    to { translate: 0 0; scale: 1; }
+  }
+}
+
+@media (max-width: 720px) {
+  .domain-card,
+  .domain-card:nth-child(n) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .domain-head {
+    grid-row: auto;
+  }
+}
+
+/* ---- Visual-first pass ---- */
+.route-machine {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--band-ink);
+}
+
+.route-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.route-stage > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.route-machine[data-view="live"] .route-svg { visibility: hidden; }
+.route-bed { fill: var(--border-slate); }
+.route-gate { fill: none; stroke: var(--text-primary-dark); stroke-width: 7; }
+
+.route-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding: 0.9rem 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary-dark);
+}
+
+.route-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.route-key::before {
+  content: "";
+  width: 1.4rem;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--route-money);
+}
+
+.route-key-data::before { background: var(--route-data); }
+.route-key-messages::before { background: var(--route-messages); }
+
+.route-note {
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--text-muted-dark);
+}
+
+.arch-sim {
+  max-width: 640px;
+  padding-top: 3rem;
+}
+
+/* Words on demand. */
+.more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-study .metric-value { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+.opinion-title { font-size: var(--fs-title); }
+
+/* The same reports, one lane against two. */
+.race { display: grid; gap: 1.5rem; margin-bottom: 1.25rem; }
+.race-label { margin: 0 0 0.6rem; font-weight: 700; color: var(--text-primary-dark); }
+.sheets { display: grid; }
+.sheets > div {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Filled column by column, so two reports land together and the row is half as long. */
+.race-parallel .sheets { width: calc(50% - 4px); }
+.race-parallel .sheets > div {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+}
+
+.sheet {
+  aspect-ratio: 3 / 4;
+  border: 2px dashed var(--border-slate);
+  border-radius: 4px;
+}
+
+.sheets-done .sheet {
+  border: 0;
+  background:
+    linear-gradient(var(--band-ink) 0 0) 50% 30% / 60% 3px no-repeat,
+    linear-gradient(var(--band-ink) 0 0) 50% 50% / 60% 3px no-repeat,
+    linear-gradient(var(--band-ink) 0 0) 35% 70% / 30% 3px no-repeat,
+    var(--on-dark-blue);
+}
+
+.race-parallel .sheets-done .sheet { background-color: var(--on-dark-emerald); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .race-serial .sheets-done { animation: race-serial var(--race-time, 6s) steps(8) infinite; }
+  .race-parallel .sheets-done { animation: race-parallel var(--race-time, 6s) steps(4) infinite; }
+
+  @keyframes race-serial {
+    from { clip-path: inset(0 100% 0 0); }
+    90%, to { clip-path: inset(0); }
+  }
+
+  @keyframes race-parallel {
+    from { clip-path: inset(0 100% 0 0); }
+    45%, to { clip-path: inset(0); }
+  }
+}
+
+/* Injection stopped at the lock. */
+.lock-strip {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  text-align: center;
+  font-size: var(--fs-lead);
+}
+
+.lock-bad { color: var(--on-dark-rose); text-decoration: line-through; }
+.lock-good { color: var(--on-dark-emerald); }
+
+.lock-badge {
+  display: inline-flex;
+  padding: 0.9rem;
+  border-radius: 50%;
+  border: 3px solid var(--on-dark-emerald);
+  color: var(--text-primary-dark);
+}
+
+/* Career as a metro line. */
+.station-line {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 2.5rem;
+  list-style: none;
+}
+
+.station {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2.4rem 1rem 0 0;
+  border-top: 6px solid var(--route-data);
+}
+
+.station::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 6px solid var(--route-data);
+  border-radius: 50%;
+  background: var(--bg-surface-light);
+}
+
+.station.is-current::before {
+  border-color: var(--route-money);
+  background: var(--route-money);
+}
+
+.station-year { font-weight: 700; color: var(--text-muted-light); }
+.station-name { font-size: var(--fs-title); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.station-role { color: var(--text-secondary-light); }
+
+/* Skill logos as solid tiles that turn. */
+.logo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  perspective: 700px;
+}
+
+.logo-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 7.5rem;
+  list-style: none;
+  text-align: center;
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+
+.logo-cube {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-lg);
+  background: var(--band-ink);
+  color: var(--text-primary-dark);
+  box-shadow: 6px 6px 0 var(--route-data);
+  transform: rotateX(14deg) rotateY(-18deg);
+}
+
+.domain-card:nth-child(odd) .logo-cube { box-shadow: 6px 6px 0 var(--route-messages); }
+.domain-card:first-child .logo-cube { box-shadow: 6px 6px 0 var(--route-money); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-cube { animation: tile-turn 5s ease-in-out infinite alternate; }
+  .logo-tile:nth-child(2n) .logo-cube { animation-delay: -2.5s; }
+
+  @keyframes tile-turn {
+    from { transform: rotateX(14deg) rotateY(-24deg); }
+    to { transform: rotateX(8deg) rotateY(24deg); }
+  }
+}
+
+@media (max-width: 720px) {
+  .station-line { grid-template-columns: minmax(0, 1fr); }
+  .station {
+    padding: 0 0 1.75rem 2rem;
+    border-top: 0;
+    border-left: 6px solid var(--route-data);
+  }
+  .station::before { top: 0; left: -17px; }
+  .route-note { margin-left: 0; }
+}
+
+.more > summary { min-width: 44px; justify-content: center; }

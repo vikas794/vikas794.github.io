@@ -62,19 +62,21 @@ export function Footer({ route }: { route: RouteId }) {
     <footer className="conversion" id="contact" aria-labelledby="contact-title">
       <div className="container conversion-inner">
         <div className="conversion-top">
+          {route === "home" || route === "contact" ? (
+            <h2 id="contact-title" className="conversion-short">
+              Or reach me directly
+            </h2>
+          ) : (
           <div className="conversion-copy">
-            <p className="eyebrow eyebrow-dark">
-              <span className="pulse-dot" aria-hidden="true" />
-              Contact &amp; availability
-            </p>
             <h2 id="contact-title">
               Available for Java Backend Roles{" "}
-              <span className="conversion-sub">(Remote / Hybrid / On-site • Mumbai)</span>
+              <span className="conversion-sub">(Remote, hybrid or on-site, Mumbai)</span>
             </h2>
             <p className="conversion-lede">
               {profile.replyNote} Tell me what you are building and where the backend hurts.
             </p>
           </div>
+          )}
           <CopyEmailButton />
         </div>
 
@@ -125,18 +127,15 @@ export function Footer({ route }: { route: RouteId }) {
 
         <div className="footer-bottom">
           <p>
-            © 2026 {profile.name} · {profile.role} · Mumbai, India
+            © 2026 {profile.name}, {profile.role}, Mumbai
           </p>
           <p className="footer-links">
             <a href="/">Home</a>
-            <span aria-hidden="true">·</span>
             <a href="/resume/">Résumé</a>
-            <span aria-hidden="true">·</span>
             <a href="/code-architecture/">Code &amp; Architecture</a>
             {route === "home" ? (
               <>
-                <span aria-hidden="true">·</span>
-                <a href="#hero">Back to top</a>
+                    <a href="#hero">Back to top</a>
               </>
             ) : null}
           </p>

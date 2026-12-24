@@ -1,8 +1,7 @@
 import { Fragment, type CSSProperties } from "react";
 import { profile } from "../content/profile";
-import { opinions } from "../content/howIWork";
 import { trackEvent } from "../lib/analytics";
-import { HeroRequestSimulation } from "./HeroRequestSimulation";
+import { RouteMachine } from "./RouteMachine";
 import { Icon } from "./Icon";
 
 interface HeroWord {
@@ -30,9 +29,8 @@ export function HeroSection() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="hero-credential">
-            <span className="pulse-dot" aria-hidden="true" />
             <span>
-              Azure-Certified Java Backend Developer • Open to Remote, Hybrid &amp; On-site Roles (Mumbai)
+              Azure-Certified Java Backend Developer, open to Remote, Hybrid &amp; On-site Roles (Mumbai)
             </span>
           </p>
 
@@ -77,14 +75,7 @@ export function HeroSection() {
         </div>
 
         <div className="hero-visual">
-          <HeroRequestSimulation />
-          <div className="hero-visual-foot">
-            <span className="mono">Request path</span>
-            <span className="hero-visual-arrow" aria-hidden="true">
-              →
-            </span>
-            <span>Ingress, JWT, async work and persistence — the four places backends actually break.</span>
-          </div>
+          <RouteMachine />
         </div>
       </div>
 
@@ -93,7 +84,7 @@ export function HeroSection() {
           <dl className="hero-stats" aria-label="Verified highlights">
             <div>
               <dt>Production Java since</dt>
-              <dd className="mono">Feb 2022 · 5+ yrs</dd>
+              <dd className="mono">Feb 2022, 5+ yrs</dd>
             </div>
             <div>
               <dt>Multi-tenant modules hardened</dt>
@@ -104,29 +95,6 @@ export function HeroSection() {
               <dd className="mono">1 socket → 1000s</dd>
             </div>
           </dl>
-
-          <details className="drawer hero-drawer">
-            <summary className="drawer-summary">
-              <span>How I Work &amp; Architecture Philosophy</span>
-              <Icon name="chevronDown" size={18} />
-            </summary>
-            <div className="drawer-body hero-drawer-body">
-              <ol className="hero-drawer-list">
-                {opinions.map((opinion) => (
-                  <li key={opinion.number}>
-                    <span className="hero-drawer-num mono">{opinion.number}</span>
-                    <span>
-                      <strong>{opinion.title}.</strong> {opinion.short}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <a className="text-link text-link-dark" href="/code-architecture/">
-                Read the full architecture ledger
-                <Icon name="arrowUpRight" size={16} />
-              </a>
-            </div>
-          </details>
         </div>
       </div>
     </section>

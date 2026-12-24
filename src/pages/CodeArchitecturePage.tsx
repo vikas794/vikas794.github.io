@@ -1,3 +1,4 @@
+import { HeroRequestSimulation } from "../components/HeroRequestSimulation";
 import { caseStudies } from "../content/caseStudies";
 import { capabilities } from "../content/capabilities";
 import { AtlasCard } from "../components/AtlasSection";
@@ -13,7 +14,6 @@ export function CodeArchitecturePage() {
     <main id="main" tabIndex={-1} className="page-architecture">
       <section className="arch-hero" aria-labelledby="arch-hero-title">
         <div className="container arch-hero-inner">
-          <p className="eyebrow eyebrow-on-dark">Code &amp; System Architecture</p>
           <h1 id="arch-hero-title" className="arch-title">
             The architecture behind the outcomes.
           </h1>
@@ -32,6 +32,9 @@ export function CodeArchitecturePage() {
         </div>
       </section>
 
+      <div className="container arch-sim">
+        <HeroRequestSimulation />
+      </div>
       <RequestPathScrolly />
 
       <section
@@ -42,7 +45,6 @@ export function CodeArchitecturePage() {
         <div className="container">
           <SectionHeader
             id="arch-case-studies-title"
-            eyebrow="01 — Deep dives"
             title="Architectural case studies"
             lede="Every figure below is paired with how it was measured. Where a claim could not be substantiated, it is not shown."
           />
@@ -153,7 +155,6 @@ export function CodeArchitecturePage() {
         <div className="container">
           <SectionHeader
             id="arch-capabilities-title"
-            eyebrow="02 — Platform work"
             title="Confirmed production capabilities"
             lede="Eight capabilities I have built and shipped. Each card describes the mechanism, not a marketing abstraction."
           />
@@ -179,7 +180,6 @@ export function CodeArchitecturePage() {
         <div className="container">
           <SectionHeader
             id="arch-atlas-title"
-            eyebrow="03 — Personal project"
             title="Atlas: personal work"
             lede="A solo-built application for technical learning. It is not client work and no performance metrics are claimed for it."
           />
@@ -195,7 +195,6 @@ export function CodeArchitecturePage() {
         <div className="container">
           <SectionHeader
             id="arch-how-i-work-title"
-            eyebrow="04 — Engineering judgment"
             title="How I work"
             lede="The full versions of the four principles that decide how I design, review, and ship backend code."
           />

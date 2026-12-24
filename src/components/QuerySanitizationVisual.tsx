@@ -43,12 +43,14 @@ export function QuerySanitizationVisual({ id = "query" }: { id?: string }) {
       <input type="radio" name={groupName} id={afterId} className="query-radio query-radio-after" />
 
       <div className="query-head">
-        <span className="query-dots" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </span>
         <span className="query-file mono">OrderRepositoryImpl.java</span>
+        <div className="lock-strip" role="img" aria-label="An injected input is stopped at the gate; a bound parameter passes.">
+          <code className="lock-bad">&apos; OR 1=1</code>
+          <span className="lock-badge">
+            <Icon name="lock" size={26} />
+          </span>
+          <code className="lock-good">:status</code>
+        </div>
         <div className="query-tabs" role="group" aria-label="Query code view">
           <label htmlFor={beforeId} className="query-tab query-tab-before">
             Before
@@ -62,7 +64,7 @@ export function QuerySanitizationVisual({ id = "query" }: { id?: string }) {
       <div className="query-panels">
         <section className="query-panel query-before" aria-label="Before: concatenated HQL">
           <div className="query-panel-head">
-            <span className="query-panel-title mono">Before — Concatenated HQL</span>
+            <span className="query-panel-title mono">Before: Concatenated HQL</span>
             <span className="code-badge code-badge-danger">Injection Surface</span>
           </div>
           <pre className="query-code" tabIndex={0} aria-label="Before: concatenated HQL code">
@@ -83,10 +85,10 @@ export function QuerySanitizationVisual({ id = "query" }: { id?: string }) {
 
         <section className="query-panel query-after" aria-label="After: parameterized query with method-level authorization">
           <div className="query-panel-head">
-            <span className="query-panel-title mono">After — Parameterized + @PreAuthorize</span>
+            <span className="query-panel-title mono">After: Parameterized + @PreAuthorize</span>
             <span className="code-badge code-badge-success">
               <Icon name="lock" size={14} />
-              0 Concat Sites • 30+ Modules
+              0 Concat Sites, 30+ Modules
             </span>
           </div>
           <pre

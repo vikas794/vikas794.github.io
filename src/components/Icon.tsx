@@ -207,7 +207,7 @@ export function Icon({ name, size = 18, className, style, title }: IconProps) {
 
   if (name === "sqlserver") {
     return (
-      <svg {...common} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <svg {...common} aria-hidden={a11y["aria-hidden"]} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
         <ellipse cx="12" cy="5" rx="7.5" ry="3" />
         <path d="M4.5 5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5" />
         <path d="M4.5 11v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" />
@@ -216,7 +216,7 @@ export function Icon({ name, size = 18, className, style, title }: IconProps) {
   }
   if (name === "microsoft") {
     return (
-      <svg {...common} fill="currentColor">
+      <svg {...common} aria-hidden={a11y["aria-hidden"]} fill="currentColor">
         <rect x="3" y="3" width="8" height="8" />
         <rect x="13" y="3" width="8" height="8" />
         <rect x="3" y="13" width="8" height="8" />
@@ -226,7 +226,7 @@ export function Icon({ name, size = 18, className, style, title }: IconProps) {
   }
   if (name === "credly") {
     return (
-      <svg {...common} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <svg {...common} aria-hidden={a11y["aria-hidden"]} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="9" r="6" />
         <path d="m8.5 14-1.5 7 5-3 5 3-1.5-7" />
         <path d="m9.5 9 1.8 1.8L14.8 7" />
@@ -238,7 +238,7 @@ export function Icon({ name, size = 18, className, style, title }: IconProps) {
     const mark = BRAND_MARKS[BRAND_ALIASES[name as keyof typeof BRAND_ALIASES]];
     if (mark) {
       return (
-        <svg {...common} viewBox={mark.viewBox ?? "0 0 24 24"} fill="currentColor">
+        <svg {...common} aria-hidden={a11y["aria-hidden"]} viewBox={mark.viewBox ?? "0 0 24 24"} fill="currentColor">
           <path d={mark.d} />
         </svg>
       );

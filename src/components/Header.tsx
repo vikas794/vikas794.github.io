@@ -55,7 +55,7 @@ export function Header({ route }: { route: RouteId }) {
         </a>
 
         <nav className="primary-nav" aria-label="Primary">
-          {NAV_LINKS.map((link) => {
+          {NAV_LINKS.filter((link) => link.route !== "home").map((link) => {
             const active = link.route === route;
             return (
               <a
@@ -77,7 +77,7 @@ export function Header({ route }: { route: RouteId }) {
             Résumé
           </a>
           <a
-            className={`route-pill${route === "code-architecture" ? " is-active" : ""}`}
+            className={`nav-link${route === "code-architecture" ? " is-active" : ""}`}
             href="/code-architecture/"
             aria-current={route === "code-architecture" ? "page" : undefined}
             aria-label="Code & System Architecture"

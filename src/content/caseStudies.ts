@@ -38,7 +38,7 @@ export const caseStudies: CaseStudy[] = [
     number: "01",
     title: "Fanning Out Live Market Ticks From One Socket",
     company: "WEQ Technologies",
-    stack: "Kite Connect · WebSocket (STOMP) · Spring Scheduler · Razorpay · iText7 · AWS S3",
+    stack: "Kite Connect, WebSocket (STOMP), Spring Scheduler, Razorpay, iText7, AWS S3",
     visual: "fanout",
     metrics: [
       {
@@ -90,7 +90,7 @@ void onTick(Tick tick) {
     number: "02",
     title: "Making a Healthcare Backend Fast Enough to Trust",
     company: "Medify Nexus",
-    stack: "Java · Spring Security · JWT · Python ETL · Multithreading · @Async · MS SQL Server",
+    stack: "Java, Spring Security, JWT, Python ETL, Multithreading, @Async, MS SQL Server",
     visual: "pipeline",
     metrics: [
       { value: "+30%", label: "API Throughput", note: "measured by the owner on the project" },
@@ -147,7 +147,7 @@ CompletableFuture.allOf(jobs.toArray(CompletableFuture[]::new)).join();`,
     number: "03",
     title: "Closing the SQL Injection Surface Across a Live Codebase",
     company: "WEQ Technologies",
-    stack: "Spring Security · RBAC · @PreAuthorize · Parameterized HQL/SQL",
+    stack: "Spring Security, RBAC, @PreAuthorize, Parameterized HQL/SQL",
     visual: "query",
     metrics: [
       {
