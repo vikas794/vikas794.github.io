@@ -61,7 +61,7 @@ jobs:
       - name: Lighthouse
         id: lh
         if: always()
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@v13
         with:
           urls: |
             ${{ env.SITE }}/
